@@ -14,7 +14,7 @@ export default function DocEditor({ initial, onSave, label = 'Salvar' }: { initi
     <div className="row toolbar">{cmds.map(([c, l, v]) =>
       <button type="button" key={c} className="ghost" onMouseDown={e => { e.preventDefault(); document.execCommand(c, false, v) }}>{l}</button>)}</div>
     <div ref={ref} className="editor" contentEditable suppressContentEditableWarning />
-    <p><button type="button" onClick={async () => { setState('saving'); await onSave(clean(ref.current!.innerHTML)); setState('saved') }}>{label}</button>
+    <p><button type="button" disabled={state === 'saving'} onClick={async () => { setState('saving'); try { await onSave(clean(ref.current!.innerHTML)); setState('saved') } catch { setState('') } }}>{label}</button>
       {state === 'saving' && ' Salvando…'}{state === 'saved' && ' ✓ Salvo (criptografado)'}</p>
   </div>)
 }

@@ -11,7 +11,7 @@ export default defineConfig({
       workbox: { navigateFallbackDenylist: [/^\/rest/, /^\/auth/] },
       manifest: {
         name: 'Clínica', short_name: 'Clínica', lang: 'pt-BR',
-        theme_color: '#2f6f6a', background_color: '#f6f4ef', display: 'standalone',
+        theme_color: '#7b4f2c', background_color: '#f6f0e8', display: 'standalone',
         icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
       },
     }),
