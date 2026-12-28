@@ -1,0 +1,35 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { supabase } from '../lib/supabase'
+import type { Patient } from '../lib/types'
+import PatientForm, { toForm, toRow } from '../components/PatientForm'
+import RecordDoc from '../components/RecordDoc'
+import SessionDocs from '../components/SessionDocs'
+import Documents from '../components/Documents'
+import PatientTests from '../components/PatientTests'
+
+const tabs = ['Dados', 'Anamnese', 'Formulação', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
+
+export default function PatientDetail() {
+  const { id } = useParams(); const qc = useQueryClient(); const [tab, setTab] = useState<typeof tabs[number]>('Dados')
+  const { data: p } = useQuery({ queryKey: ['patient', id], queryFn: async () => {
+    const { data, error } = await supabase.from('patients').select('*').eq('id', id!).single(); if (error) throw error; return data as Patient } })
+  const upd = useMutation({ mutationFn: async (patch: Record<string, unknown>) => { const { error } = await supabase.from('patients').update(patch).eq('id', id!); if (error) throw error },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['patient', id] }); qc.invalidateQueries({ queryKey: ['patients'] }) } })
+  if (!p) return <p>Carregando…</p>
+  return (<>
+    <p className="no-print"><Link to="/pacientes">← Pacientes</Link></p>
+    <h1 className="no-print">{p.full_name}{!p.active && ' (arquivado)'}</h1>
+    <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setTab(t)}>{t}</button>)}</div>
+    {tab === 'Dados' && <><PatientForm key={p.id + p.session_price} initial={toForm(p)} onSubmit={f => upd.mutate(toRow(f))} error={(upd.error as Error | null)?.message} />
+      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button></>}
+    {tab === 'Anamnese' && <RecordDoc patientId={p.id} kind="anamnese" />}
+    {tab === 'Formulação' && <RecordDoc patientId={p.id} kind="formulacao" />}
+    {tab === 'Contrato' && <RecordDoc patientId={p.id} kind="contrato" />}
+    {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
+    {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
+    {tab === 'Testes' && <PatientTests patientId={p.id} />}
+    {tab === 'Documentos' && <Documents patientId={p.id} />}
+  </>)
+}
