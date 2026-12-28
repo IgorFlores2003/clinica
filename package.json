@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "db:migrate": "knex migrate:latest",
+    "db:rollback": "knex migrate:rollback",
+    "db:seed": "knex seed:run",
+    "db:setup": "knex migrate:latest && knex seed:run"
   },
   "dependencies": {
     "@fullcalendar/core": "^6.1.22",
@@ -31,7 +35,10 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "dotenv": "^18.0.10",
+    "knex": "^3.3.0",
     "oxlint": "^1.98.0",
+    "pg": "^8.23.1",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   }
