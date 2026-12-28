@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from './supabase'
+import PasswordInput from '../components/PasswordInput'
 import { useAuth } from './useAuth'
 import { b64, decryptBytes, decryptText, deriveKey, encryptBytes, encryptText, unb64 } from './crypto'
 
@@ -46,8 +47,8 @@ export function VaultGate({ children }: { children: ReactNode }) {
       <h1>{row ? 'Desbloquear cofre' : 'Criar senha do cofre'}</h1>
       <p className="mut">{row ? 'Prontuários, notas e documentos são criptografados com esta senha.'
         : 'Esta senha criptografa prontuários, notas e documentos. Ela NÃO pode ser recuperada: se perder, os dados ficam ilegíveis. Guarde em um gerenciador de senhas.'}</p>
-      <label>Senha do cofre</label><input type="password" autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} required />
-      {!row && <><label>Repita a senha</label><input type="password" autoComplete="off" value={pass2} onChange={e => setPass2(e.target.value)} required /></>}
+      <label>Senha do cofre</label><PasswordInput autoComplete="off" value={pass} onChange={e => setPass(e.target.value)} required />
+      {!row && <><label>Repita a senha</label><PasswordInput autoComplete="off" value={pass2} onChange={e => setPass2(e.target.value)} required /></>}
       {err && <p className="err">{err}</p>}<p><button style={{ width: '100%' }}>{row ? 'Desbloquear' : 'Criar cofre'}</button></p>
     </form></div>)
   return <Ctx.Provider value={{
