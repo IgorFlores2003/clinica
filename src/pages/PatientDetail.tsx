@@ -4,13 +4,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { Patient } from '../lib/types'
 import PatientForm, { toForm, toRow } from '../components/PatientForm'
-import RecordDoc from '../components/RecordDoc'
+import { Anamnesis, Conceptualization } from '../components/RecordDoc'
+import DeletePatient from '../components/DeletePatient'
 import SessionDocs from '../components/SessionDocs'
 import Documents from '../components/Documents'
 
 const PatientTests = lazy(() => import('../components/PatientTests'))
 
-const tabs = ['Dados', 'Anamnese', 'Formulação', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
+const tabs = ['Dados', 'Anamnese', 'Conceituação Cognitiva', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
 
 export default function PatientDetail() {
   const { id } = useParams(); const qc = useQueryClient(); const [params, setParams] = useSearchParams()
@@ -25,13 +26,13 @@ export default function PatientDetail() {
     <h1 className="no-print">{p.full_name}{!p.active && ' (arquivado)'}</h1>
     <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setParams({ aba: t }, { replace: true })}>{t}</button>)}</div>
     {tab === 'Dados' && <><PatientForm key={p.id + p.session_price} initial={toForm(p)} onSubmit={f => upd.mutate(toRow(f))} error={(upd.error as Error | null)?.message} />
-      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button>{upd.isSuccess && <span className="mut" role="status"> Alterações salvas</span>}</>}
-    {tab === 'Anamnese' && <RecordDoc patientId={p.id} kind="anamnese" />}
-    {tab === 'Formulação' && <RecordDoc patientId={p.id} kind="formulacao" />}
-    {tab === 'Contrato' && <RecordDoc patientId={p.id} kind="contrato" />}
+      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button> <DeletePatient key={p.id} patient={p} />{upd.isSuccess && <span className="mut" role="status"> Alterações salvas</span>}</>}
+    {tab === 'Anamnese' && <Anamnesis key={p.id} patientId={p.id} />}
+    {tab === 'Conceituação Cognitiva' && <Conceptualization key={p.id} patientId={p.id} />}
+    {tab === 'Contrato' && <Documents key="contract" patientId={p.id} kind="contract" />}
     {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
     {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
     {tab === 'Testes' && <Suspense fallback={<p>Carregando…</p>}><PatientTests patientId={p.id} /></Suspense>}
-    {tab === 'Documentos' && <Documents patientId={p.id} />}
+    {tab === 'Documentos' && <Documents key="document" patientId={p.id} kind="document" />}
   </>)
 }
