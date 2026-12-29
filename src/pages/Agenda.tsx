@@ -142,7 +142,10 @@ export default function Agenda() {
 
   const onChange = (i: EventChangeArg) => update.mutate({ id: i.event.id, patch: { start_at: i.event.start!.toISOString(), end_at: (i.event.end ?? addMinutes(i.event.start!, 50)).toISOString() } },
     { onError: () => i.revert() })
-  const setStatus = (id: string, status: Status) => update.mutate({ id, patch: { status } })
+  const setStatus = ({ id, start_at }: Appointment, status: Status) => {
+    if (status === 'confirmed' && new Date(start_at) > new Date() && !confirm('Essa sessão ainda não começou. Marcar como realizada mesmo assim?')) return
+    update.mutate({ id, patch: { status } })
+  }
   const setColor = (id: string, color: string) => update.mutate({ id, patch: { color } })
   const menuEvent = appts.data?.find(a => a.id === menu?.id)
   const openForm = () => { setErr(''); setFormOpen(true) }
@@ -169,7 +172,7 @@ export default function Agenda() {
     {sel && <Modal title={eventTitle(sel)} error={err} onClose={() => setSelId(null)}><div className="row"><span className="mut" style={{ flex: 1 }}>{new Date(sel.start_at).toLocaleDateString('pt-BR', { dateStyle: 'full' })}, das {format(new Date(sel.start_at), 'HH:mm')} às {format(new Date(sel.end_at), 'HH:mm')}</span>
       {sel.patient_id && <Link to={`/pacientes/${sel.patient_id}?aba=Prontuário`}>Abrir prontuário</Link>}</div>
       <div className="row" style={{ marginTop: 8 }}>{sel.patient_id ? (Object.keys(STATUS_META) as Status[]).map(s =>
-        <button key={s} className={sel.status === s ? '' : 'ghost'} onClick={() => setStatus(sel.id, s)}>
+        <button key={s} className={sel.status === s ? '' : 'ghost'} onClick={() => setStatus(sel, s)}>
           <span className="dot" style={{ background: STATUS_META[s].color }} />{STATUS_META[s].label}</button>)
         : <ColorDots value={sel.color} onPick={color => setColor(sel.id, color)} />}</div>
       <AppointmentEditor key={JSON.stringify([sel.id, sel.patient_id, sel.title, sel.start_at, sel.end_at, sel.location, sel.description, sel.reminder_min, sel.attendees])} item={sel} patients={patients.data ?? []} googleConnected={google.connected} pending={save.isPending} onSave={(patch, scope) => saveChanges(sel, patch, scope)} />
@@ -191,6 +194,6 @@ export default function Agenda() {
       eventClick={i => { if (i.event.extendedProps.googleUrl) { window.open(i.event.extendedProps.googleUrl, '_blank', 'noopener'); return }
         setErr(''); setSelId(i.event.id) }} /></div>
     {menu && menuEvent && <EventMenu event={menuEvent} x={menu.x} y={menu.y} onClose={closeMenu}
-      onStatus={s => { setStatus(menuEvent.id, s); closeMenu() }} onColor={c => { setColor(menuEvent.id, c); closeMenu() }} />}
+      onStatus={s => { setStatus(menuEvent, s); closeMenu() }} onColor={c => { setColor(menuEvent.id, c); closeMenu() }} />}
   </>)
 }
