@@ -10,37 +10,45 @@ const SYNC_KEY = ['appts', 'google-sync']
 const DELETED = 'deleted'
 const MAX_DELETIONS = 5
 const PAGE = 1000
+const SLICE = 9
 
 // Cores do Google mais próximas das cores do site.
 const STATUS_COLOR_IDS: Record<Status, string> = { scheduled: '9', confirmed: '10', no_show: '5', cancelled: '11' }
 const COMMITMENT_COLOR_IDS: Record<string, string> = { '#8430ce': '3', '#d01884': '4', '#00838f': '7', '#5f6368': '8' }
 
-type Item = Pick<Appointment, 'id' | 'patient_id' | 'title' | 'color' | 'start_at' | 'end_at' | 'status' | 'patients' | 'location' | 'description' | 'reminder_min' | 'meet_url'>
-type Event = GoogleItem & { status: string; colorId?: string; location?: string; description?: string; hangoutLink?: string
+type Item = Pick<Appointment, 'id' | 'patient_id' | 'title' | 'color' | 'start_at' | 'end_at' | 'status' | 'patients' | 'location' | 'description' | 'reminder_min' | 'meet_url' | 'attendees'>
+interface Guest { email?: string; self?: boolean; resource?: boolean }
+type Event = GoogleItem & { status: string; colorId?: string; location?: string; description?: string; hangoutLink?: string; attendees?: Guest[]
   conferenceData?: { createRequest?: { status?: { statusCode: string } } }
   reminders?: { useDefault: boolean; overrides?: { method: string; minutes: number }[] } }
-type Details = Pick<Item, 'location' | 'description' | 'reminder_min' | 'meet_url'>
+type Details = Pick<Item, 'location' | 'description' | 'reminder_min' | 'meet_url' | 'attendees'>
 export type Action = 'none' | 'record' | 'push' | 'pull' | 'removed'
 
 const eventId = (id: string) => EVENT_PREFIX + id.replaceAll('-', '')
 const appointmentId = (id: string) => id.slice(EVENT_PREFIX.length).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
 const snapshot = (start: string, end: string, title: string, colorId: string, d: Details) =>
-  JSON.stringify([...[start, end].map(date => new Date(date).toISOString().slice(0, 19)), title, colorId, d.location, d.description, d.reminder_min, d.meet_url])
+  JSON.stringify([...[start, end].map(date => new Date(date).toISOString().slice(0, 19)), title, colorId, d.location, d.description, d.reminder_min, d.meet_url, ...(d.attendees.length ? [d.attendees] : [])])
 const STATE_FIELDS = 8
+
+// A própria psicóloga e salas não contam como participantes.
+const isGuest = (g: Guest) => !!g.email && !g.self && !g.resource
+// Sessão cancelada fica sem convidados no Google, que os avisa do cancelamento. O site guarda a lista.
+const invited = (a: Item) => a.status === 'cancelled' ? [] : a.attendees
 
 /** O Google devolve a descrição em HTML quando ela é editada por lá. */
 const toPlainText = (html: string) => /<\w|&\w+;/.test(html)
   ? new DOMParser().parseFromString(html.replace(/<br\s*\/?>|<\/(p|div|li)>/gi, '\n'), 'text/html').body.textContent!.trim() : html.trim()
 const eventDetails = (e: Event): Details => ({ location: e.location?.trim().slice(0, 300) || null, description: toPlainText(e.description ?? '').slice(0, 4000) || null,
-  reminder_min: !e.reminders || e.reminders.useDefault ? null : e.reminders.overrides?.[0]?.minutes ?? -1, meet_url: e.hangoutLink ?? null })
+  reminder_min: !e.reminders || e.reminders.useDefault ? null : e.reminders.overrides?.[0]?.minutes ?? -1, meet_url: e.hangoutLink ?? null,
+  attendees: (e.attendees ?? []).filter(isGuest).map(g => g.email!.toLowerCase()).sort() })
 const itemColor = (a: Item) => a.patient_id ? STATUS_COLOR_IDS[a.status] : COMMITMENT_COLOR_IDS[a.color ?? ''] ?? '3'
-const itemState = (a: Item) => snapshot(a.start_at, a.end_at, eventTitle(a), itemColor(a), a)
+const itemState = (a: Item) => snapshot(a.start_at, a.end_at, eventTitle(a), itemColor(a), { ...a, attendees: invited(a) })
 const eventState = (e: Event) => e.start.dateTime && e.end.dateTime ? snapshot(e.start.dateTime, e.end.dateTime, e.summary ?? '', e.colorId ?? '', eventDetails(e)) : 'all-day'
 
-const eventDetailsOf = ({ location, description, reminder_min, meet_url }: Details): Details => ({ location, description, reminder_min, meet_url })
+const eventDetailsOf = ({ location, description, reminder_min, meet_url, attendees }: Details): Details => ({ location, description, reminder_min, meet_url, attendees })
 function adoptDetails(item: Item, event: Event): Item {
   const google = eventDetails(event)
-  const merged = { location: item.location ?? google.location, description: item.description ?? google.description, reminder_min: item.reminder_min ?? google.reminder_min, meet_url: item.meet_url ?? google.meet_url }
+  const merged = { location: item.location ?? google.location, description: item.description ?? google.description, reminder_min: item.reminder_min ?? google.reminder_min, meet_url: item.meet_url ?? google.meet_url, attendees: item.attendees.length ? item.attendees : google.attendees }
   return JSON.stringify(merged) === JSON.stringify(eventDetailsOf(item)) ? item : { ...item, ...merged }
 }
 
@@ -64,14 +72,20 @@ export function decide(item: Item, event: Event | null, last: string | undefined
 /** Envia o item. Nos detalhes, manda só o que difere, para não desfazer a formatação e os lembretes extras criados no Google. */
 async function push(token: string, item: Item, event: Event | null): Promise<Item> {
   const current = event && eventDetails(event); const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  const differs = (key: keyof Details) => !current || current[key] !== item[key]
+  const differs = (key: Exclude<keyof Details, 'attendees'>) => !current || current[key] !== item[key]
+  const guests = invited(item); const guestsChanged = guests.join() !== (current?.attendees ?? []).join()
+  // Mantém a resposta de quem já foi convidado.
+  const attendees = [...(event?.attendees ?? []).filter(g => !isGuest(g) || guests.includes(g.email!.toLowerCase())), ...guests.filter(email => !current?.attendees.includes(email)).map(email => ({ email }))]
+  const moved = !event || Date.parse(event.start.dateTime ?? '') !== Date.parse(item.start_at) || Date.parse(event.end.dateTime ?? '') !== Date.parse(item.end_at)
+  const notify = Date.parse(item.end_at) > Date.now() && (guestsChanged || (guests.length > 0 && (moved || event.status === 'cancelled' || differs('location') || differs('description') || differs('meet_url'))))
+  const query = `conferenceDataVersion=1&sendUpdates=${notify ? 'all' : 'none'}`
   const body = { status: 'confirmed', summary: eventTitle(item), start: { dateTime: item.start_at, timeZone, date: null }, end: { dateTime: item.end_at, timeZone, date: null },
     visibility: 'private', colorId: itemColor(item), extendedProperties: { private: { clinica: '1' } },
-    ...(differs('location') && { location: item.location ?? '' }), ...(differs('description') && { description: item.description ?? '' }),
+    ...(guestsChanged && { attendees }), ...(differs('location') && { location: item.location ?? '' }), ...(differs('description') && { description: item.description ?? '' }),
     ...(differs('reminder_min') && { reminders: item.reminder_min === null ? { useDefault: true } : { useDefault: false, overrides: item.reminder_min < 0 ? [] : [{ method: 'popup', minutes: item.reminder_min }] } }),
     ...(item.meet_url?.startsWith('pending-') ? { conferenceData: { createRequest: { requestId: item.meet_url, conferenceSolutionKey: { type: 'hangoutsMeet' } } } } : current?.meet_url && !item.meet_url && { conferenceData: null }) }
-  const response = event ? await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}?conferenceDataVersion=1`, 'PATCH', body)
-    : await googleRequest(token, `${EVENTS_URL}?conferenceDataVersion=1`, 'POST', { ...body, id: eventId(item.id) })
+  const response = event ? await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}?${query}`, 'PATCH', body)
+    : await googleRequest(token, `${EVENTS_URL}?${query}`, 'POST', { ...body, id: eventId(item.id) })
   if (!event && response.status === 409) return push(token, item, await getEvent(token, item.id))
   if (!response.ok) throw new Error(`Google respondeu ${response.status}`)
   // O link do Meet é criado pelo Google: guarda no site o que ele devolveu.
@@ -95,13 +109,13 @@ async function saveItem(item: Item, patch: Partial<Item>): Promise<Item> {
 
 /** Leva para o site a mudança feita no Google. Devolve o item como ficou, ou null se saiu do site. */
 async function pull(item: Item, event: Event): Promise<Item | null> {
-  if (event.status !== 'cancelled') return saveItem(item, { start_at: event.start.dateTime!, end_at: event.end.dateTime!, ...(!item.patient_id && event.summary && { title: event.summary }), ...eventDetails(event) })
+  if (event.status !== 'cancelled') return saveItem(item, { start_at: event.start.dateTime!, end_at: event.end.dateTime!, ...(!item.patient_id && event.summary && { title: event.summary }), ...eventDetails(event), ...(item.status === 'cancelled' && { attendees: item.attendees }) })
   if (item.patient_id) return saveItem(item, { status: 'cancelled' })
   const { error } = await supabase.from('appointments').delete().eq('id', item.id); if (error) throw error
   return null
 }
 
-const COLUMNS = 'id, patient_id, title, color, start_at, end_at, status, location, description, reminder_min, meet_url, patients(full_name)'
+const COLUMNS = 'id, patient_id, title, color, start_at, end_at, status, location, description, reminder_min, meet_url, attendees, patients(full_name)'
 async function loadPages<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
   const rows: T[] = []
   for (;;) {
@@ -117,12 +131,18 @@ async function inBatches<T>(items: T[], size: number, run: (item: T) => Promise<
   return failures
 }
 
-export async function syncGoogle(token: string): Promise<{ changed: boolean; warning: string }> {
+interface Planned { item: Item; event: Event | null; action: Action }
+async function saveStates(states: { appointment_id: string; state: string }[]) {
+  if (!states.length) return
+  const { error } = await supabase.from('google_sync').upsert(states, { onConflict: 'appointment_id' }); if (error) throw error
+}
+
+export async function syncGoogle(token: string, signal?: AbortSignal): Promise<{ changed: boolean; warning: string }> {
   const since = subYears(new Date(), 1).toISOString()
   const [items, states, events] = await Promise.all([
     loadPages<Item>((from, to) => supabase.from('appointments').select(COLUMNS).gte('start_at', since).order('id').range(from, to)),
     loadPages<{ appointment_id: string; state: string }>((from, to) => supabase.from('google_sync').select('appointment_id, state').order('appointment_id').range(from, to)),
-    fetchAll<Event>(token, EVENTS_URL, { privateExtendedProperty: 'clinica=1', showDeleted: 'true', timeMin: since, maxResults: '2500', fields: 'nextPageToken,items(id,status,summary,colorId,start,end,location,description,hangoutLink,reminders)' }),
+    fetchAll<Event>(token, EVENTS_URL, { privateExtendedProperty: 'clinica=1', showDeleted: 'true', timeMin: since, maxResults: '2500', fields: 'nextPageToken,items(id,status,summary,colorId,start,end,location,description,hangoutLink,reminders,attendees)' }),
   ])
   const last = new Map(states.map(s => [s.appointment_id, s.state])); const byId = new Map(events.map(e => [appointmentId(e.id), e]))
 
@@ -137,7 +157,7 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
   }
 
   const saved: { appointment_id: string; state: string }[] = []; let changed = false; let failures = 0
-  const planned: { item: Item; event: Event | null; action: Action }[] = []
+  const planned: Planned[] = []
   failures += await inBatches(items, 5, async item => {
     const state = last.get(item.id)
     const event = byId.get(item.id) ?? (state && state !== DELETED ? await getEvent(token, item.id) : null)
@@ -149,13 +169,13 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
     if (outdated && ['none', 'record'].includes(action)) planned.push({ item: current, event, action: 'push' })
     else if (action !== 'none') planned.push({ item: current, event, action })
   })
-  // As sessões mais próximas de hoje vão primeiro.
-  const distance = ({ item }: { item: Item }) => Math.abs(Date.parse(item.start_at) - Date.now())
+  // Quem espera um link do Meet vai primeiro; depois, as sessões mais próximas de hoje.
+  const distance = ({ item }: { item: Item }) => item.meet_url?.startsWith('pending-') ? -1 : Math.abs(Date.parse(item.start_at) - Date.now())
   planned.sort((a, b) => distance(a) - distance(b))
   const removed = planned.filter(p => p.action === 'removed').length
   const tooMany = removed > MAX_DELETIONS
 
-  failures += await inBatches(planned.filter(p => !(tooMany && p.action === 'removed')), 3, async ({ item, event, action }) => {
+  const apply = async ({ item, event, action }: Planned) => {
     const record = (state: string) => { saved.push({ appointment_id: item.id, state }) }
     if (action === 'removed') { changed = true; if (await pull(item, event!)) record(DELETED); return }
     let current = item
@@ -169,12 +189,18 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
       if (current.meet_url?.startsWith('pending-')) return
     }
     record(itemState(current))
-  })
+  }
+  // Grava aos poucos e para se algo mudou no site: a rodada seguinte continua daqui, já com a mudança.
+  const queue = planned.filter(p => !(tooMany && p.action === 'removed'))
+  for (let i = 0; i < queue.length; i += SLICE) {
+    if (signal?.aborted) return { changed, warning: '' }
+    failures += await inBatches(queue.slice(i, i + SLICE), 3, apply)
+    await saveStates(saved.splice(0))
+  }
   failures += await inBatches(orphans, 5, async id => {
-    const response = await googleRequest(token, `${EVENTS_URL}/${eventId(id)}`, 'DELETE')
+    const response = await googleRequest(token, `${EVENTS_URL}/${eventId(id)}?sendUpdates=${Date.parse(byId.get(id)?.end.dateTime ?? '') > Date.now() ? 'all' : 'none'}`, 'DELETE')
     if (!response.ok && response.status !== 404 && response.status !== 410) throw new Error(`Google respondeu ${response.status}`)
   })
-  for (let i = 0; i < saved.length; i += 500) { const { error } = await supabase.from('google_sync').upsert(saved.slice(i, i + 500), { onConflict: 'appointment_id' }); if (error) throw error }
 
   const warning = tooMany ? `${removed} itens foram apagados no Google de uma vez. Por segurança, o site não mudou. Para enviá-los de novo, desconecte e conecte o Google Agenda.`
     : failures ? `${failures === 1 ? 'Falta 1 item' : `Faltam ${failures} itens`} para sincronizar com o Google. O site continua sozinho em 2 minutos; pode usar normalmente.` : ''
@@ -184,8 +210,9 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
 /** Mantém a agenda do site e a do Google iguais enquanto o site estiver aberto. */
 export function GoogleSync() {
   const { accessToken } = useGoogleToken(); const qc = useQueryClient()
-  useQuery({ queryKey: SYNC_KEY, enabled: !!accessToken, staleTime: 0, gcTime: Infinity, retry: false, refetchInterval: REFRESH_MS, queryFn: async () => {
-    const result = await navigator.locks.request('google-sync', () => syncGoogle(accessToken!))
+  // Com dados iniciais, uma mudança no site interrompe até a primeira rodada, que é a mais longa.
+  useQuery({ queryKey: SYNC_KEY, initialData: { changed: false, warning: '' }, initialDataUpdatedAt: 0, enabled: !!accessToken, staleTime: 0, gcTime: Infinity, retry: false, refetchInterval: REFRESH_MS, queryFn: async ({ signal }) => {
+    const result = await navigator.locks.request('google-sync', () => syncGoogle(accessToken!, signal))
     if (result.changed) qc.invalidateQueries({ queryKey: ['appts'], predicate: q => q.queryKey[1] !== SYNC_KEY[1] })
     return result
   } })

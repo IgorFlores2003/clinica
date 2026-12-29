@@ -53,7 +53,8 @@ function visibleHours(items: { start: string; end?: string }[]) {
 export default function Agenda() {
   const qc = useQueryClient(); const formRef = useRef<HTMLFormElement>(null); const selRef = useRef<HTMLDivElement>(null)
   const [formOpen, setFormOpen] = useState(false)
-  const refresh = () => qc.invalidateQueries({ queryKey: ['appts'] })
+  // Sem esperar: 'appts' inclui a sincronização com o Google, que pode levar minutos.
+  const refresh = () => { qc.invalidateQueries({ queryKey: ['appts'] }) }
   const [range, setRange] = useState<{ from: string; to: string } | null>(null)
   const [selId, setSelId] = useState<string | null>(null)
   const [form, setForm] = useState<AppointmentDraft>(emptyDraft)
@@ -112,7 +113,8 @@ export default function Agenda() {
     const table = () => supabase.from('appointments')
     const { error } = await table().update(patch).eq('id', item.id); if (error) throw error
     if (scope === 'one' || !item.series_id) return
-    const { start_at, end_at, ...shared } = patch
+    // Participantes ficam só nesta sessão: cada sessão convidada manda um e-mail.
+    const { start_at, end_at, attendees: _, ...shared } = patch
     const { data: next, error: nextError } = await table().select('id, start_at').eq('series_id', item.series_id).eq('status', 'scheduled').gt('start_at', item.start_at).neq('id', item.id); if (nextError) throw nextError
     const shift = start_at ? differenceInMinutes(new Date(start_at), new Date(item.start_at)) : 0
     const duration = start_at && end_at ? differenceInMinutes(new Date(end_at), new Date(start_at)) : null
@@ -164,7 +166,7 @@ export default function Agenda() {
         <button key={s} className={sel.status === s ? '' : 'ghost'} onClick={() => setStatus(sel.id, s)}>
           <span className="dot" style={{ background: STATUS_META[s].color }} />{STATUS_META[s].label}</button>)
         : <ColorDots value={sel.color} onPick={color => setColor(sel.id, color)} />}</div>
-      <AppointmentEditor key={JSON.stringify([sel.id, sel.title, sel.start_at, sel.end_at, sel.location, sel.description, sel.reminder_min])} item={sel} googleConnected={google.connected} pending={save.isPending}
+      <AppointmentEditor key={JSON.stringify([sel.id, sel.title, sel.start_at, sel.end_at, sel.location, sel.description, sel.reminder_min, sel.attendees])} item={sel} patientEmail={patients.data?.find(p => p.id === sel.patient_id)?.email} googleConnected={google.connected} pending={save.isPending}
         message={!save.isSuccess || save.variables.item.id !== sel.id ? '' : Object.keys(save.variables.patch).length ? 'Salvo.' : 'Nada mudou.'} onSave={(patch, scope) => save.mutate({ item: sel, patch, scope })} />
       {sel.series_id && <button className="link" onClick={() => confirm('Encerrar a recorrência? Este e os próximos horários agendados serão removidos.') && endSeries.mutate()}>encerrar recorrência daqui</button>}
       <button className="link" onClick={() => confirm('Excluir só este horário?') && remove.mutate()}>excluir só este horário</button></div>}

@@ -10,7 +10,7 @@ export interface Patient {
 export interface AppointmentDetails { location: string | null; description: string | null; reminder_min: number | null }
 export interface Appointment extends AppointmentDetails {
   id: string; patient_id: string | null; title: string | null; color: string | null; series_id: string | null
-  start_at: string; end_at: string; status: Status; price: number | null; paid: boolean; meet_url: string | null
+  start_at: string; end_at: string; status: Status; price: number | null; paid: boolean; meet_url: string | null; attendees: string[]
   patients?: { full_name: string }
 }
 export interface Expense {
