@@ -13,6 +13,7 @@ import ColorDots from '../components/ColorDots'
 import EventMenu from '../components/EventMenu'
 import TodaySessions from '../components/TodaySessions'
 import { emptyDraft, type AppointmentDraft } from '../lib/appointmentDraft'
+import { connectGoogle, disconnectGoogle, useGoogleEvents } from '../lib/googleCalendar'
 import { supabase } from '../lib/supabase'
 import { occurrences, type RecurrenceRule } from '../lib/recurrence'
 import { canMarkDone, eventColor, eventTitle, STATUS_META, type Appointment, type Patient, type Status } from '../lib/types'
@@ -53,6 +54,7 @@ export default function Agenda() {
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
       .gte('start_at', range!.from).lt('start_at', range!.to).order('start_at'); if (error) throw error
     return data as Appointment[] } })
+  const google = useGoogleEvents(range)
   const today = useQuery({ enabled: extended.isSuccess, queryKey: ['appts', 'today'], queryFn: async () => {
     const start = startOfDay(new Date())
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
@@ -122,12 +124,15 @@ export default function Agenda() {
 
   return (<>
     <div className="row"><h1 style={{ flex: 1 }}>Agenda</h1>
+      {google.connected ? <button className="link" onClick={disconnectGoogle}>Desconectar Google</button>
+        : <button className="ghost" onClick={() => { setErr(''); connectGoogle(setErr) }}>Conectar Google Agenda</button>}
       <button onClick={() => setFormOpen(!formOpen)}>{formOpen ? 'Fechar' : 'Agendar'}</button></div>
     {today.data && <TodaySessions sessions={today.data} onStatus={setStatus} />}
     {formOpen && <AppointmentForm ref={formRef} draft={form} patients={active} pending={create.isPending} onChange={patch => setForm(f => ({ ...f, ...patch }))} onSubmit={() => { setErr(''); create.mutate() }} />}
-    {err && <p className="err" role="alert">{err}</p>}
+    {(err || google.error) && <p className="err" role="alert">{err || google.error?.message}</p>}
     <div className="row" style={{ marginBottom: 8 }}>{Object.values(STATUS_META).map(m =>
       <span key={m.label} className="mut"><span className="dot" style={{ background: m.color }} />{m.label}</span>)}
+      {google.connected && <span className="mut"><span className="dot google-dot" />Google Agenda (só leitura)</span>}
       <span className="mut">Clique num horário vazio para agendar; arraste para remarcar; clique com o botão direito para mudar a situação ou a cor.</span></div>
 
     {sel && <div className="card" ref={selRef}><div className="row"><b style={{ flex: 1 }}>{eventTitle(sel)} — {new Date(sel.start_at).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}</b>
@@ -147,17 +152,19 @@ export default function Agenda() {
       <p><button className="link" onClick={() => confirm('Excluir só este horário?') && remove.mutate()}>excluir só este horário</button></p></div>}
 
     <div className="card"><FullCalendar plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]} locale={ptBr}
-      initialView={window.innerWidth < 760 ? 'timeGridDay' : 'timeGridWeek'} height="auto" slotMinTime="07:00:00" slotMaxTime="22:00:00" allDaySlot={false}
+      initialView={window.innerWidth < 760 ? 'timeGridDay' : 'timeGridWeek'} height="auto" slotMinTime="07:00:00" slotMaxTime="22:00:00" allDaySlot={google.events.some(e => e.allDay)} eventAllow={span => !span.allDay}
       nowIndicator selectable editable selectMirror
       headerToolbar={{ left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' }}
       datesSet={d => setRange({ from: d.start.toISOString(), to: d.end.toISOString() })}
-      events={appts.data?.map(a => ({ id: a.id, title: eventTitle(a), start: a.start_at, end: a.end_at, classNames: a.status === 'cancelled' ? ['cancelled'] : [],
-        backgroundColor: eventColor(a), borderColor: eventColor(a), textColor: a.patient_id ? STATUS_META[a.status].ink : '#ffffff' }))}
-      eventDidMount={i => i.el.addEventListener('contextmenu', e => { e.preventDefault(); setMenu({ id: i.event.id, x: e.clientX, y: e.clientY }) })}
-      select={i => { setForm(f => ({ ...f, ...dateTimeFields(i.view.type === 'dayGridMonth' ? addMinutes(i.start, 9 * 60) : i.start), duration: i.view.type === 'dayGridMonth' ? f.duration : Math.max(differenceInMinutes(i.end, i.start), 30) }))
+      events={[...(appts.data ?? []).map(a => ({ id: a.id, title: eventTitle(a), start: a.start_at, end: a.end_at, classNames: a.status === 'cancelled' ? ['cancelled'] : [],
+        backgroundColor: eventColor(a), borderColor: eventColor(a), textColor: a.patient_id ? STATUS_META[a.status].ink : '#ffffff' })),
+        ...google.events.map(({ url, ...e }) => ({ ...e, editable: false, classNames: ['google-event'], extendedProps: { googleUrl: url } }))]}
+      eventDidMount={i => !i.event.extendedProps.googleUrl && i.el.addEventListener('contextmenu', e => { e.preventDefault(); setMenu({ id: i.event.id, x: e.clientX, y: e.clientY }) })}
+      select={i => { setForm(f => ({ ...f, ...dateTimeFields(i.allDay ? addMinutes(i.start, 9 * 60) : i.start), duration: i.allDay ? f.duration : Math.max(differenceInMinutes(i.end, i.start), 30) }))
         setFormOpen(true) }}
       eventDrop={onChange} eventResize={onChange}
-      eventClick={i => { setSelId(i.event.id); setMove(dateTimeFields(i.event.start!)) }} /></div>
+      eventClick={i => { if (i.event.extendedProps.googleUrl) { window.open(i.event.extendedProps.googleUrl, '_blank', 'noopener'); return }
+        setSelId(i.event.id); setMove(dateTimeFields(i.event.start!)) }} /></div>
     {menu && menuEvent && <EventMenu event={menuEvent} x={menu.x} y={menu.y} onClose={closeMenu}
       onStatus={s => { setStatus(menuEvent.id, s); closeMenu() }} onColor={c => { setColor(menuEvent.id, c); closeMenu() }} />}
   </>)
