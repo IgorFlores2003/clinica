@@ -31,7 +31,7 @@ export default function MfaGate({ children }: { children: ReactNode }) {
     <h1>Verificação em 2 etapas</h1><p className="mut">Digite o código de 6 dígitos do seu app autenticador.</p>
     <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
     {err && <p className="err">{err}</p>}
-    <p className="row"><button style={{ flex: 1 }}>Verificar</button><button type="button" className="link" onClick={() => supabase.auth.signOut()}>sair</button></p>
+    <p className="row"><button style={{ flex: 1 }}>Verificar</button><button type="button" className="link" onClick={() => supabase.auth.signOut({ scope: 'local' })}>sair</button></p>
   </form></div>
   return <>{children}</>
 }

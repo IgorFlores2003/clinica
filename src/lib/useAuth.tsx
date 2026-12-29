@@ -19,8 +19,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!session) return
-    let t = setTimeout(() => supabase.auth.signOut(), IDLE_MS)
-    const reset = () => { clearTimeout(t); t = setTimeout(() => supabase.auth.signOut(), IDLE_MS) }
+    let t = setTimeout(() => supabase.auth.signOut({ scope: 'local' }), IDLE_MS)
+    const reset = () => { clearTimeout(t); t = setTimeout(() => supabase.auth.signOut({ scope: 'local' }), IDLE_MS) }
     const evs = ['click', 'keydown', 'touchstart', 'mousemove'] as const
     evs.forEach(e => window.addEventListener(e, reset))
     return () => { clearTimeout(t); evs.forEach(e => window.removeEventListener(e, reset)) }

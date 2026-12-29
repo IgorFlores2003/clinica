@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { format } from 'date-fns'
+import { isAuthSessionMissingError } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import { useVault } from './vault'
 
@@ -30,10 +31,17 @@ class GoogleError extends Error {
   constructor(status: number, message: string) { super(message); this.status = status }
 }
 
+/** O login pode ter sido encerrado no servidor enquanto a tela segue aberta: volta para a entrada em vez de falhar sem explicar. */
+async function leaveIfSessionEnded() {
+  const { error } = await supabase.auth.getUser()
+  if (isAuthSessionMissingError(error)) await supabase.auth.signOut({ scope: 'local' })
+}
+
 async function callServer(body: object): Promise<Tokens> {
   const { data: { session } } = await supabase.auth.getSession()
   const response = await fetch('/api/google-token', { method: 'POST', body: JSON.stringify(body),
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token}` } })
+  if (response.status === 401) await leaveIfSessionEnded()
   if (!response.ok) throw new GoogleError(response.status, 'Não foi possível conectar ao Google Agenda.')
   return response.json()
 }
