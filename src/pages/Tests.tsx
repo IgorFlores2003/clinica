@@ -2,12 +2,14 @@ import { useState, type FormEvent } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { SEED_TESTS } from '../lib/seedTests'
+import { toTestForm, type TestForm } from '../lib/readTestPdf'
+import TestPdfReader from '../components/TestPdfReader'
 
 interface Def { id: string; name: string; description: string | null; questions: string[]; options: { label: string; value: number }[]; scoring: { reverse?: number[]; ranges?: { min: number; max: number; label: string }[]; subscales?: { name: string; items: number[] }[] } }
 
 export default function Tests() {
   const qc = useQueryClient(); const [open, setOpen] = useState(false)
-  const [f, setF] = useState({ name: '', description: '', questions: '', options: 'Nunca=0\nÀs vezes=1\nSempre=2', reverse: '', ranges: '0-9: Baixo\n10-19: Alto', subscales: '' })
+  const [f, setF] = useState<TestForm>({ name: '', description: '', questions: '', options: 'Nunca=0\nÀs vezes=1\nSempre=2', reverse: '', ranges: '0-9: Baixo\n10-19: Alto', subscales: '' })
   const defs = useQuery({ queryKey: ['tests-full'], queryFn: async () => (await supabase.from('test_definitions').select('*').order('name')).data as Def[] ?? [] })
   const refresh = () => { qc.invalidateQueries({ queryKey: ['tests-full'] }); qc.invalidateQueries({ queryKey: ['tests'] }) }
   const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean)
@@ -33,6 +35,7 @@ export default function Tests() {
       {!defs.data?.length && <button className="ghost" onClick={() => seed.mutate()}>Importar PHQ-9 e GAD-7</button>}
       <button onClick={() => setOpen(!open)}>{open ? 'Fechar' : 'Novo teste'}</button></div>
     {open && <form className="card" onSubmit={submit}>
+      <TestPdfReader onRead={t => setF(toTestForm(t))} />
       <label>Nome</label><input required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
       <label>Instruções para o paciente</label><input value={f.description} onChange={e => setF({ ...f, description: e.target.value })} />
       <label>Perguntas (uma por linha)</label><textarea rows={6} required value={f.questions} onChange={e => setF({ ...f, questions: e.target.value })} />
