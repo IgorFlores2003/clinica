@@ -59,8 +59,21 @@ async function requestCode(redirectUri: string) {
   return { code, codeVerifier }
 }
 
-export const googleRequest = (accessToken: string, url: string, method = 'GET', body?: object) => fetch(url, { method, body: body && JSON.stringify(body),
-  headers: { Authorization: `Bearer ${accessToken}`, ...(body && { 'Content-Type': 'application/json' }) } })
+const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000]
+const isRateLimit = async (response: Response) => response.status === 429 || (response.status === 403 && /rateLimitExceeded/i.test(await response.clone().text()))
+
+/** O Google limita pedidos em sequência: quando ele recusa por isso, espera e tenta de novo. */
+export async function googleRequest(accessToken: string, url: string, method = 'GET', body?: object) {
+  const send = () => fetch(url, { method, body: body && JSON.stringify(body),
+    headers: { Authorization: `Bearer ${accessToken}`, ...(body && { 'Content-Type': 'application/json' }) } })
+  let response = await send()
+  for (const delay of RETRY_DELAYS_MS) {
+    if (!await isRateLimit(response)) break
+    await new Promise(resolve => setTimeout(resolve, delay * (1 + Math.random() / 2)))
+    response = await send()
+  }
+  return response
+}
 
 export async function fetchAll<T>(accessToken: string, url: string, query: Record<string, string>): Promise<T[]> {
   const items: T[] = []

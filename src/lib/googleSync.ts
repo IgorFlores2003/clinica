@@ -106,10 +106,13 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
     const action = decide(item, event, state)
     if (action !== 'none') planned.push({ item, event, action })
   })
+  // As sessões mais próximas de hoje vão primeiro.
+  const distance = ({ item }: { item: Item }) => Math.abs(Date.parse(item.start_at) - Date.now())
+  planned.sort((a, b) => distance(a) - distance(b))
   const removed = planned.filter(p => p.action === 'removed').length
   const tooMany = removed > MAX_DELETIONS
 
-  failures += await inBatches(planned.filter(p => !(tooMany && p.action === 'removed')), 5, async ({ item, event, action }) => {
+  failures += await inBatches(planned.filter(p => !(tooMany && p.action === 'removed')), 3, async ({ item, event, action }) => {
     const record = (state: string) => { saved.push({ appointment_id: item.id, state }) }
     if (action === 'removed') { changed = true; if (await pull(item, event!)) record(DELETED); return }
     let current = item
@@ -128,7 +131,7 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
   for (let i = 0; i < saved.length; i += 500) { const { error } = await supabase.from('google_sync').upsert(saved.slice(i, i + 500), { onConflict: 'appointment_id' }); if (error) throw error }
 
   const warning = tooMany ? `${removed} itens foram apagados no Google de uma vez. Por segurança, o site não mudou. Para enviá-los de novo, desconecte e conecte o Google Agenda.`
-    : failures ? `${failures} ${failures === 1 ? 'item ainda não foi sincronizado' : 'itens ainda não foram sincronizados'} com o Google. O site tenta de novo em 2 minutos.` : ''
+    : failures ? `${failures === 1 ? 'Falta 1 item' : `Faltam ${failures} itens`} para sincronizar com o Google. O site continua sozinho em 2 minutos; pode usar normalmente.` : ''
   return { changed, warning }
 }
 
