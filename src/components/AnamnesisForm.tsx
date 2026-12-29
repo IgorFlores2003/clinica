@@ -67,7 +67,7 @@ export default function AnamnesisForm({ patientName, initial, onSave }: { patien
         <div className="row anam-steps">{position > 0 ? <button type="button" className="ghost" onClick={() => go(SECTIONS[position - 1].id)}>Anterior</button> : <span />}
           {position < SECTIONS.length - 1 && <button type="button" className="ghost" onClick={() => go(SECTIONS[position + 1].id)}>Próxima: {SECTIONS[position + 1].title}</button>}</div></>}
       {current === NOTES && <><h2>Anotações livres</h2><p className="anam-guide">Espaço para o que não couber nas perguntas. A anamnese escrita antes deste formulário fica aqui.</p>
-        <DocEditor initial={initial.notes} onSave={notes => save({ ...values, notes })} /></>}
+        <DocEditor initial={initial.notes} onSave={async notes => { if (!await save({ ...values, notes })) throw new Error('not saved') }} /></>}
       {current === HELP && <><h2>Como usar e fontes</h2>{USAGE.map(([title, text]) => <p key={title}><b>{title}.</b> {text}</p>)}
         <h3>Fontes</h3><ul>{REFERENCES.map(r => <li key={r.text}>{r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.text}</a> : r.text}</li>)}</ul></>}
       {current !== NOTES && <DraftActions status={status} dirty={dirty} onSave={() => save()} onPrint={print} />}

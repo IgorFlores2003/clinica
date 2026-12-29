@@ -19,7 +19,7 @@ async function toSquareJpeg(file: File) {
 
 function ProfileForm({ initial }: { initial: Profile }) {
   const qc = useQueryClient(); const [form, setForm] = useState(initial); const [photoError, setPhotoError] = useState('')
-  const save = useMutation({ mutationFn: async () => {
+  const save = useMutation({ meta: { done: 'Perfil salvo' }, mutationFn: async () => {
     const { data: { user } } = await supabase.auth.getUser()
     const { error } = await supabase.from('psychologist_profile').upsert({
       owner_id: user!.id, full_name: form.full_name.trim(), crp: form.crp?.trim() || null, email: form.email?.trim() || null,
@@ -47,7 +47,6 @@ function ProfileForm({ initial }: { initial: Profile }) {
       <div><label htmlFor="phone">Telefone</label><input id="phone" type="tel" value={form.phone ?? ''} onChange={e => change({ phone: maskPhone(e.target.value) })} /></div>
     </div>
     <p className="row"><button disabled={save.isPending}>{save.isPending ? 'Salvando…' : 'Salvar perfil'}</button>
-      {save.isSuccess && <span className="mut" role="status">Perfil salvo</span>}
       {save.error && <span className="err" role="alert">{(save.error as Error).message}</span>}</p>
   </form>
 }

@@ -10,7 +10,7 @@ export default function DeletePatient({ patient }: { patient: Patient }) {
   const records = useQuery({ enabled: open, queryKey: ['prontuario-count', patient.id], gcTime: 0, queryFn: async () => {
     const { count, error } = await supabase.from('session_docs').select('id', { count: 'exact', head: true }).eq('patient_id', patient.id).eq('kind', 'prontuario'); if (error) throw error
     return count ?? 0 } })
-  const remove = useMutation({ mutationFn: async () => {
+  const remove = useMutation({ meta: { done: 'Paciente excluído' }, mutationFn: async () => {
     const { data: paths, error } = await supabase.rpc('delete_patient', { p_patient: patient.id }); if (error) throw error
     if (!paths?.length) return
     const { error: storageError } = await supabase.storage.from('documents').remove(paths)

@@ -16,9 +16,9 @@ export default function PatientTests({ patientId }: { patientId: string }) {
   const list = useQuery({ queryKey: ['assign', patientId], queryFn: async () => {
     const { data, error } = await supabase.from('test_assignments').select('*, test_definitions(name, questions, options)').eq('patient_id', patientId).order('created_at'); if (error) throw error
     return data as Assign[] } })
-  const create = useMutation({ mutationFn: async () => { const { error } = await supabase.from('test_assignments').insert({ patient_id: patientId, test_id: testId }); if (error) throw error },
+  const create = useMutation({ meta: { done: 'Link criado' }, mutationFn: async () => { const { error } = await supabase.from('test_assignments').insert({ patient_id: patientId, test_id: testId }); if (error) throw error },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['assign', patientId] }) })
-  const cancel = useMutation({ mutationFn: async (id: string) => { await supabase.from('test_assignments').delete().eq('id', id).eq('status', 'pending') },
+  const cancel = useMutation({ meta: { done: 'Link cancelado' }, mutationFn: async (id: string) => { const { error } = await supabase.from('test_assignments').delete().eq('id', id).eq('status', 'pending'); if (error) throw error },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['assign', patientId] }) })
   const link = (t: string) => `${location.origin}/t/${t}`
   const copy = (a: Assign) => { navigator.clipboard.writeText(link(a.token)); setCopied(a.id) }

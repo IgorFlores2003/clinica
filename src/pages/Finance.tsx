@@ -49,7 +49,7 @@ export default function Finance() {
     const { error } = await supabase.from('appointments').update({ paid: v.paid }).in('id', v.ids); if (error) throw error }, onSuccess: inv('fin'), onError })
   const updExp = useMutation({ mutationFn: async (v: { id: string; patch: Partial<Exp> }) => {
     const { error } = await supabase.from('expenses').update(v.patch).eq('id', v.id); if (error) throw error }, onSuccess: inv('exp'), onError })
-  const delExp = useMutation({ mutationFn: async (id: string) => {
+  const delExp = useMutation({ meta: { done: 'Despesa excluída' }, mutationFn: async (id: string) => {
     const { error } = await supabase.from('expenses').delete().eq('id', id); if (error) throw error }, onSuccess: inv('exp'), onError })
 
   const [ex, setEx] = useState(emptyExp)

@@ -8,8 +8,8 @@ export type AppointmentPatch = Partial<Pick<Appointment, 'patient_id' | 'status'
 
 const parseEmails = (text: string) => [...new Set(text.toLowerCase().split(',').map(e => e.trim()).filter(Boolean))].sort()
 
-export default function AppointmentEditor({ item, patients, googleConnected, pending, message, onSave }: {
-  item: Appointment; patients: Patient[]; googleConnected: boolean; pending: boolean; message: string; onSave: (patch: AppointmentPatch, scope: 'one' | 'next') => void }) {
+export default function AppointmentEditor({ item, patients, googleConnected, pending, onSave }: {
+  item: Appointment; patients: Patient[]; googleConnected: boolean; pending: boolean; onSave: (patch: AppointmentPatch, scope: 'one' | 'next') => void }) {
   const start = new Date(item.start_at)
   const [patientId, setPatientId] = useState(item.patient_id)
   const patientChanged = patientId !== item.patient_id
@@ -68,7 +68,6 @@ export default function AppointmentEditor({ item, patients, googleConnected, pen
         : googleConnected ? <button type="button" className="ghost" disabled={pending} onClick={() => onSave({ meet_url: `pending-${crypto.randomUUID()}` }, 'one')}>Criar link do Google Meet</button>
         : <span className="mut">conecte o Google Agenda para criar um link do Meet</span>}</div>
     <p className="row"><button value="one" disabled={pending}>{pending ? 'Salvando…' : item.series_id ? 'Salvar só esta' : 'Salvar'}</button>
-      {item.series_id && <button value="next" className="ghost" disabled={pending}>Salvar esta e as próximas</button>}
-      <span className="mut" role="status">{message}</span></p>
+      {item.series_id && <button value="next" className="ghost" disabled={pending}>Salvar esta e as próximas</button>}</p>
   </form>
 }

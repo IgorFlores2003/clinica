@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { showToast } from './toast'
 
 /** Rascunho de um documento do paciente. Trocar de aba no app salva sozinho; fechar a página do navegador pede confirmação. */
 export function useDraft<T>(initial: T, onSave: (values: T) => Promise<void>, lostMessage: string) {
@@ -9,7 +10,7 @@ export function useDraft<T>(initial: T, onSave: (values: T) => Promise<void>, lo
   useEffect(() => { latest.current = { values, dirty, onSave } })
   useEffect(() => () => {
     const { values, dirty, onSave } = latest.current
-    if (dirty) onSave(values).catch(() => alert(lostMessage))
+    if (dirty) onSave(values).then(() => showToast('Salvo')).catch(() => alert(lostMessage))
   }, [lostMessage])
   useEffect(() => {
     if (!dirty) return
@@ -20,7 +21,7 @@ export function useDraft<T>(initial: T, onSave: (values: T) => Promise<void>, lo
 
   async function save(snapshot = values) {
     setValues(snapshot); setStatus('saving')
-    try { await onSave(snapshot); setSaved(snapshot); setStatus('saved') } catch { setStatus('error') }
+    try { await onSave(snapshot); setSaved(snapshot); setStatus('saved'); showToast('Salvo'); return true } catch { setStatus('error'); showToast('Não foi possível salvar. Tente de novo.', true); return false }
   }
   return { values, setValues, dirty, status, save }
 }

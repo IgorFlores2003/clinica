@@ -1,4 +1,4 @@
-import type { FormEvent, Ref } from 'react'
+import type { FormEvent } from 'react'
 import { durationUntil, endTime, isNextDay, type AppointmentDraft } from '../lib/appointmentDraft'
 import { weekdayPosition, type RecurrenceRule } from '../lib/recurrence'
 import type { Frequency, Patient } from '../lib/types'
@@ -15,8 +15,8 @@ function weekdayInMonthLabel(d: Date) {
   return `${masculine ? 'No' : 'Na'} ${masculine ? position.replace(/a$/, 'o') : position} ${WEEKDAYS[d.getDay()]}${masculine ? '' : '-feira'}`
 }
 
-export default function AppointmentForm({ ref, draft, patients, pending, onChange, onSubmit }: {
-  ref: Ref<HTMLFormElement>; draft: AppointmentDraft; patients: Patient[]; pending: boolean
+export default function AppointmentForm({ draft, patients, pending, onChange, onSubmit }: {
+  draft: AppointmentDraft; patients: Patient[]; pending: boolean
   onChange: (patch: Partial<AppointmentDraft>) => void; onSubmit: () => void }) {
   const { rule } = draft
   const start = draft.date ? new Date(`${draft.date}T12:00`) : null
@@ -28,7 +28,7 @@ export default function AppointmentForm({ ref, draft, patients, pending, onChang
   }
   const submit = (e: FormEvent) => { e.preventDefault(); onSubmit() }
 
-  return <form ref={ref} className="card" onSubmit={submit}>
+  return <form onSubmit={submit}>
     <div className="row" role="group" aria-label="Tipo">
       <button type="button" className={draft.kind === 'session' ? '' : 'ghost'} aria-pressed={draft.kind === 'session'} onClick={() => onChange({ kind: 'session', freq: 'weekly' })}>Sessão</button>
       <button type="button" className={draft.kind === 'commitment' ? '' : 'ghost'} aria-pressed={draft.kind === 'commitment'} onClick={() => onChange({ kind: 'commitment', freq: 'none' })}>Compromisso</button></div>

@@ -83,6 +83,16 @@ button.color-dot:hover:not(:disabled){filter:brightness(1.12)}
   --fc-button-bg-color:var(--pri);--fc-button-border-color:var(--pri);--fc-button-active-bg-color:var(--pri-hover);--fc-button-active-border-color:var(--pri-hover);
   --fc-button-hover-bg-color:var(--pri-hover);--fc-button-hover-border-color:var(--pri-hover);--fc-button-text-color:var(--pri-ink)}
 .fc .fc-toolbar-title{font-family:var(--serif)}
+/* Janela */
+.modal{width:min(720px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);padding:0 24px 20px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(56,36,29,.35)}
+.modal::backdrop{background:rgba(56,36,29,.45)}html:has(dialog[open]){overflow:hidden}
+.modal header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -24px 12px;padding:14px 16px 12px 24px;border-bottom:1px solid var(--line);background:var(--card)}.modal header h2{flex:1;margin:0;font-size:22px;overflow-wrap:anywhere}
+button.modal-close{display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;color:var(--ink)}button.modal-close:hover{background:var(--pri-soft)}.modal-close svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Aviso no canto */
+.toast-area{position:fixed;inset:16px auto auto 16px;z-index:40;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}
+button.toast{display:flex;align-items:center;gap:10px;max-width:min(340px,calc(100vw - 32px));padding:12px 18px;border:1px solid var(--line);border-left:4px solid #15843c;border-radius:12px;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 8px 28px rgba(56,36,29,.28);pointer-events:auto;animation:toast-in .2s ease-out}
+button.toast:hover{background:var(--card)}.toast svg{flex-shrink:0;fill:none;stroke:#15843c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.toast.failed{border-left-color:#b3412f}.toast.failed svg{stroke:#b3412f}
+@keyframes toast-in{from{transform:translateX(-12px);opacity:0}}@media(prefers-reduced-motion:reduce){button.toast{animation:none}}
 /* Anamnese */
 .anam{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:24px}.anam aside{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:6px}
 .anam h2{margin:0;font-size:28px}.anam-kicker{margin:0;font-size:14px}.anam-select{display:none}

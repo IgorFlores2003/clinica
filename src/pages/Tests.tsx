@@ -12,7 +12,7 @@ export default function Tests() {
   const refresh = () => { qc.invalidateQueries({ queryKey: ['tests-full'] }); qc.invalidateQueries({ queryKey: ['tests'] }) }
   const lines = (s: string) => s.split('\n').map(x => x.trim()).filter(Boolean)
 
-  const add = useMutation({ mutationFn: async () => {
+  const add = useMutation({ meta: { done: 'Teste salvo' }, mutationFn: async () => {
     const options = lines(f.options).map(l => { const [label, v] = l.split('='); return { label: label.trim(), value: Number(v) } })
     const ranges = lines(f.ranges).map(l => { const m = l.match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)\s*:\s*(.+)$/); if (!m) throw new Error(`Faixa inválida: ${l}`); return { min: +m[1], max: +m[2], label: m[3] } })
     const reverse = f.reverse.split(',').map(x => x.trim()).filter(Boolean).map(n => Number(n) - 1)
@@ -24,8 +24,8 @@ export default function Tests() {
       return { name: name.trim(), items: idx } })
     const { error } = await supabase.from('test_definitions').insert({ name: f.name, description: f.description || null, questions: lines(f.questions), options, scoring: { reverse, ranges, subscales } })
     if (error) throw error }, onSuccess: () => { refresh(); setOpen(false) } })
-  const seed = useMutation({ mutationFn: async () => { const { error } = await supabase.from('test_definitions').insert(SEED_TESTS); if (error) throw error }, onSuccess: refresh })
-  const del = useMutation({ mutationFn: async (id: string) => { const { error } = await supabase.from('test_definitions').delete().eq('id', id); if (error) throw error }, onSuccess: refresh })
+  const seed = useMutation({ meta: { done: 'Testes importados' }, mutationFn: async () => { const { error } = await supabase.from('test_definitions').insert(SEED_TESTS); if (error) throw error }, onSuccess: refresh })
+  const del = useMutation({ meta: { done: 'Teste excluído' }, mutationFn: async (id: string) => { const { error } = await supabase.from('test_definitions').delete().eq('id', id); if (error) throw error }, onSuccess: refresh })
   const submit = (e: FormEvent) => { e.preventDefault(); add.mutate() }
 
   return (<>

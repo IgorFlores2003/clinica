@@ -41,7 +41,7 @@ export default function SessionDocs({ patient, kind }: { patient: Patient; kind:
       : supabase.from('session_docs').insert({ patient_id: patient.id, kind, session_date: date, content_enc, amends: editing?.mode === 'amend' ? editing.row.id : null })
     const { error } = await q; if (error) throw error
   }, onSuccess: () => { qc.invalidateQueries({ queryKey: key }); setEditing(null) }, onError: e => setErr((e as Error).message) })
-  const del = useMutation({ mutationFn: async (id: string) => { const { error } = await supabase.from('session_docs').delete().eq('id', id); if (error) throw error },
+  const del = useMutation({ meta: { done: 'Nota excluída' }, mutationFn: async (id: string) => { const { error } = await supabase.from('session_docs').delete().eq('id', id); if (error) throw error },
     onSuccess: () => qc.invalidateQueries({ queryKey: key }), onError: e => setErr((e as Error).message) })
 
   const open = (e: Editing, html: string, d = today()) => { setEditing(e); setDraft(html); setDate(d); setErr('') }

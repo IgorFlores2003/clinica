@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Link } from 'react-router-dom'
 import FullCalendar from '@fullcalendar/react'
 import type { EventChangeArg } from '@fullcalendar/core'
@@ -9,6 +9,7 @@ import ptBr from '@fullcalendar/core/locales/pt-br'
 import { addDays, addMinutes, differenceInCalendarDays, differenceInMinutes, format, startOfDay, isSameDay } from 'date-fns'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import AppointmentEditor, { type AppointmentPatch } from '../components/AppointmentEditor'
+import Modal from '../components/Modal'
 import AppointmentForm from '../components/AppointmentForm'
 import ColorDots from '../components/ColorDots'
 import EventMenu from '../components/EventMenu'
@@ -17,6 +18,7 @@ import { emptyDraft, type AppointmentDraft } from '../lib/appointmentDraft'
 import { useGoogleCalendar } from '../lib/googleCalendar'
 import { useSyncStatus } from '../lib/googleSync'
 import { supabase } from '../lib/supabase'
+import { showToast } from '../lib/toast'
 import { occurrences, type RecurrenceRule } from '../lib/recurrence'
 import { eventColor, eventTitle, STATUS_META, type Appointment, type Patient, type Status } from '../lib/types'
 
@@ -51,7 +53,7 @@ function visibleHours(items: { start: string; end?: string }[]) {
 }
 
 export default function Agenda() {
-  const qc = useQueryClient(); const formRef = useRef<HTMLFormElement>(null); const selRef = useRef<HTMLDivElement>(null)
+  const qc = useQueryClient()
   const [formOpen, setFormOpen] = useState(false)
   // Sem esperar: 'appts' inclui a sincronização com o Google, que pode levar minutos.
   const refresh = () => { qc.invalidateQueries({ queryKey: ['appts'] }) }
@@ -78,7 +80,7 @@ export default function Agenda() {
   const sel = appts.data?.find(a => a.id === selId) ?? null
   const onErr = (e: unknown) => setErr((e as Error).message)
 
-  const create = useMutation({ mutationFn: async () => {
+  const create = useMutation({ meta: { done: 'Agendado' }, mutationFn: async () => {
     const start = new Date(`${form.date}T${form.time}`)
     const custom = form.freq === 'custom'
     const count = custom && form.ends === 'after' ? form.count : undefined
@@ -105,11 +107,10 @@ export default function Agenda() {
 
   const update = useMutation({ mutationFn: async (v: { id: string; patch: Record<string, unknown> }) => {
     const { error } = await supabase.from('appointments').update(v.patch).eq('id', v.id); if (error) throw error }, onMutate: () => setErr(''), onSuccess: refresh, onError: onErr })
-  const remove = useMutation({ mutationFn: async () => { const { error } = await supabase.from('appointments').delete().eq('id', sel!.id); if (error) throw error },
+  const remove = useMutation({ meta: { done: 'Horário excluído' }, mutationFn: async () => { const { error } = await supabase.from('appointments').delete().eq('id', sel!.id); if (error) throw error },
     onSuccess: () => { refresh(); setSelId(null) }, onError: onErr })
 
   const save = useMutation({ mutationFn: async ({ item, patch, scope }: { item: Appointment; patch: AppointmentPatch; scope: 'one' | 'next' }) => {
-    if (!Object.keys(patch).length) return
     const table = () => supabase.from('appointments')
     const { error } = await table().update(patch).eq('id', item.id); if (error) throw error
     if (scope === 'one' || !item.series_id) return
@@ -128,13 +129,15 @@ export default function Agenda() {
     const dayShift = start_at ? differenceInCalendarDays(new Date(start_at), new Date(item.start_at)) : 0
     const { error: updateError } = await supabase.from('appointment_series').update({ ...(shared.title && { title: shared.title }), ...(shared.patient_id && { patient_id: shared.patient_id }),
       ...(duration && { start_at: addMinutes(new Date(series.start_at), shift).toISOString(), rule: shiftWeekdays(series.rule, dayShift), duration_min: duration }) }).eq('id', item.series_id); if (updateError) throw updateError
-  }, onMutate: () => setErr(''), onSettled: refresh, onError: onErr })
+  }, onMutate: () => setErr(''), onSettled: refresh, onError: onErr,
+    // Ao criar ou remover só o link do Meet, a janela continua aberta para copiar o link.
+    onSuccess: (_, { patch }) => { if (Object.keys(patch).join() !== 'meet_url') setSelId(null) } })
 
   // Encerrar a recorrência a partir desta sessão (inclusive)
-  const endSeries = useMutation({ mutationFn: async () => {
+  const endSeries = useMutation({ meta: { done: 'Recorrência encerrada' }, mutationFn: async () => {
     const { error } = await supabase.from('appointments').delete().eq('series_id', sel!.series_id!).eq('status', 'scheduled').gte('start_at', sel!.start_at)
     if (error) throw error
-    await supabase.from('appointment_series').update({ until: format(addDays(new Date(sel!.start_at), -1), 'yyyy-MM-dd') }).eq('id', sel!.series_id!)
+    const { error: seriesError } = await supabase.from('appointment_series').update({ until: format(addDays(new Date(sel!.start_at), -1), 'yyyy-MM-dd') }).eq('id', sel!.series_id!); if (seriesError) throw seriesError
   }, onSuccess: () => { refresh(); setSelId(null) }, onError: onErr })
 
   const onChange = (i: EventChangeArg) => update.mutate({ id: i.event.id, patch: { start_at: i.event.start!.toISOString(), end_at: (i.event.end ?? addMinutes(i.event.start!, 50)).toISOString() } },
@@ -142,8 +145,11 @@ export default function Agenda() {
   const setStatus = (id: string, status: Status) => update.mutate({ id, patch: { status } })
   const setColor = (id: string, color: string) => update.mutate({ id, patch: { color } })
   const menuEvent = appts.data?.find(a => a.id === menu?.id)
-  useEffect(() => { if (formOpen) formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [formOpen, form.date, form.time])
-  useEffect(() => { if (selId) selRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [selId])
+  const openForm = () => { setErr(''); setFormOpen(true) }
+  const saveChanges = (item: Appointment, patch: AppointmentPatch, scope: 'one' | 'next') => {
+    if (Object.keys(patch).length) return save.mutate({ item, patch, scope })
+    showToast('Nada mudou'); setSelId(null)
+  }
   const active = patients.data?.filter(p => p.active) ?? []
 
   return (<>
@@ -151,26 +157,24 @@ export default function Agenda() {
       {google.connected ? <><button className="link" onClick={() => runGoogle(google.disconnect)}>Desconectar Google</button>
         <button className="ghost" disabled={sync.syncing} onClick={sync.syncNow}>{sync.syncing ? 'Sincronizando…' : 'Sincronizar agenda'}</button></>
         : !google.loading && <button className="ghost" onClick={() => runGoogle(google.connect)}>Conectar Google Agenda</button>}
-      <button onClick={() => setFormOpen(!formOpen)}>{formOpen ? 'Fechar' : 'Agendar'}</button></div>
+      <button onClick={openForm}>Agendar</button></div>
     {today.data && <TodaySessions sessions={today.data} onStatus={setStatus} />}
-    {formOpen && <AppointmentForm ref={formRef} draft={form} patients={active} pending={create.isPending} onChange={patch => setForm(f => ({ ...f, ...patch }))} onSubmit={() => { setErr(''); create.mutate() }} />}
-    {[err, google.warning, google.connected && sync.warning].map(w => w && <p key={w} className="err" role="alert">{w}</p>)}
+    {formOpen && <Modal title="Agendar" error={err} onClose={() => setFormOpen(false)}><AppointmentForm draft={form} patients={active} pending={create.isPending} onChange={patch => setForm(f => ({ ...f, ...patch }))} onSubmit={() => { setErr(''); create.mutate() }} /></Modal>}
+    {[!formOpen && !sel && err, google.warning, google.connected && sync.warning].map(w => w && <p key={w} className="err" role="alert">{w}</p>)}
     <div className="row" style={{ marginBottom: 8 }}>{Object.values(STATUS_META).map(m =>
       <span key={m.label} className="mut"><span className="dot" style={{ background: m.color }} />{m.label}</span>)}
       {google.connected && <span className="mut"><span className="dot google-dot" />Google Agenda{sync.syncedAt > 0 && ` (sincronizado às ${format(sync.syncedAt, 'HH:mm')})`}</span>}
       <span className="mut">Clique num horário vazio para agendar; arraste para remarcar; clique com o botão direito para mudar a situação ou a cor.</span></div>
 
-    {sel && <div className="card" ref={selRef}><div className="row"><b style={{ flex: 1 }}>{eventTitle(sel)} — {new Date(sel.start_at).toLocaleDateString('pt-BR', { dateStyle: 'full' })}, das {format(new Date(sel.start_at), 'HH:mm')} às {format(new Date(sel.end_at), 'HH:mm')}</b>
-      {sel.patient_id && <Link to={`/pacientes/${sel.patient_id}?aba=Prontuário`}>Abrir prontuário</Link>}
-      <button className="link" onClick={() => setSelId(null)}>fechar</button></div>
+    {sel && <Modal title={eventTitle(sel)} error={err} onClose={() => setSelId(null)}><div className="row"><span className="mut" style={{ flex: 1 }}>{new Date(sel.start_at).toLocaleDateString('pt-BR', { dateStyle: 'full' })}, das {format(new Date(sel.start_at), 'HH:mm')} às {format(new Date(sel.end_at), 'HH:mm')}</span>
+      {sel.patient_id && <Link to={`/pacientes/${sel.patient_id}?aba=Prontuário`}>Abrir prontuário</Link>}</div>
       <div className="row" style={{ marginTop: 8 }}>{sel.patient_id ? (Object.keys(STATUS_META) as Status[]).map(s =>
         <button key={s} className={sel.status === s ? '' : 'ghost'} onClick={() => setStatus(sel.id, s)}>
           <span className="dot" style={{ background: STATUS_META[s].color }} />{STATUS_META[s].label}</button>)
         : <ColorDots value={sel.color} onPick={color => setColor(sel.id, color)} />}</div>
-      <AppointmentEditor key={JSON.stringify([sel.id, sel.patient_id, sel.title, sel.start_at, sel.end_at, sel.location, sel.description, sel.reminder_min, sel.attendees])} item={sel} patients={patients.data ?? []} googleConnected={google.connected} pending={save.isPending}
-        message={!save.isSuccess || save.variables.item.id !== sel.id ? '' : Object.keys(save.variables.patch).length ? 'Salvo.' : 'Nada mudou.'} onSave={(patch, scope) => save.mutate({ item: sel, patch, scope })} />
+      <AppointmentEditor key={JSON.stringify([sel.id, sel.patient_id, sel.title, sel.start_at, sel.end_at, sel.location, sel.description, sel.reminder_min, sel.attendees])} item={sel} patients={patients.data ?? []} googleConnected={google.connected} pending={save.isPending} onSave={(patch, scope) => saveChanges(sel, patch, scope)} />
       {sel.series_id && <button className="link" onClick={() => confirm('Encerrar a recorrência? Este e os próximos horários agendados serão removidos.') && endSeries.mutate()}>encerrar recorrência daqui</button>}
-      <button className="link" onClick={() => confirm('Excluir só este horário?') && remove.mutate()}>excluir só este horário</button></div>}
+      <button className="link" onClick={() => confirm('Excluir só este horário?') && remove.mutate()}>excluir só este horário</button></Modal>}
 
     <div className="card"><FullCalendar plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]} locale={ptBr}
       initialView={window.innerWidth < 760 ? 'timeGridDay' : 'timeGridWeek'} height="auto" {...visibleHours([...(appts.data ?? []).map(a => ({ start: a.start_at, end: a.end_at })), ...google.events.filter(e => !e.allDay)])} allDaySlot={google.events.some(e => e.allDay)} eventAllow={span => !span.allDay}
@@ -182,10 +186,10 @@ export default function Agenda() {
         ...google.events.map(({ url, ...e }) => ({ ...e, editable: false, classNames: ['google-event'], extendedProps: { googleUrl: url } }))]}
       eventDidMount={i => !i.event.extendedProps.googleUrl && i.el.addEventListener('contextmenu', e => { e.preventDefault(); setMenu({ id: i.event.id, x: e.clientX, y: e.clientY }) })}
       select={i => { setForm(f => ({ ...f, ...dateTimeFields(i.allDay ? addMinutes(i.start, 9 * 60) : i.start), duration: i.allDay ? f.duration : Math.max(differenceInMinutes(i.end, i.start), 30) }))
-        setFormOpen(true) }}
+        openForm() }}
       eventDrop={onChange} eventResize={onChange}
       eventClick={i => { if (i.event.extendedProps.googleUrl) { window.open(i.event.extendedProps.googleUrl, '_blank', 'noopener'); return }
-        setSelId(i.event.id) }} /></div>
+        setErr(''); setSelId(i.event.id) }} /></div>
     {menu && menuEvent && <EventMenu event={menuEvent} x={menu.x} y={menu.y} onClose={closeMenu}
       onStatus={s => { setStatus(menuEvent.id, s); closeMenu() }} onColor={c => { setColor(menuEvent.id, c); closeMenu() }} />}
   </>)

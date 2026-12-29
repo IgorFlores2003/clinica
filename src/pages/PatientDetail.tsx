@@ -27,7 +27,7 @@ export default function PatientDetail() {
     <h1 className="no-print">{p.full_name}{!p.active && ' (arquivado)'}</h1>
     <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setParams({ aba: t }, { replace: true })}>{t}</button>)}</div>
     {tab === 'Dados' && <><PatientForm key={p.id + p.session_price} initial={toForm(p)} onSubmit={f => upd.mutate(toRow(f))} error={(upd.error as Error | null)?.message} />
-      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button> <DeletePatient key={p.id} patient={p} />{upd.isSuccess && <span className="mut" role="status"> Alterações salvas</span>}</>}
+      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button> <DeletePatient key={p.id} patient={p} /></>}
     {tab === 'Anamnese' && <Suspense fallback={<p>Carregando…</p>}><Anamnesis key={p.id} patientId={p.id} patientName={p.full_name} /></Suspense>}
     {tab === 'Conceituação Cognitiva' && <Suspense fallback={<p>Carregando…</p>}><Conceptualization key={p.id} patientId={p.id} /></Suspense>}
     {tab === 'Contrato' && <Documents key="contract" patientId={p.id} kind="contract" />}
