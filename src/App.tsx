@@ -42,8 +42,8 @@ export default function App() {
         <NavLink to="/testes">Testes</NavLink>
         <NavLink to="/financeiro">Financeiro</NavLink>
         <NavLink to="/seguranca">Segurança</NavLink>
-        <ProfileLink />
-        <button className="link" onClick={async () => { await supabase.auth.signOut({ scope: 'local' }); sessionStorage.clear() }}>Sair</button>
+        <div className="account"><ProfileLink />
+          <button className="link" onClick={async () => { await supabase.auth.signOut({ scope: 'local' }); sessionStorage.clear() }}>Sair</button></div>
       </nav>
       <main>
         <Suspense fallback={loadingPage}><Routes>
