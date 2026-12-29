@@ -82,6 +82,9 @@ button.color-dot:hover:not(:disabled){filter:brightness(1.12)}
   --fc-button-bg-color:var(--pri);--fc-button-border-color:var(--pri);--fc-button-active-bg-color:var(--pri-hover);--fc-button-active-border-color:var(--pri-hover);
   --fc-button-hover-bg-color:var(--pri-hover);--fc-button-hover-border-color:var(--pri-hover);--fc-button-text-color:var(--pri-ink)}
 .fc .fc-toolbar-title{font-family:var(--serif)}
+/* Edição de item da agenda */
+.editor-form{margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}.hint{margin:4px 0 0;font-size:13px}.meet{margin-top:12px}
+.more{margin-top:12px}.more summary{cursor:pointer;color:var(--mut)}
 /* Exclusão e envio de arquivo */
 button.link.danger{color:#b3412f}button.danger:not(.link){background:#b3412f}button.danger:not(.link):hover:not(:disabled){background:#8f3325}
 .danger-zone{border-color:#b3412f;margin-top:16px}
@@ -129,6 +132,7 @@ button.dcc-info:hover,button.dcc-info[aria-expanded=true]{background:var(--pri);
   nav .profile-link{margin:0 0 0 auto;padding-block:6px}
   .card:has(>table){overflow-x:auto} .tabs{flex-wrap:nowrap;overflow-x:auto} .tabs button{flex-shrink:0}
   .today-row{grid-template-columns:56px 1fr} .today-row select{grid-column:1/-1}
+  .row:has(>h1){margin-bottom:12px}
   main{padding:14px} .fc .fc-toolbar{flex-direction:column;gap:8px}
 }
 @media print{

@@ -9,6 +9,7 @@ const SCOPES = ['https://www.googleapis.com/auth/calendar.events', 'https://www.
 export const CALENDAR_API = 'https://www.googleapis.com/calendar/v3'
 const TASKS_API = 'https://tasks.googleapis.com/tasks/v1'
 const NO_EVENTS: GoogleEvent[] = []
+export const EVENTS_KEY = ['google-events']
 const TOKEN_KEY = ['google-token']
 /** Itens enviados pelo site; o resto do id é o id do item na agenda. */
 export const EVENT_PREFIX = 'clinica'
@@ -146,7 +147,7 @@ export function useGoogleToken() {
 
 export function useGoogleCalendar(range: Range | null) {
   const v = useVault(); const qc = useQueryClient(); const { token, accessToken, readRefreshToken, forget } = useGoogleToken()
-  const events = useQuery({ enabled: !!accessToken && !!range, queryKey: ['google-events', range, accessToken], gcTime: 0, retry: 1, refetchInterval: REFRESH_MS,
+  const events = useQuery({ enabled: !!accessToken && !!range, queryKey: [...EVENTS_KEY, range, accessToken], gcTime: 0, retry: 1, refetchInterval: REFRESH_MS,
     queryFn: () => fetchEverything(accessToken!, range!) })
 
   async function connect() {

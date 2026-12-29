@@ -1,8 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { subYears } from 'date-fns'
 import { supabase } from './supabase'
-import type { Appointment, Status } from './types'
-import { CALENDAR_API, EVENT_PREFIX, fetchAll, googleRequest, REFRESH_MS, useGoogleToken, type GoogleItem } from './googleCalendar'
+import { eventTitle, type Appointment, type Status } from './types'
+import { CALENDAR_API, EVENT_PREFIX, EVENTS_KEY, fetchAll, googleRequest, REFRESH_MS, useGoogleToken, type GoogleItem } from './googleCalendar'
 
 const EVENTS_URL = `${CALENDAR_API}/calendars/primary/events`
 // Começa com 'appts' de propósito: toda mudança na agenda do site já dispara uma sincronização.
@@ -11,23 +11,44 @@ const DELETED = 'deleted'
 const MAX_DELETIONS = 5
 const PAGE = 1000
 
-// O nome do paciente nunca vai para o Google.
-const SESSION: Record<Status, { title: string; colorId: string }> = {
-  scheduled: { title: 'Sessão', colorId: '9' }, confirmed: { title: 'Sessão realizada', colorId: '10' },
-  no_show: { title: 'Sessão (falta)', colorId: '5' }, cancelled: { title: 'Sessão cancelada', colorId: '11' },
-}
+// Cores do Google mais próximas das cores do site.
+const STATUS_COLOR_IDS: Record<Status, string> = { scheduled: '9', confirmed: '10', no_show: '5', cancelled: '11' }
 const COMMITMENT_COLOR_IDS: Record<string, string> = { '#8430ce': '3', '#d01884': '4', '#00838f': '7', '#5f6368': '8' }
 
-type Item = Pick<Appointment, 'id' | 'patient_id' | 'title' | 'color' | 'start_at' | 'end_at' | 'status'>
-type Event = GoogleItem & { status: string }
+type Item = Pick<Appointment, 'id' | 'patient_id' | 'title' | 'color' | 'start_at' | 'end_at' | 'status' | 'patients' | 'location' | 'description' | 'reminder_min' | 'meet_url'>
+type Event = GoogleItem & { status: string; colorId?: string; location?: string; description?: string; hangoutLink?: string
+  conferenceData?: { createRequest?: { status?: { statusCode: string } } }
+  reminders?: { useDefault: boolean; overrides?: { method: string; minutes: number }[] } }
+type Details = Pick<Item, 'location' | 'description' | 'reminder_min' | 'meet_url'>
 export type Action = 'none' | 'record' | 'push' | 'pull' | 'removed'
 
 const eventId = (id: string) => EVENT_PREFIX + id.replaceAll('-', '')
 const appointmentId = (id: string) => id.slice(EVENT_PREFIX.length).replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
-const snapshot = (start: string, end: string, title: string) => JSON.stringify([start, end].map(d => new Date(d).toISOString().slice(0, 19)).concat(title))
-const itemTitle = (a: Item) => a.patient_id ? SESSION[a.status].title : a.title!
-const itemState = (a: Item) => snapshot(a.start_at, a.end_at, itemTitle(a))
-const eventState = (e: Event) => e.start.dateTime && e.end.dateTime ? snapshot(e.start.dateTime, e.end.dateTime, e.summary ?? '') : 'all-day'
+const snapshot = (start: string, end: string, title: string, colorId: string, d: Details) =>
+  JSON.stringify([...[start, end].map(date => new Date(date).toISOString().slice(0, 19)), title, colorId, d.location, d.description, d.reminder_min, d.meet_url])
+const STATE_FIELDS = 8
+
+/** O Google devolve a descrição em HTML quando ela é editada por lá. */
+const toPlainText = (html: string) => /<\w|&\w+;/.test(html)
+  ? new DOMParser().parseFromString(html.replace(/<br\s*\/?>|<\/(p|div|li)>/gi, '\n'), 'text/html').body.textContent!.trim() : html.trim()
+const eventDetails = (e: Event): Details => ({ location: e.location?.trim().slice(0, 300) || null, description: toPlainText(e.description ?? '').slice(0, 4000) || null,
+  reminder_min: !e.reminders || e.reminders.useDefault ? null : e.reminders.overrides?.[0]?.minutes ?? -1, meet_url: e.hangoutLink ?? null })
+const itemColor = (a: Item) => a.patient_id ? STATUS_COLOR_IDS[a.status] : COMMITMENT_COLOR_IDS[a.color ?? ''] ?? '3'
+const itemState = (a: Item) => snapshot(a.start_at, a.end_at, eventTitle(a), itemColor(a), a)
+const eventState = (e: Event) => e.start.dateTime && e.end.dateTime ? snapshot(e.start.dateTime, e.end.dateTime, e.summary ?? '', e.colorId ?? '', eventDetails(e)) : 'all-day'
+
+const eventDetailsOf = ({ location, description, reminder_min, meet_url }: Details): Details => ({ location, description, reminder_min, meet_url })
+function adoptDetails(item: Item, event: Event): Item {
+  const google = eventDetails(event)
+  const merged = { location: item.location ?? google.location, description: item.description ?? google.description, reminder_min: item.reminder_min ?? google.reminder_min, meet_url: item.meet_url ?? google.meet_url }
+  return JSON.stringify(merged) === JSON.stringify(eventDetailsOf(item)) ? item : { ...item, ...merged }
+}
+
+/** Estado antigo tinha só início, fim e título. Se eles não mudaram no site, o site conta como inalterado. */
+function upgradeState(item: Item, state: string) {
+  const [start, end, title] = JSON.parse(state); const site = itemState(item); const [siteStart, siteEnd, siteTitle] = JSON.parse(site)
+  return start === siteStart && end === siteEnd && (item.patient_id || title === siteTitle) ? site : state
+}
 
 /** Compara site, Google e a última sincronização. Se os dois lados mudaram, vale o site. */
 export function decide(item: Item, event: Event | null, last: string | undefined): Action {
@@ -40,26 +61,47 @@ export function decide(item: Item, event: Event | null, last: string | undefined
   return last === site && google !== 'all-day' ? 'pull' : 'push'
 }
 
-async function push(token: string, item: Item, exists: boolean): Promise<void> {
-  const body = { status: 'confirmed', summary: itemTitle(item), start: { dateTime: item.start_at, date: null }, end: { dateTime: item.end_at, date: null }, visibility: 'private',
-    colorId: item.patient_id ? SESSION[item.status].colorId : COMMITMENT_COLOR_IDS[item.color ?? ''] ?? '3', extendedProperties: { private: { clinica: '1' } } }
-  const response = exists ? await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}`, 'PATCH', body)
-    : await googleRequest(token, EVENTS_URL, 'POST', { ...body, id: eventId(item.id) })
-  if (!exists && response.status === 409) return push(token, item, true)
+/** Envia o item. Nos detalhes, manda só o que difere, para não desfazer a formatação e os lembretes extras criados no Google. */
+async function push(token: string, item: Item, event: Event | null): Promise<Item> {
+  const current = event && eventDetails(event); const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  const differs = (key: keyof Details) => !current || current[key] !== item[key]
+  const body = { status: 'confirmed', summary: eventTitle(item), start: { dateTime: item.start_at, timeZone, date: null }, end: { dateTime: item.end_at, timeZone, date: null },
+    visibility: 'private', colorId: itemColor(item), extendedProperties: { private: { clinica: '1' } },
+    ...(differs('location') && { location: item.location ?? '' }), ...(differs('description') && { description: item.description ?? '' }),
+    ...(differs('reminder_min') && { reminders: item.reminder_min === null ? { useDefault: true } : { useDefault: false, overrides: item.reminder_min < 0 ? [] : [{ method: 'popup', minutes: item.reminder_min }] } }),
+    ...(item.meet_url?.startsWith('pending-') ? { conferenceData: { createRequest: { requestId: item.meet_url, conferenceSolutionKey: { type: 'hangoutsMeet' } } } } : current?.meet_url && !item.meet_url && { conferenceData: null }) }
+  const response = event ? await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}?conferenceDataVersion=1`, 'PATCH', body)
+    : await googleRequest(token, `${EVENTS_URL}?conferenceDataVersion=1`, 'POST', { ...body, id: eventId(item.id) })
+  if (!event && response.status === 409) return push(token, item, await getEvent(token, item.id))
   if (!response.ok) throw new Error(`Google respondeu ${response.status}`)
+  // O link do Meet é criado pelo Google: guarda no site o que ele devolveu.
+  const saved: Event = await response.json()
+  const waiting = item.meet_url?.startsWith('pending-') && saved.conferenceData?.createRequest?.status?.statusCode !== 'failure'
+  const meet_url = saved.hangoutLink ?? (waiting ? item.meet_url : null)
+  return meet_url === item.meet_url ? item : saveItem(item, { meet_url })
+}
+
+async function getEvent(token: string, id: string): Promise<Event | null> {
+  const response = await googleRequest(token, `${EVENTS_URL}/${eventId(id)}`)
+  if (response.status === 404 || response.status === 410) return null
+  if (!response.ok) throw new Error(`Google respondeu ${response.status}`)
+  return response.json()
+}
+
+async function saveItem(item: Item, patch: Partial<Item>): Promise<Item> {
+  const { error } = await supabase.from('appointments').update(patch).eq('id', item.id); if (error) throw error
+  return { ...item, ...patch }
 }
 
 /** Leva para o site a mudança feita no Google. Devolve o item como ficou, ou null se saiu do site. */
 async function pull(item: Item, event: Event): Promise<Item | null> {
-  const patch = event.status === 'cancelled' ? { status: 'cancelled' as const }
-    : { start_at: event.start.dateTime!, end_at: event.end.dateTime!, ...(!item.patient_id && event.summary && { title: event.summary }) }
-  const table = supabase.from('appointments')
-  const { error } = event.status === 'cancelled' && !item.patient_id ? await table.delete().eq('id', item.id) : await table.update(patch).eq('id', item.id)
-  if (error) throw error
-  return event.status === 'cancelled' && !item.patient_id ? null : { ...item, ...patch }
+  if (event.status !== 'cancelled') return saveItem(item, { start_at: event.start.dateTime!, end_at: event.end.dateTime!, ...(!item.patient_id && event.summary && { title: event.summary }), ...eventDetails(event) })
+  if (item.patient_id) return saveItem(item, { status: 'cancelled' })
+  const { error } = await supabase.from('appointments').delete().eq('id', item.id); if (error) throw error
+  return null
 }
 
-const COLUMNS = 'id, patient_id, title, color, start_at, end_at, status'
+const COLUMNS = 'id, patient_id, title, color, start_at, end_at, status, location, description, reminder_min, meet_url, patients(full_name)'
 async function loadPages<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
   const rows: T[] = []
   for (;;) {
@@ -80,7 +122,7 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
   const [items, states, events] = await Promise.all([
     loadPages<Item>((from, to) => supabase.from('appointments').select(COLUMNS).gte('start_at', since).order('id').range(from, to)),
     loadPages<{ appointment_id: string; state: string }>((from, to) => supabase.from('google_sync').select('appointment_id, state').order('appointment_id').range(from, to)),
-    fetchAll<Event>(token, EVENTS_URL, { privateExtendedProperty: 'clinica=1', showDeleted: 'true', timeMin: since, maxResults: '2500', fields: 'nextPageToken,items(id,status,summary,start,end)' }),
+    fetchAll<Event>(token, EVENTS_URL, { privateExtendedProperty: 'clinica=1', showDeleted: 'true', timeMin: since, maxResults: '2500', fields: 'nextPageToken,items(id,status,summary,colorId,start,end,location,description,hangoutLink,reminders)' }),
   ])
   const last = new Map(states.map(s => [s.appointment_id, s.state])); const byId = new Map(events.map(e => [appointmentId(e.id), e]))
 
@@ -90,21 +132,22 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
   for (let i = 0; i < unmatched.length; i += 100) {
     const ids = unmatched.slice(i, i + 100)
     const { data, error } = await supabase.from('appointments').select(COLUMNS).in('id', ids); if (error) throw error
-    items.push(...data as Item[])
+    items.push(...data as unknown as Item[])
     orphans.push(...ids.filter(id => !data.some(d => d.id === id)))
   }
 
   const saved: { appointment_id: string; state: string }[] = []; let changed = false; let failures = 0
   const planned: { item: Item; event: Event | null; action: Action }[] = []
   failures += await inBatches(items, 5, async item => {
-    let event = byId.get(item.id) ?? null; const state = last.get(item.id)
-    if (!event && state && state !== DELETED) {
-      const response = await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}`)
-      if (response.ok) event = await response.json()
-      else if (response.status !== 404 && response.status !== 410) throw new Error(`Google respondeu ${response.status}`)
-    }
-    const action = decide(item, event, state)
-    if (action !== 'none') planned.push({ item, event, action })
+    const state = last.get(item.id)
+    const event = byId.get(item.id) ?? (state && state !== DELETED ? await getEvent(token, item.id) : null)
+    // Sincronizado antes de existirem os detalhes: aproveita o que já foi preenchido no Google em vez de apagar.
+    const outdated = !!event && !!state && state !== DELETED && JSON.parse(state).length < STATE_FIELDS
+    const current = outdated && event.status !== 'cancelled' ? adoptDetails(item, event) : item
+    if (current !== item) { await saveItem(item, eventDetailsOf(current)); changed = true }
+    const action = decide(current, event, outdated ? upgradeState(current, state) : state)
+    if (outdated && ['none', 'record'].includes(action)) planned.push({ item: current, event, action: 'push' })
+    else if (action !== 'none') planned.push({ item: current, event, action })
   })
   // As sessões mais próximas de hoje vão primeiro.
   const distance = ({ item }: { item: Item }) => Math.abs(Date.parse(item.start_at) - Date.now())
@@ -117,11 +160,14 @@ export async function syncGoogle(token: string): Promise<{ changed: boolean; war
     if (action === 'removed') { changed = true; if (await pull(item, event!)) record(DELETED); return }
     let current = item
     if (action === 'pull') {
-      // O banco recusa, por exemplo, uma sessão realizada movida para o futuro: nesse caso o Google volta a ficar igual ao site.
-      const moved = await pull(item, event!).catch((e: { code?: string }) => { if (e.code === 'P0001') return item; throw e })
-      changed ||= moved !== item; current = moved!
+      current = (await pull(item, event!))!
+      changed = true
     }
-    if (action === 'push' || (action === 'pull' && itemState(current) !== eventState(event!))) await push(token, current, !!event)
+    if (action === 'push' || (action === 'pull' && itemState(current) !== eventState(event!))) {
+      const sent = await push(token, current, event)
+      changed ||= sent !== current; current = sent
+      if (current.meet_url?.startsWith('pending-')) return
+    }
     record(itemState(current))
   })
   failures += await inBatches(orphans, 5, async id => {
@@ -146,7 +192,10 @@ export function GoogleSync() {
   return null
 }
 
-export function useSyncWarning() {
-  const { data, error } = useQuery<{ changed: boolean; warning: string }>({ queryKey: SYNC_KEY, enabled: false })
-  return error ? 'Não foi possível sincronizar com o Google Agenda. O site tenta de novo em 2 minutos.' : data?.warning
+export function useSyncStatus() {
+  const qc = useQueryClient()
+  const { data, error, isFetching, dataUpdatedAt } = useQuery<{ changed: boolean; warning: string }>({ queryKey: SYNC_KEY, enabled: false })
+  const warning = error ? 'Não foi possível sincronizar com o Google Agenda. O site tenta de novo em 2 minutos.' : data?.warning
+  const syncNow = () => Promise.all([qc.refetchQueries({ queryKey: SYNC_KEY }), qc.refetchQueries({ queryKey: EVENTS_KEY })])
+  return { warning, syncing: isFetching, syncedAt: error ? 0 : dataUpdatedAt, syncNow }
 }

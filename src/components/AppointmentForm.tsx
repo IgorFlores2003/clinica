@@ -1,8 +1,9 @@
 import type { FormEvent, Ref } from 'react'
-import type { AppointmentDraft } from '../lib/appointmentDraft'
+import { durationUntil, endTime, isNextDay, type AppointmentDraft } from '../lib/appointmentDraft'
 import { weekdayPosition, type RecurrenceRule } from '../lib/recurrence'
 import type { Frequency, Patient } from '../lib/types'
 import ColorDots from './ColorDots'
+import DetailFields from './DetailFields'
 
 const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
 const POSITIONS = ['primeira', 'segunda', 'terceira', 'quarta', 'última']
@@ -37,8 +38,9 @@ export default function AppointmentForm({ ref, draft, patients, pending, onChang
           <option value="">Selecione…</option>{patients.map(p => <option key={p.id} value={p.id}>{p.full_name}</option>)}</select></div>
         : <div><label htmlFor="title">Título</label><input id="title" required maxLength={120} placeholder="Ex.: Supervisão" value={draft.title} onChange={e => onChange({ title: e.target.value })} /></div>}
       <div><label htmlFor="date">Data</label><input id="date" type="date" required value={draft.date} onChange={e => onChange({ date: e.target.value })} /></div>
-      <div><label htmlFor="time">Hora</label><input id="time" type="time" required value={draft.time} onChange={e => onChange({ time: e.target.value })} /></div>
-      <div><label htmlFor="duration">Duração (min)</label><input id="duration" type="number" min={10} max={1440} required value={draft.duration || ''} onChange={e => onChange({ duration: +e.target.value })} /></div>
+      <div><label htmlFor="time">Início</label><input id="time" type="time" required value={draft.time} onChange={e => onChange({ time: e.target.value })} /></div>
+      <div><label htmlFor="end">Fim{isNextDay(draft.time, draft.duration) && ' (no dia seguinte)'}</label>
+        <input id="end" type="time" required disabled={!draft.time} value={endTime(draft.time, draft.duration)} onChange={e => e.target.value && onChange({ duration: durationUntil(draft.time, e.target.value) })} /></div>
       <div><label htmlFor="freq">Repetição</label><select id="freq" value={draft.freq} onChange={e => onChange({ freq: e.target.value as Frequency })}>
         <option value="none">Não repete</option><option value="weekly">Semanal</option><option value="biweekly">Quinzenal</option><option value="monthly">Mensal</option><option value="custom">Personalizada…</option></select></div>
       {draft.freq !== 'none' && draft.freq !== 'custom' && <div><label htmlFor="until">Até (opcional)</label><input id="until" type="date" min={draft.date} value={draft.until} onChange={e => onChange({ until: e.target.value })} /></div>}
@@ -61,6 +63,8 @@ export default function AppointmentForm({ ref, draft, patients, pending, onChang
     </fieldset>}
 
     {draft.kind === 'commitment' && <div className="row"><span className="mut">Cor</span><ColorDots value={draft.color} onPick={color => onChange({ color })} /></div>}
+    <details className="more"><summary>Local, lembrete e descrição</summary>
+      <DetailFields value={draft.details} onChange={patch => onChange({ details: { ...draft.details, ...patch } })} /></details>
     <p><button disabled={pending}>{pending ? 'Salvando…' : 'Agendar'}</button></p>
   </form>
 }

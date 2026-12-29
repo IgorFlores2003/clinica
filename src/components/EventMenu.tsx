@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { canMarkDone, STATUS_META, type Appointment, type Status } from '../lib/types'
+import { STATUS_META, type Appointment, type Status } from '../lib/types'
 import ColorDots from './ColorDots'
 
 const WIDTH = 270, HEIGHT = 220
@@ -14,8 +14,7 @@ export default function EventMenu({ event, x, y, onStatus, onColor, onClose }: {
   }, [onClose])
   const position = { left: Math.max(8, Math.min(x, window.innerWidth - WIDTH)), top: Math.max(8, Math.min(y, window.innerHeight - HEIGHT)) }
   return <div className="event-menu" style={position}>
-    {event.patient_id ? (Object.keys(STATUS_META) as Status[]).map(s => <button key={s} disabled={s === 'confirmed' && !canMarkDone(event)}
-      title={s === 'confirmed' && !canMarkDone(event) ? 'Disponível a partir do horário da sessão' : undefined} aria-pressed={event.status === s} onClick={() => onStatus(s)}>
+    {event.patient_id ? (Object.keys(STATUS_META) as Status[]).map(s => <button key={s} aria-pressed={event.status === s} onClick={() => onStatus(s)}>
       <span className="dot" style={{ background: STATUS_META[s].color }} />{STATUS_META[s].label}</button>)
       : <ColorDots value={event.color} onPick={onColor} />}
   </div>
