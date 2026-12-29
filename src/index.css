@@ -25,7 +25,11 @@ nav a{padding:10px 14px;border-radius:10px;color:#f8f2e8;text-decoration:none}
 nav a:hover{background:#4b342a}
 nav a.active{background:#eadcc9;color:#38241d}
 .brand{color:#f8f2e8;padding:14px;margin-bottom:14px}.brand .logo-symbol{display:none;color:#a48651}
-nav button.link{margin-top:auto;text-align:left;color:#ceb79a}
+nav .profile-link{margin-top:auto;display:flex;align-items:center;gap:10px}
+.avatar{border-radius:50%;object-fit:cover;flex-shrink:0}
+.avatar-empty{display:inline-grid;place-items:center;background:#eadcc9;color:#38241d}.avatar-empty svg{width:42%;height:auto}
+.profile-photo{gap:20px;margin-bottom:12px}
+nav button.link{text-align:left;color:#ceb79a}
 main{flex:1;padding:28px;max-width:1150px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(56,36,29,.05)}
 .center{display:grid;place-items:center;min-height:100vh;padding:16px}
@@ -35,7 +39,7 @@ select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg
 input:focus,select:focus,textarea:focus,.editor:focus{outline:2px solid var(--accent);outline-offset:0}
 label{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 button{padding:10px 16px;border-radius:10px;border:0;background:var(--pri);color:var(--pri-ink);font:inherit;cursor:pointer}
-button:hover:not(:disabled,.ghost,.link){background:var(--pri-hover)}
+button:hover:not(:disabled,.ghost,.link,.color-dot){background:var(--pri-hover)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 button.ghost:hover{background:var(--pri-soft)}
@@ -59,6 +63,14 @@ th{font-size:13px;color:var(--mut);font-weight:500}
 .notice{max-width:420px;padding:36px;text-align:center}.notice .logo{margin-bottom:12px}
 .cancelled .fc-event-title{text-decoration:line-through}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.short{width:80px}.auto{width:auto}
+.recurrence{border:1px solid var(--line);border-radius:10px;padding:14px;margin:16px 0 0;display:grid;gap:12px;justify-items:start}
+.weekday{width:38px;height:38px;padding:0;border-radius:50%}
+.color-dot{width:26px;height:26px;padding:0;border-radius:50%}.color-dot[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+button.color-dot:hover:not(:disabled){filter:brightness(1.12)}
+.event-menu{position:fixed;z-index:20;display:grid;gap:2px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(56,36,29,.22)}
+.event-menu>button{background:none;color:var(--ink);text-align:left;padding:8px 12px}
+.event-menu>button:hover:not(:disabled),.event-menu>button[aria-pressed=true]{background:var(--pri-soft)}
 /* Prontuário na tela */
 .sheet{position:relative;overflow:hidden;color:var(--ink);padding:36px}
 .sheet .wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
@@ -74,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   nav{flex-direction:row;width:auto;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   nav a{white-space:nowrap}
   .brand{padding:4px 8px;margin:0}.brand .logo-name{display:none}.brand .logo-symbol{display:block}
-  nav button.link{margin:0 0 0 auto}
+  nav .profile-link{margin:0 0 0 auto;padding-block:6px}
   .card:has(>table){overflow-x:auto} .tabs{flex-wrap:nowrap;overflow-x:auto} .tabs button{flex-shrink:0}
   .today-row{grid-template-columns:56px 1fr} .today-row select{grid-column:1/-1}
   main{padding:14px} .fc .fc-toolbar{flex-direction:column;gap:8px}

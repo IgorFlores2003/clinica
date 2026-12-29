@@ -2,8 +2,10 @@ import { lazy, Suspense } from 'react'
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './lib/useAuth'
 import { supabase, configured } from './lib/supabase'
+import { useProfile } from './lib/useProfile'
 import { VaultGate } from './lib/vault'
 import MfaGate from './lib/MfaGate'
+import Avatar from './components/Avatar'
 import Logo from './components/Logo'
 import Login from './pages/Login'
 
@@ -13,9 +15,15 @@ const Agenda = lazy(() => import('./pages/Agenda'))
 const Finance = lazy(() => import('./pages/Finance'))
 const Tests = lazy(() => import('./pages/Tests'))
 const Security = lazy(() => import('./pages/Security'))
+const Profile = lazy(() => import('./pages/Profile'))
 const PublicTest = lazy(() => import('./pages/PublicTest'))
 
 const loadingPage = <div className="center">Carregando…</div>
+
+function ProfileLink() {
+  const { profile } = useProfile()
+  return <NavLink to="/perfil" className="profile-link"><Avatar photo={profile.photo} size={28} />Perfil</NavLink>
+}
 
 export default function App() {
   const { session, loading } = useAuth()
@@ -33,6 +41,7 @@ export default function App() {
         <NavLink to="/testes">Testes</NavLink>
         <NavLink to="/financeiro">Financeiro</NavLink>
         <NavLink to="/seguranca">Segurança</NavLink>
+        <ProfileLink />
         <button className="link" onClick={async () => { await supabase.auth.signOut(); sessionStorage.clear() }}>Sair</button>
       </nav>
       <main>
@@ -43,6 +52,7 @@ export default function App() {
           <Route path="/testes" element={<Tests />} />
           <Route path="/financeiro" element={<Finance />} />
           <Route path="/seguranca" element={<Security />} />
+          <Route path="/perfil" element={<Profile />} />
           <Route path="*" element={<Navigate to="/agenda" replace />} />
         </Routes></Suspense>
       </main>

@@ -3,9 +3,9 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import { audit } from '../lib/audit'
 
-const TABLES = ['patients', 'appointment_series', 'appointments', 'expenses', 'patient_records', 'session_docs', 'patient_documents', 'test_definitions', 'test_assignments', 'vault']
+const TABLES = ['patients', 'appointment_series', 'appointments', 'expenses', 'patient_records', 'session_docs', 'patient_documents', 'test_definitions', 'test_assignments', 'vault', 'psychologist_profile']
 const LABEL: Record<string, string> = { INSERT: 'Criou', UPDATE: 'Alterou', DELETE: 'Excluiu', LOGIN: 'Entrou no sistema', EXPORT: 'Exportou backup' }
-const TBL: Record<string, string> = { patients: 'paciente', appointments: 'sessão', expenses: 'despesa', patient_records: 'documento do paciente', session_docs: 'nota/prontuário', patient_documents: 'arquivo', test_definitions: 'teste', test_assignments: 'aplicação de teste' }
+const TBL: Record<string, string> = { patients: 'paciente', appointments: 'item da agenda', psychologist_profile: 'perfil', expenses: 'despesa', patient_records: 'documento do paciente', session_docs: 'nota/prontuário', patient_documents: 'arquivo', test_definitions: 'teste', test_assignments: 'aplicação de teste' }
 
 export default function Security() {
   const qc = useQueryClient()

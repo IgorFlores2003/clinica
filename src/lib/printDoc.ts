@@ -1,19 +1,20 @@
 import DOMPurify from 'dompurify'
 import { BRAND, LOGOS, watermarkUrl } from './brand'
 import type { Patient } from './types'
+import type { Profile } from './useProfile'
 
 export interface SheetRow { id: string; session_date: string; html: string; created_at: string; amends: string | null }
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 const br = (d: string) => new Date(d.length === 10 ? d + 'T12:00' : d).toLocaleDateString('pt-BR')
 
 /** Abre uma janela só com o(s) registro(s) de prontuário formatados e chama a impressão (Salvar como PDF). */
-export function printProntuario(p: Patient, rows: SheetRow[], full: boolean) {
+export function printProntuario(p: Patient, rows: SheetRow[], full: boolean, profile: Profile) {
   const c = BRAND.colors
   const sorted = [...rows].sort((a, b) => a.session_date.localeCompare(b.session_date) || a.created_at.localeCompare(b.created_at))
   const head = (first: boolean) => `<header><div class="${first ? 'signature' : 'name'}">${first ? LOGOS.horizontal : LOGOS.name}</div></header>
     <div class="meta"><b>PRONTUÁRIO PSICOLÓGICO</b><br>Paciente: <b>${esc(p.full_name)}</b> / CPF: ${esc(p.cpf)}</div>`
-  const foot = `<div class="sign">______________________________________<br>${esc(BRAND.name)}</div>
-    <footer>${esc([BRAND.name, BRAND.crp, BRAND.contact].filter(Boolean).join(' / '))}</footer>`
+  const foot = `<div class="sign">______________________________________<br>${esc(profile.full_name)}</div>
+    <footer>${esc([profile.full_name, profile.crp, profile.email, profile.phone].filter(Boolean).join(' / '))}</footer>`
   const cover = full ? `<section>${head(true)}<h2>Identificação</h2>
     <p>Nome: <b>${esc(p.full_name)}</b><br>Data de nascimento: ${br(p.birth_date)}<br>CPF: ${esc(p.cpf)}${p.rg ? `<br>RG: ${esc(p.rg)}` : ''}<br>
     Endereço: ${esc(p.address)}</p><p>Registros: ${sorted.length} · Emitido em ${new Date().toLocaleString('pt-BR')}</p>

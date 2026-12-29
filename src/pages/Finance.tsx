@@ -35,9 +35,9 @@ export default function Finance() {
   const byPatient = useMemo(() => {
     const m = new Map<string, { id: string; name: string; sessions: number; faltas: number; total: number; open: number }>()
     for (const a of appts.data ?? []) {
-      const r = m.get(a.patient_id) ?? { id: a.patient_id, name: a.patients?.full_name ?? '', sessions: 0, faltas: 0, total: 0, open: 0 }
+      const id = a.patient_id!; const r = m.get(id) ?? { id, name: a.patients?.full_name ?? '', sessions: 0, faltas: 0, total: 0, open: 0 }
       if (a.status === 'no_show') r.faltas++; else r.sessions++
-      r.total += a.price ?? 0; if (!a.paid) r.open += a.price ?? 0; m.set(a.patient_id, r)
+      r.total += a.price ?? 0; if (!a.paid) r.open += a.price ?? 0; m.set(id, r)
     }
     return [...m.values()].sort((a, b) => a.name.localeCompare(b.name))
   }, [appts.data])
@@ -77,7 +77,7 @@ export default function Finance() {
       <tbody>{byPatient.map(r => { const ids = (appts.data ?? []).filter(a => a.patient_id === r.id).map(a => a.id)
         return <tr key={r.id}><td>{r.name}</td><td>{r.sessions}</td><td>{r.faltas}</td><td>{brl(r.total)}</td><td>{brl(r.open)}</td>
           <td>{r.open > 0 ? <button className="ghost" onClick={() => setPaid.mutate({ ids, paid: true })}>Marcar mês pago</button> : <span className="badge">pago ✓</span>}</td></tr> })}</tbody></table>
-      {!byPatient.length && <p className="mut">Nenhuma sessão confirmada ou falta neste mês. Confirme as sessões na Agenda.</p>}</div>
+      {!byPatient.length && <p className="mut">Nenhuma sessão realizada ou falta neste mês. Marque as sessões como realizadas na Agenda.</p>}</div>
 
     <div className="card"><h3>Sessões do mês</h3><table><tbody>{appts.data?.map(a => <tr key={a.id}>
       <td>{new Date(a.start_at).toLocaleDateString('pt-BR')}</td><td>{a.patients?.full_name}</td>

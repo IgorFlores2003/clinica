@@ -3,11 +3,9 @@ import name from '../assets/brand/name.svg?raw'
 import primary from '../assets/brand/primary.svg?raw'
 import symbol from '../assets/brand/symbol.svg?raw'
 
-// Identidade visual — edite nome, CRP e textos aqui. CRP e contato vazios não aparecem nos documentos.
+// Identidade visual. CRP, contato e nome completo ficam na tela Perfil.
 export const BRAND = {
   name: 'Yasmim Daina',
-  crp: '',
-  contact: '',
   watermark: 'CONFIDENCIAL',
   colors: { primary: '#38241d', muted: '#725740', line: '#ceb79a', paper: '#fffcf6' },
 }

@@ -4,10 +4,11 @@ import DOMPurify from 'dompurify'
 import { format } from 'date-fns'
 import { supabase } from '../lib/supabase'
 import { useVault } from '../lib/vault'
-import { BRAND, watermarkUrl } from '../lib/brand'
+import { watermarkUrl } from '../lib/brand'
 import Logo from './Logo'
 import { printProntuario, type SheetRow } from '../lib/printDoc'
 import type { Patient } from '../lib/types'
+import { useProfile } from '../lib/useProfile'
 import DocEditor from './DocEditor'
 
 const TEMPLATE = '<h3>Resumo da sessão</h3><p><br></p><h3>Demanda / queixa</h3><p><br></p><h3>Intervenções</h3><p><br></p><h3>Encaminhamentos</h3><p><br></p>'
@@ -20,7 +21,7 @@ type Editing = { mode: 'new' } | { mode: 'edit'; row: SheetRow } | { mode: 'amen
 /** kind="note": notas privadas (editáveis). kind="prontuario": documento legal — sem exclusão, edição só nas 1ªs 24h, depois adendo. */
 export default function SessionDocs({ patient, kind }: { patient: Patient; kind: 'note' | 'prontuario' }) {
   const v = useVault(); const qc = useQueryClient(); const key = ['sdocs', patient.id, kind]
-  const isPr = kind === 'prontuario'
+  const isPr = kind === 'prontuario'; const { profile } = useProfile()
   const [editing, setEditing] = useState<Editing | null>(null)
   const [draft, setDraft] = useState(''); const [date, setDate] = useState(today()); const [err, setErr] = useState('')
 
@@ -49,7 +50,7 @@ export default function SessionDocs({ patient, kind }: { patient: Patient; kind:
 
   return (<>
     <div className="row no-print"><h3 style={{ flex: 1, margin: 0 }}>{isPr ? 'Prontuário' : 'Notas de sessão'}</h3>
-      {isPr && !!rows.data?.length && <button className="ghost" onClick={() => printProntuario(patient, rows.data!, true)}>Prontuário completo (PDF)</button>}
+      {isPr && !!rows.data?.length && <button className="ghost" onClick={() => printProntuario(patient, rows.data!, true, profile)}>Prontuário completo (PDF)</button>}
       <button onClick={() => open({ mode: 'new' }, isPr ? TEMPLATE : '')}>Novo registro</button></div>
     <p className="mut no-print">{isPr
       ? 'Documento oficial: pode ser editado nas primeiras 24h; depois fica bloqueado e correções viram adendos. Não pode ser excluído.'
@@ -70,17 +71,17 @@ export default function SessionDocs({ patient, kind }: { patient: Patient; kind:
 
     {rows.data?.map(r => <article key={r.id} className={isPr ? 'card sheet' : 'card'}>
       {isPr && <div className="wm" style={{ backgroundImage: watermarkUrl() }} />}
-      {isPr && <header className="sheet-head"><div><Logo variant="horizontal" width={250} />{BRAND.crp && <><br />{BRAND.crp}</>}</div>
+      {isPr && <header className="sheet-head"><div><Logo variant="horizontal" width={250} />{profile.crp && <><br />{profile.crp}</>}</div>
         <div style={{ textAlign: 'right' }}>PRONTUÁRIO PSICOLÓGICO<br />Paciente: <b>{patient.full_name}</b><br />CPF: {patient.cpf}</div></header>}
       <div className="row"><b>{r.amends ? 'Adendo — ' : ''}Sessão de {br(r.session_date)}</b>
         {r.amends && byId.get(r.amends) && <span className="badge">ref. registro de {br(byId.get(r.amends)!.session_date)}</span>}
         {locked(r) && <span className="badge no-print">🔒 bloqueado</span>}</div>
       <div className="doc" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(r.html) }} />
-      {isPr && <footer className="sheet-foot">______________________________<br />{[BRAND.name, BRAND.crp].filter(Boolean).join(' / ')}</footer>}
+      {isPr && <footer className="sheet-foot">______________________________<br />{[profile.full_name, profile.crp].filter(Boolean).join(' / ')}</footer>}
       <div className="row no-print">
         {!locked(r) && <button className="ghost" onClick={() => open({ mode: 'edit', row: r }, r.html, r.session_date)}>Editar</button>}
         {isPr && locked(r) && <button className="ghost" onClick={() => open({ mode: 'amend', row: r }, `<p><b>Adendo ao registro de ${br(r.session_date)}:</b></p><p><br></p>`, r.session_date)}>Adendo</button>}
-        {isPr && <button className="ghost" onClick={() => printProntuario(patient, [r], false)}>Imprimir / PDF</button>}
+        {isPr && <button className="ghost" onClick={() => printProntuario(patient, [r], false, profile)}>Imprimir / PDF</button>}
         {!isPr && <button className="link" onClick={() => confirm('Excluir esta nota?') && del.mutate(r.id)}>excluir</button>}
       </div>
     </article>)}

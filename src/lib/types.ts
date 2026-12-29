@@ -1,5 +1,7 @@
+import { isFuture } from 'date-fns'
+
 export type Status = 'scheduled' | 'confirmed' | 'no_show' | 'cancelled'
-export type Frequency = 'none' | 'weekly' | 'biweekly' | 'monthly'
+export type Frequency = 'none' | 'weekly' | 'biweekly' | 'monthly' | 'custom'
 export interface Patient {
   id: string; full_name: string; birth_date: string; cpf: string; rg: string | null
   address: string; email: string; phone: string
@@ -7,7 +9,7 @@ export interface Patient {
   session_price: number; cancel_price: number; active: boolean
 }
 export interface Appointment {
-  id: string; patient_id: string; series_id: string | null
+  id: string; patient_id: string | null; title: string | null; color: string | null; series_id: string | null
   start_at: string; end_at: string; status: Status; price: number | null; paid: boolean
   patients?: { full_name: string }
 }
@@ -15,10 +17,16 @@ export interface Expense {
   id: string; description: string; amount: number; due_date: string
   recurring: 'none' | 'monthly' | 'yearly'; paid: boolean
 }
-export const STATUS_META: Record<Status, { label: string; color: string }> = {
-  scheduled: { label: 'Agendada', color: '#725740' },
-  confirmed: { label: 'Confirmada', color: '#55744a' },
-  no_show: { label: 'Falta sem aviso (cobra)', color: '#a87216' },
-  cancelled: { label: 'Cancelada (sem cobrança)', color: '#857a72' },
+export const STATUS_META: Record<Status, { label: string; color: string; ink: string }> = {
+  scheduled: { label: 'Agendada', color: '#1a73e8', ink: '#ffffff' },
+  confirmed: { label: 'Realizada', color: '#15843c', ink: '#ffffff' },
+  no_show: { label: 'Falta sem aviso (cobra)', color: '#ffb300', ink: '#38241d' },
+  cancelled: { label: 'Cancelada (sem cobrança)', color: '#d93025', ink: '#ffffff' },
 }
+export const COMMITMENT_COLORS = [
+  { label: 'Roxo', color: '#8430ce' }, { label: 'Rosa', color: '#d01884' }, { label: 'Turquesa', color: '#00838f' }, { label: 'Cinza', color: '#5f6368' },
+]
+export const canMarkDone = (a: Appointment) => !isFuture(new Date(a.start_at))
+export const eventTitle = (a: Appointment) => a.patients?.full_name ?? a.title ?? ''
+export const eventColor = (a: Appointment) => a.patient_id ? STATUS_META[a.status].color : a.color ?? COMMITMENT_COLORS[0].color
 export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
