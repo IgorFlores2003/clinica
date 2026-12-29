@@ -73,7 +73,14 @@ export function decide(item: Item, event: Event | null, last: string | undefined
 async function push(token: string, item: Item, event: Event | null): Promise<Item> {
   const current = event && eventDetails(event); const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const differs = (key: Exclude<keyof Details, 'attendees'>) => !current || current[key] !== item[key]
-  const guests = invited(item); const guestsChanged = guests.join() !== (current?.attendees ?? []).join()
+  const guests = invited(item)
+  // Trocou o paciente: tira os convidados antes, para o aviso não levar o nome do novo paciente.
+  if (event && event.status !== 'cancelled' && event.summary !== eventTitle(item) && current!.attendees.some(email => !guests.includes(email))) {
+    const removal = await googleRequest(token, `${EVENTS_URL}/${eventId(item.id)}?sendUpdates=${Date.parse(event.end.dateTime ?? '') > Date.now() ? 'all' : 'none'}`, 'PATCH', { attendees: event.attendees!.filter(g => !isGuest(g) || guests.includes(g.email!.toLowerCase())) })
+    if (!removal.ok) throw new Error(`Google respondeu ${removal.status}`)
+    return push(token, item, await removal.json())
+  }
+  const guestsChanged = guests.join() !== (current?.attendees ?? []).join()
   // Mantém a resposta de quem já foi convidado.
   const attendees = [...(event?.attendees ?? []).filter(g => !isGuest(g) || guests.includes(g.email!.toLowerCase())), ...guests.filter(email => !current?.attendees.includes(email)).map(email => ({ email }))]
   const moved = !event || Date.parse(event.start.dateTime ?? '') !== Date.parse(item.start_at) || Date.parse(event.end.dateTime ?? '') !== Date.parse(item.end_at)
