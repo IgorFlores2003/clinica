@@ -8,7 +8,7 @@ interface Assign {
   answers: number[] | null; subscores: Record<string, number> | null; created_at: string; completed_at: string | null
   test_definitions: { name: string; questions: string[]; options: { label: string; value: number }[] }
 }
-const COLORS = ['#7b4f2c', '#b8895a', '#5f7a4e', '#a0523d', '#6b5b95']
+const COLORS = ['var(--pri)', 'var(--accent)', '#5f7a4e', '#a0523d', '#6b5b95']
 
 export default function PatientTests({ patientId }: { patientId: string }) {
   const qc = useQueryClient(); const [testId, setTestId] = useState(''); const [copied, setCopied] = useState(''); const [open, setOpen] = useState('')

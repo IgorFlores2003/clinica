@@ -3,8 +3,8 @@ import { useAuth } from './lib/useAuth'
 import { supabase, configured } from './lib/supabase'
 import { VaultGate } from './lib/vault'
 import MfaGate from './lib/MfaGate'
-import { BRAND } from './lib/brand'
-import Login, { Logo } from './pages/Login'
+import Logo from './components/Logo'
+import Login from './pages/Login'
 import Patients from './pages/Patients'
 import PatientDetail from './pages/PatientDetail'
 import Agenda from './pages/Agenda'
@@ -23,7 +23,7 @@ export default function App() {
   return (
     <MfaGate key={session.user.id}><VaultGate><div className="shell">
       <nav className="no-print">
-        <div className="brand"><Logo /> {BRAND.subtitle}</div><span className="brand-sub">{BRAND.name}</span>
+        <div className="brand"><Logo variant="name" width={160} /><Logo variant="symbol" width={24} /></div>
         <NavLink to="/agenda">Agenda</NavLink>
         <NavLink to="/pacientes">Pacientes</NavLink>
         <NavLink to="/testes">Testes</NavLink>

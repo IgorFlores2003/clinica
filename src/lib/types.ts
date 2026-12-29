@@ -16,9 +16,9 @@ export interface Expense {
   recurring: 'none' | 'monthly' | 'yearly'; paid: boolean
 }
 export const STATUS_META: Record<Status, { label: string; color: string }> = {
-  scheduled: { label: 'Agendada', color: '#3b82c4' },
-  confirmed: { label: 'Confirmada', color: '#3f9d5a' },
-  no_show: { label: 'Falta sem aviso (cobra)', color: '#d9a21b' },
-  cancelled: { label: 'Cancelada (sem cobrança)', color: '#c8453f' },
+  scheduled: { label: 'Agendada', color: '#725740' },
+  confirmed: { label: 'Confirmada', color: '#55744a' },
+  no_show: { label: 'Falta sem aviso (cobra)', color: '#a87216' },
+  cancelled: { label: 'Cancelada (sem cobrança)', color: '#857a72' },
 }
 export const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })

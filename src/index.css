@@ -1,35 +1,45 @@
-/* Identidade visual — tons de marrom, terrosos e acolhedores */
+/* Identidade visual — manual da marca Yasmim Daina */
+@font-face{font-family:"DM Sans";font-weight:400 700;font-display:swap;src:url(/fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400 600;font-display:swap;src:url(/fonts/playfair-display.woff2) format("woff2")}
 :root{
-  --bg:#f6f0e8; --card:#fffcf7; --ink:#3a2a1f; --mut:#86705f; --line:#e6d9c9;
-  --pri:#7b4f2c; --pri-ink:#fffaf3; --pri-soft:#efe2d2; --accent:#b8895a;
-  --serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+/* .sheet repete a paleta clara: o prontuário é papel mesmo no tema escuro */
+:root,.sheet{
+  --bg:#f8f2e8; --card:#fffcf6; --ink:#38241d; --mut:#725740; --line:#eadcc9;
+  --pri:#38241d; --pri-ink:#f8f2e8; --pri-soft:#eadcc9; --pri-hover:#725740; --accent:#a48651;
 }
 @media (prefers-color-scheme: dark){:root{
-  --bg:#1b1511; --card:#251d17; --ink:#f1e6da; --mut:#b29c89; --line:#3a2d24;
-  --pri:#c28d5e; --pri-ink:#1b1511; --pri-soft:#33261d; --accent:#d6aa7c;
+  --bg:#271813; --card:#38241d; --ink:#f8f2e8; --mut:#ceb79a; --line:#5a4236;
+  --pri:#eadcc9; --pri-ink:#38241d; --pri-soft:#4b342a; --pri-hover:#ceb79a; --accent:#a48651;
 }}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 var(--sans);background:var(--bg);color:var(--ink)}
-h1,h2,h3,.brand{font-family:var(--serif);font-weight:600;letter-spacing:.2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500}
+.logo{display:inline-block;max-width:100%;line-height:0}.logo svg{width:100%;height:auto;overflow:visible}
+.login-logo{text-align:center;color:var(--pri);margin:14px 0 24px}
+.public-head{text-align:center;padding:16px 0 24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
 h1{margin-top:0;font-size:30px}
 a{color:var(--pri)}
 .mut{color:var(--mut)} .err{color:#b3412f}
 .shell{display:flex;min-height:100vh}
-nav{display:flex;flex-direction:column;gap:4px;padding:20px 14px;width:210px;background:var(--card);border-right:1px solid var(--line)}
-nav a{padding:10px 14px;border-radius:10px;color:var(--ink);text-decoration:none}
-nav a:hover{background:var(--pri-soft)}
-nav a.active{background:var(--pri);color:var(--pri-ink)}
-.brand{font-size:22px;color:var(--pri);margin:0 0 18px 6px;display:flex;align-items:center;gap:8px}
-.brand-sub{display:block;font:12px var(--sans);color:var(--mut);margin:-14px 0 18px 6px}
-nav .link{margin-top:auto;text-align:left}
+nav{display:flex;flex-direction:column;gap:4px;padding:20px 14px;width:210px;background:#38241d;border-right:1px solid var(--line)}
+nav a{padding:10px 14px;border-radius:10px;color:#f8f2e8;text-decoration:none}
+nav a:hover{background:#4b342a}
+nav a.active{background:#eadcc9;color:#38241d}
+.brand{color:#f8f2e8;padding:14px;margin-bottom:14px}.brand .logo-symbol{display:none;color:#a48651}
+nav button.link{margin-top:auto;text-align:left;color:#ceb79a}
 main{flex:1;padding:28px;max-width:1150px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(58,42,31,.05)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 1px 2px rgba(56,36,29,.05)}
 .center{display:grid;place-items:center;min-height:100vh;padding:16px}
 input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+input[type=radio],input[type=checkbox]{accent-color:var(--pri)}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:right 18px center,right 13px center;background-size:5px 5px;background-repeat:no-repeat}
 input:focus,select:focus,textarea:focus,.editor:focus{outline:2px solid var(--accent);outline-offset:0}
 label{display:block;font-size:13px;color:var(--mut);margin-top:6px}
 button{padding:10px 16px;border-radius:10px;border:0;background:var(--pri);color:var(--pri-ink);font:inherit;cursor:pointer}
+button:hover:not(:disabled,.ghost,.link){background:var(--pri-hover)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 button.ghost:hover{background:var(--pri-soft)}
@@ -41,27 +51,36 @@ td,th{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertic
 th{font-size:13px;color:var(--mut);font-weight:500}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .tabs{margin-bottom:16px}.opt{display:flex;gap:8px;align-items:center;padding:6px 0;color:var(--ink);font-size:16px}
+.opt{border-radius:8px;padding-inline:8px}.opt:has(:checked){background:var(--pri-soft);font-weight:600}
 .toolbar{margin-bottom:8px}.toolbar button{padding:4px 10px}
 .editor{min-height:260px;border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}
 .doc{margin:8px 0}
 .kpi h2{margin:4px 0 0;color:var(--pri)}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--pri-soft);color:var(--pri)}
+.card-title{margin:0 0 10px}
+.search{margin-bottom:16px}
+.today-row{display:grid;grid-template-columns:56px 1fr minmax(0,270px);gap:12px;align-items:center;padding:6px 0 6px 12px;margin-top:8px;border-left:3px solid}
+.notice{max-width:420px;padding:36px;text-align:center}.notice .logo{margin-bottom:12px}
+.cancelled .fc-event-title{text-decoration:line-through}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Prontuário na tela */
-.sheet{position:relative;overflow:hidden;background:#fffcf7;color:#2e2118;padding:36px;border-color:#e6d9c9}
-.sheet .wm{position:absolute;inset:0;pointer-events:none;opacity:.06;background-repeat:repeat}
-.sheet-head{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid #7b4f2c;padding-bottom:12px;margin-bottom:16px;font-size:14px}
-.sheet-head .name{font-family:var(--serif);font-size:22px;color:#7b4f2c}
-.sheet-foot{margin-top:48px;text-align:center;font-size:14px;color:#5a4334}
+.sheet{position:relative;overflow:hidden;color:var(--ink);padding:36px}
+.sheet .wm{position:absolute;inset:0;pointer-events:none;background-repeat:repeat}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-bottom:1px solid #ceb79a;padding-bottom:12px;margin-bottom:16px;font-size:14px}
+.sheet-foot{margin-top:48px;text-align:center;font-size:14px;color:var(--mut)}
 /* FullCalendar no tema */
-.fc{--fc-border-color:var(--line);--fc-today-bg-color:var(--pri-soft);--fc-page-bg-color:var(--card);--fc-neutral-bg-color:var(--bg);
-  --fc-button-bg-color:var(--pri);--fc-button-border-color:var(--pri);--fc-button-active-bg-color:var(--accent);--fc-button-active-border-color:var(--accent);
-  --fc-button-hover-bg-color:var(--accent);--fc-button-hover-border-color:var(--accent);--fc-button-text-color:var(--pri-ink)}
+.fc{--fc-border-color:var(--line);--fc-today-bg-color:color-mix(in srgb,var(--pri-soft) 40%,transparent);--fc-page-bg-color:var(--card);--fc-neutral-bg-color:var(--bg);
+  --fc-button-bg-color:var(--pri);--fc-button-border-color:var(--pri);--fc-button-active-bg-color:var(--pri-hover);--fc-button-active-border-color:var(--pri-hover);
+  --fc-button-hover-bg-color:var(--pri-hover);--fc-button-hover-border-color:var(--pri-hover);--fc-button-text-color:var(--pri-ink)}
 .fc .fc-toolbar-title{font-family:var(--serif)}
 @media(max-width:760px){
   .shell{flex-direction:column}
   nav{flex-direction:row;width:auto;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px}
   nav a{white-space:nowrap}
-  .brand,.brand-sub{display:none} nav .link{margin:0 0 0 auto}
+  .brand{padding:4px 8px;margin:0}.brand .logo-name{display:none}.brand .logo-symbol{display:block}
+  nav button.link{margin:0 0 0 auto}
+  .card:has(>table){overflow-x:auto} .tabs{flex-wrap:nowrap;overflow-x:auto} .tabs button{flex-shrink:0}
+  .today-row{grid-template-columns:56px 1fr} .today-row select{grid-column:1/-1}
   main{padding:14px} .fc .fc-toolbar{flex-direction:column;gap:8px}
 }
 @media print{.no-print,nav{display:none!important}}

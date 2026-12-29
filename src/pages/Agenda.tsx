@@ -1,12 +1,14 @@
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import FullCalendar from '@fullcalendar/react'
 import type { EventChangeArg } from '@fullcalendar/core'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import ptBr from '@fullcalendar/core/locales/pt-br'
-import { addDays, addMinutes, differenceInMinutes, format } from 'date-fns'
+import { addDays, addMinutes, differenceInMinutes, format, startOfDay } from 'date-fns'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import TodaySessions from '../components/TodaySessions'
 import { supabase } from '../lib/supabase'
 import { occurrences } from '../lib/recurrence'
 import { STATUS_META, type Appointment, type Frequency, type Patient, type Status } from '../lib/types'
@@ -29,7 +31,8 @@ async function extendOpenSeries() {
 }
 
 export default function Agenda() {
-  const qc = useQueryClient(); const formRef = useRef<HTMLFormElement>(null)
+  const qc = useQueryClient(); const formRef = useRef<HTMLFormElement>(null); const selRef = useRef<HTMLDivElement>(null)
+  const [formOpen, setFormOpen] = useState(false)
   const refresh = () => qc.invalidateQueries({ queryKey: ['appts'] })
   const [range, setRange] = useState<{ from: string; to: string } | null>(null)
   const [selId, setSelId] = useState<string | null>(null)
@@ -42,6 +45,11 @@ export default function Agenda() {
   const appts = useQuery({ enabled: !!range && extended.isSuccess, queryKey: ['appts', range], queryFn: async () => {
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
       .gte('start_at', range!.from).lt('start_at', range!.to).order('start_at'); if (error) throw error
+    return data as Appointment[] } })
+  const today = useQuery({ enabled: extended.isSuccess, queryKey: ['appts', 'today'], queryFn: async () => {
+    const start = startOfDay(new Date())
+    const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
+      .gte('start_at', start.toISOString()).lt('start_at', addDays(start, 1).toISOString()).order('start_at'); if (error) throw error
     return data as Appointment[] } })
   const sel = appts.data?.find(a => a.id === selId) ?? null
   const onErr = (e: unknown) => setErr((e as Error).message)
@@ -56,7 +64,7 @@ export default function Agenda() {
     const rows = occurrences(start, form.freq, until).map(d => ({
       patient_id: form.patient_id, series_id: series.id, start_at: d.toISOString(), end_at: addMinutes(d, form.duration).toISOString() }))
     const { error: e2 } = await supabase.from('appointments').insert(rows); if (e2) throw e2
-  }, onSuccess: () => { refresh(); setForm(f => ({ ...f, start: '' })) }, onError: onErr })
+  }, onSuccess: () => { refresh(); setForm(f => ({ ...f, start: '' })); setFormOpen(false) }, onError: onErr })
 
   const update = useMutation({ mutationFn: async (v: { id: string; patch: Record<string, unknown> }) => {
     const { error } = await supabase.from('appointments').update(v.patch).eq('id', v.id); if (error) throw error }, onSuccess: refresh, onError: onErr })
@@ -84,11 +92,15 @@ export default function Agenda() {
   const onChange = (i: EventChangeArg) => update.mutate({ id: i.event.id, patch: { start_at: i.event.start!.toISOString(), end_at: (i.event.end ?? addMinutes(i.event.start!, 50)).toISOString() } },
     { onError: () => i.revert() })
   const submit = (e: FormEvent) => { e.preventDefault(); setErr(''); create.mutate() }
+  useEffect(() => { if (formOpen) formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [formOpen, form.start])
+  useEffect(() => { if (selId) selRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, [selId])
   const active = patients.data?.filter(p => p.active) ?? []
 
   return (<>
-    <h1>Agenda</h1>
-    <form ref={formRef} className="card grid" onSubmit={submit}>
+    <div className="row"><h1 style={{ flex: 1 }}>Agenda</h1>
+      <button onClick={() => setFormOpen(!formOpen)}>{formOpen ? 'Fechar' : 'Agendar sessão'}</button></div>
+    {today.data && <TodaySessions sessions={today.data} onStatus={(id, status) => update.mutate({ id, patch: { status } })} />}
+    {formOpen && <form ref={formRef} className="card grid" onSubmit={submit}>
       <div><label>Paciente</label><select required value={form.patient_id} onChange={e => setForm({ ...form, patient_id: e.target.value })}>
         <option value="">Selecione…</option>{active.map(p => <option key={p.id} value={p.id}>{p.full_name}</option>)}</select></div>
       <div><label>Início</label><input type="datetime-local" required value={form.start} onChange={e => setForm({ ...form, start: e.target.value })} /></div>
@@ -97,13 +109,14 @@ export default function Agenda() {
         <option value="none">Não repete</option><option value="weekly">Semanal</option><option value="biweekly">Quinzenal</option><option value="monthly">Mensal</option></select></div>
       <div><label>Até (opcional)</label><input type="date" value={form.until} onChange={e => setForm({ ...form, until: e.target.value })} /></div>
       <div style={{ alignSelf: 'end' }}><button disabled={create.isPending}>Agendar</button></div>
-    </form>
+    </form>}
     {err && <p className="err">{err}</p>}
     <div className="row" style={{ marginBottom: 8 }}>{Object.values(STATUS_META).map(m =>
       <span key={m.label} className="mut"><span className="dot" style={{ background: m.color }} />{m.label}</span>)}
-      <span className="mut">· Clique num horário vazio para agendar; arraste para remarcar.</span></div>
+      <span className="mut">Clique num horário vazio para agendar; arraste para remarcar.</span></div>
 
-    {sel && <div className="card"><div className="row"><b style={{ flex: 1 }}>{sel.patients?.full_name} — {new Date(sel.start_at).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}</b>
+    {sel && <div className="card" ref={selRef}><div className="row"><b style={{ flex: 1 }}>{sel.patients?.full_name} — {new Date(sel.start_at).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}</b>
+      <Link to={`/pacientes/${sel.patient_id}?aba=Prontuário`}>Abrir prontuário</Link>
       <button className="link" onClick={() => setSelId(null)}>fechar</button></div>
       <div className="row" style={{ marginTop: 8 }}>{(Object.keys(STATUS_META) as Status[]).map(s =>
         <button key={s} className={sel.status === s ? '' : 'ghost'} onClick={() => update.mutate({ id: sel.id, patch: { status: s } })}>
@@ -120,10 +133,10 @@ export default function Agenda() {
       nowIndicator selectable editable selectMirror
       headerToolbar={{ left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' }}
       datesSet={d => setRange({ from: d.start.toISOString(), to: d.end.toISOString() })}
-      events={appts.data?.map(a => ({ id: a.id, title: a.patients?.full_name ?? '', start: a.start_at, end: a.end_at,
+      events={appts.data?.map(a => ({ id: a.id, title: a.patients?.full_name ?? '', start: a.start_at, end: a.end_at, classNames: a.status === 'cancelled' ? ['cancelled'] : [],
         backgroundColor: STATUS_META[a.status].color, borderColor: STATUS_META[a.status].color }))}
       select={i => { setForm(f => ({ ...f, start: local(i.view.type === 'dayGridMonth' ? addMinutes(i.start, 9 * 60) : i.start), duration: i.view.type === 'dayGridMonth' ? f.duration : Math.max(differenceInMinutes(i.end, i.start), 30) }))
-        formRef.current?.scrollIntoView({ behavior: 'smooth' }) }}
+        setFormOpen(true) }}
       eventDrop={onChange} eventResize={onChange}
       eventClick={i => { setSelId(i.event.id); setMove(local(i.event.start!)) }} /></div>
   </>)

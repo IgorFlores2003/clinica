@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from './supabase'
+import Logo from '../components/Logo'
 import PasswordInput from '../components/PasswordInput'
 import { useAuth } from './useAuth'
 import { b64, decryptBytes, decryptText, deriveKey, encryptBytes, encryptText, unb64 } from './crypto'
@@ -44,6 +45,7 @@ export function VaultGate({ children }: { children: ReactNode }) {
   if (row === undefined) return <div className="center">Carregando…</div>
   if (!key) return (
     <div className="center"><form className="card" style={{ width: 380 }} onSubmit={submit}>
+      <div className="login-logo"><Logo variant="symbol" width={44} /></div>
       <h1>{row ? 'Desbloquear cofre' : 'Criar senha do cofre'}</h1>
       <p className="mut">{row ? 'Prontuários, notas e documentos são criptografados com esta senha.'
         : 'Esta senha criptografa prontuários, notas e documentos. Ela NÃO pode ser recuperada: se perder, os dados ficam ilegíveis. Guarde em um gerenciador de senhas.'}</p>

@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import DOMPurify from 'dompurify'
+import { format } from 'date-fns'
 import { supabase } from '../lib/supabase'
 import { useVault } from '../lib/vault'
 import { BRAND, watermarkUrl } from '../lib/brand'
+import Logo from './Logo'
 import { printProntuario, type SheetRow } from '../lib/printDoc'
 import type { Patient } from '../lib/types'
 import DocEditor from './DocEditor'
 
 const TEMPLATE = '<h3>Resumo da sessão</h3><p><br></p><h3>Demanda / queixa</h3><p><br></p><h3>Intervenções</h3><p><br></p><h3>Encaminhamentos</h3><p><br></p>'
 const LOCK_MS = 24 * 3600 * 1000
-const today = () => new Date().toISOString().slice(0, 10)
+const today = () => format(new Date(), 'yyyy-MM-dd')
 const br = (d: string) => new Date(d + 'T12:00').toLocaleDateString('pt-BR')
 
 type Editing = { mode: 'new' } | { mode: 'edit'; row: SheetRow } | { mode: 'amend'; row: SheetRow }
@@ -68,13 +70,13 @@ export default function SessionDocs({ patient, kind }: { patient: Patient; kind:
 
     {rows.data?.map(r => <article key={r.id} className={isPr ? 'card sheet' : 'card'}>
       {isPr && <div className="wm" style={{ backgroundImage: watermarkUrl() }} />}
-      {isPr && <header className="sheet-head"><div><span className="name">{BRAND.name}</span><br />{BRAND.crp} · {BRAND.subtitle}</div>
+      {isPr && <header className="sheet-head"><div><Logo variant="horizontal" width={250} />{BRAND.crp && <><br />{BRAND.crp}</>}</div>
         <div style={{ textAlign: 'right' }}>PRONTUÁRIO PSICOLÓGICO<br />Paciente: <b>{patient.full_name}</b><br />CPF: {patient.cpf}</div></header>}
       <div className="row"><b>{r.amends ? 'Adendo — ' : ''}Sessão de {br(r.session_date)}</b>
         {r.amends && byId.get(r.amends) && <span className="badge">ref. registro de {br(byId.get(r.amends)!.session_date)}</span>}
         {locked(r) && <span className="badge no-print">🔒 bloqueado</span>}</div>
       <div className="doc" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(r.html) }} />
-      {isPr && <footer className="sheet-foot">______________________________<br />{BRAND.name} — {BRAND.crp}</footer>}
+      {isPr && <footer className="sheet-foot">______________________________<br />{[BRAND.name, BRAND.crp].filter(Boolean).join(' / ')}</footer>}
       <div className="row no-print">
         {!locked(r) && <button className="ghost" onClick={() => open({ mode: 'edit', row: r }, r.html, r.session_date)}>Editar</button>}
         {isPr && locked(r) && <button className="ghost" onClick={() => open({ mode: 'amend', row: r }, `<p><b>Adendo ao registro de ${br(r.session_date)}:</b></p><p><br></p>`, r.session_date)}>Adendo</button>}

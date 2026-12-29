@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { supabase } from './supabase'
+import Logo from '../components/Logo'
 import { audit } from './audit'
 
 /** Se a conta tem autenticador, exige o código (sessão aal2) antes de mostrar qualquer dado. */
@@ -26,6 +27,7 @@ export default function MfaGate({ children }: { children: ReactNode }) {
   }
   if (need === undefined) return <div className="center">Carregando…</div>
   if (need) return <div className="center"><form className="card" style={{ width: 340 }} onSubmit={verify}>
+    <div className="login-logo"><Logo variant="symbol" width={44} /></div>
     <h1>Verificação em 2 etapas</h1><p className="mut">Digite o código de 6 dígitos do seu app autenticador.</p>
     <input inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
     {err && <p className="err">{err}</p>}

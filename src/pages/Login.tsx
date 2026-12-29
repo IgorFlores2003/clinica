@@ -1,9 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { supabase } from '../lib/supabase'
-import { BRAND, LOGO_SVG } from '../lib/brand'
+import Logo from '../components/Logo'
 import PasswordInput from '../components/PasswordInput'
-
-export const Logo = () => <span dangerouslySetInnerHTML={{ __html: LOGO_SVG }} style={{ display: 'inline-flex' }} />
 
 export default function Login() {
   const [email, setEmail] = useState(''); const [password, setPassword] = useState('')
@@ -16,7 +14,7 @@ export default function Login() {
   }
   return (
     <div className="center"><form className="card" style={{ width: 360, maxWidth: '100%' }} onSubmit={submit}>
-      <h1 className="row" style={{ color: 'var(--pri)' }}><Logo /> {BRAND.subtitle}</h1>
+      <h1 className="login-logo"><Logo variant="primary" width={250} /></h1>
       <label>E-mail</label><input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required />
       <label>Senha</label><PasswordInput autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} required />
       {err && <p className="err">{err}</p>}

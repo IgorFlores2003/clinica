@@ -8,11 +8,15 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // Nunca cachear respostas da API (dados sensíveis): só o shell do app.
-      workbox: { navigateFallbackDenylist: [/^\/rest/, /^\/auth/] },
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'], navigateFallbackDenylist: [/^\/rest/, /^\/auth/] },
       manifest: {
-        name: 'Clínica', short_name: 'Clínica', lang: 'pt-BR',
-        theme_color: '#7b4f2c', background_color: '#f6f0e8', display: 'standalone',
-        icons: [{ src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }],
+        name: 'Yasmim Daina · Psicologia', short_name: 'Yasmim Daina', lang: 'pt-BR',
+        theme_color: '#38241d', background_color: '#f8f2e8', display: 'standalone',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+        ],
       },
     }),
   ],

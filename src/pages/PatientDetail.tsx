@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { Patient } from '../lib/types'
@@ -12,7 +11,8 @@ import PatientTests from '../components/PatientTests'
 const tabs = ['Dados', 'Anamnese', 'Formulação', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
 
 export default function PatientDetail() {
-  const { id } = useParams(); const qc = useQueryClient(); const [tab, setTab] = useState<typeof tabs[number]>('Dados')
+  const { id } = useParams(); const qc = useQueryClient(); const [params, setParams] = useSearchParams()
+  const tab = tabs.find(t => t === params.get('aba')) ?? 'Dados'
   const { data: p } = useQuery({ queryKey: ['patient', id], queryFn: async () => {
     const { data, error } = await supabase.from('patients').select('*').eq('id', id!).single(); if (error) throw error; return data as Patient } })
   const upd = useMutation({ mutationFn: async (patch: Record<string, unknown>) => { const { error } = await supabase.from('patients').update(patch).eq('id', id!); if (error) throw error },
@@ -21,9 +21,9 @@ export default function PatientDetail() {
   return (<>
     <p className="no-print"><Link to="/pacientes">← Pacientes</Link></p>
     <h1 className="no-print">{p.full_name}{!p.active && ' (arquivado)'}</h1>
-    <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setTab(t)}>{t}</button>)}</div>
+    <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setParams({ aba: t }, { replace: true })}>{t}</button>)}</div>
     {tab === 'Dados' && <><PatientForm key={p.id + p.session_price} initial={toForm(p)} onSubmit={f => upd.mutate(toRow(f))} error={(upd.error as Error | null)?.message} />
-      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button></>}
+      <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button>{upd.isSuccess && <span className="mut" role="status"> Alterações salvas</span>}</>}
     {tab === 'Anamnese' && <RecordDoc patientId={p.id} kind="anamnese" />}
     {tab === 'Formulação' && <RecordDoc patientId={p.id} kind="formulacao" />}
     {tab === 'Contrato' && <RecordDoc patientId={p.id} kind="contrato" />}

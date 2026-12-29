@@ -68,7 +68,7 @@ export default function Finance() {
     <div className="row"><h1 style={{ flex: 1 }}>Financeiro</h1><input type="month" style={{ width: 'auto' }} value={month} onChange={e => setMonth(e.target.value)} /></div>
     {err && <p className="err">{err}</p>}
     <div className="grid">
-      <div className="card kpi"><span className="mut">A receber no mês</span><h2>{brl(income)}</h2></div>
+      <div className="card kpi"><span className="mut">Total do mês</span><h2>{brl(income)}</h2></div>
       <div className="card kpi"><span className="mut">Já recebido</span><h2>{brl(received)}</h2></div>
       <div className="card kpi"><span className="mut">Despesas</span><h2>{brl(spent)}</h2></div>
       <div className="card kpi"><span className="mut">Saldo previsto</span><h2>{brl(income - spent)}</h2></div></div>
