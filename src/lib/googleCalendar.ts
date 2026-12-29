@@ -1,19 +1,28 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { format } from 'date-fns'
 import { supabase } from './supabase'
 import { useVault } from './vault'
 
 // Público por natureza: o Google só aceita este ID nos endereços cadastrados no projeto.
 const CLIENT_ID = '651516486769-t5397q2mcgftteb5q2mnirf0bavjahog.apps.googleusercontent.com'
-const SCOPE = 'https://www.googleapis.com/auth/calendar.events.readonly'
-const EVENTS_URL = 'https://www.googleapis.com/calendar/v3/calendars/primary/events'
+const SCOPES = ['https://www.googleapis.com/auth/calendar.events', 'https://www.googleapis.com/auth/calendar.calendarlist.readonly', 'https://www.googleapis.com/auth/tasks.readonly']
+export const CALENDAR_API = 'https://www.googleapis.com/calendar/v3'
+const TASKS_API = 'https://tasks.googleapis.com/tasks/v1'
+const NO_EVENTS: GoogleEvent[] = []
 const TOKEN_KEY = ['google-token']
+/** Itens enviados pelo site; o resto do id é o id do item na agenda. */
+export const EVENT_PREFIX = 'clinica'
+export const REFRESH_MS = 2 * 60 * 1000
 const RENEW_MS = 50 * 60 * 1000 // o Google expira o acesso em 1 hora
 
 interface CallbackMessage { state: string | null; code: string | null; error: string | null }
-interface Tokens { accessToken: string; refreshToken?: string }
+interface Tokens { accessToken: string; refreshToken?: string; scope?: string }
+interface Range { from: string; to: string }
+interface Loaded { events: GoogleEvent[]; incomplete: boolean }
+interface GoogleTask { id: string; title?: string; due?: string; status: string; webViewLink?: string }
 interface GoogleDate { date?: string; dateTime?: string }
-interface GoogleItem { id: string; summary?: string; htmlLink: string; start: GoogleDate; end: GoogleDate }
-export interface GoogleEvent { id: string; title: string; url: string; start: string; end: string; allDay: boolean }
+export interface GoogleItem { id: string; summary?: string; htmlLink: string; start: GoogleDate; end: GoogleDate }
+export interface GoogleEvent { id: string; title: string; url: string; start: string; end?: string; allDay: boolean }
 
 class GoogleError extends Error {
   status: number
@@ -30,6 +39,8 @@ async function callServer(body: object): Promise<Tokens> {
 
 const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 
+const hasAllScopes = (scope = '') => SCOPES.every(s => scope.split(' ').includes(s))
+
 let pending: BroadcastChannel | undefined
 /** Abre a permissão do Google numa janela e devolve o código de autorização. */
 async function requestCode(redirectUri: string) {
@@ -41,32 +52,68 @@ async function requestCode(redirectUri: string) {
   const channel = pending = new BroadcastChannel('google-calendar')
   const answer = new Promise<CallbackMessage>(resolve => { channel.onmessage = ({ data }: MessageEvent<CallbackMessage>) => { if (data.state === state) resolve(data) } })
   popup.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: redirectUri, response_type: 'code',
-    scope: SCOPE, state, access_type: 'offline', prompt: 'consent', code_challenge: challenge, code_challenge_method: 'S256' })}`
+    scope: SCOPES.join(' '), state, access_type: 'offline', prompt: 'consent', code_challenge: challenge, code_challenge_method: 'S256' })}`
   const { code } = await answer
   channel.close()
   if (!code) throw new Error('O Google Agenda não foi conectado. Tente de novo e aceite a permissão.')
   return { code, codeVerifier }
 }
 
-async function fetchEvents(accessToken: string, range: { from: string; to: string }): Promise<GoogleEvent[]> {
-  const items: GoogleItem[] = []
+export const googleRequest = (accessToken: string, url: string, method = 'GET', body?: object) => fetch(url, { method, body: body && JSON.stringify(body),
+  headers: { Authorization: `Bearer ${accessToken}`, ...(body && { 'Content-Type': 'application/json' }) } })
+
+export async function fetchAll<T>(accessToken: string, url: string, query: Record<string, string>): Promise<T[]> {
+  const items: T[] = []
   let pageToken: string | undefined
   do {
-    const params = new URLSearchParams({ timeMin: range.from, timeMax: range.to, singleEvents: 'true', orderBy: 'startTime', maxResults: '250',
-      fields: 'nextPageToken,items(id,summary,htmlLink,start,end)', ...(pageToken && { pageToken }) })
-    const response = await fetch(`${EVENTS_URL}?${params}`, { headers: { Authorization: `Bearer ${accessToken}` } })
-    if (!response.ok) throw new Error('Não foi possível carregar o Google Agenda.')
-    const page = await response.json() as { items?: GoogleItem[]; nextPageToken?: string }
+    const response = await googleRequest(accessToken, `${url}?${new URLSearchParams({ ...query, ...(pageToken && { pageToken }) })}`)
+    if (!response.ok) throw new Error(`Google respondeu ${response.status}`)
+    const page = await response.json() as { items?: T[]; nextPageToken?: string }
     items.push(...page.items ?? [])
     pageToken = page.nextPageToken
   } while (pageToken)
-  return items.map(i => ({ id: `google:${i.id}`, title: i.summary ?? 'Ocupado', url: i.htmlLink, allDay: !!i.start.date,
-    start: (i.start.dateTime ?? i.start.date)!, end: (i.end.dateTime ?? i.end.date)! }))
+  return items
 }
 
-/** Conecta uma vez e reconecta sozinho: a autorização fica criptografada com a senha do cofre. */
-export function useGoogleCalendar(range: { from: string; to: string } | null) {
-  const v = useVault(); const qc = useQueryClient()
+async function fetchCalendars(accessToken: string, range: Range): Promise<Loaded> {
+  const calendars = await fetchAll<{ id: string }>(accessToken, `${CALENDAR_API}/users/me/calendarList`, { fields: 'nextPageToken,items(id)' })
+  return settle(calendars.map(async ({ id: calendarId }) => {
+    const items = await fetchAll<GoogleItem>(accessToken, `${CALENDAR_API}/calendars/${encodeURIComponent(calendarId)}/events`, {
+      timeMin: range.from, timeMax: range.to, singleEvents: 'true', orderBy: 'startTime', maxResults: '250', fields: 'nextPageToken,items(id,summary,htmlLink,start,end)' })
+    return items.filter(i => !i.id.startsWith(EVENT_PREFIX)).map(i => ({ id: `google:${calendarId}:${i.id}`, title: i.summary ?? 'Ocupado', url: i.htmlLink, allDay: !!i.start.date,
+      start: (i.start.dateTime ?? i.start.date)!, end: (i.end.dateTime ?? i.end.date)! }))
+  }))
+}
+
+// A API de tarefas informa só o dia do prazo, nunca o horário.
+async function fetchTasks(accessToken: string, range: Range): Promise<Loaded> {
+  const day = (iso: string) => `${format(new Date(iso), 'yyyy-MM-dd')}T00:00:00Z`
+  const lists = await fetchAll<{ id: string }>(accessToken, `${TASKS_API}/users/@me/lists`, { fields: 'nextPageToken,items(id)' })
+  return settle(lists.map(async ({ id: listId }) => {
+    const items = await fetchAll<GoogleTask>(accessToken, `${TASKS_API}/lists/${encodeURIComponent(listId)}/tasks`, {
+      dueMin: day(range.from), dueMax: day(range.to), showCompleted: 'true', showHidden: 'true', maxResults: '100', fields: 'nextPageToken,items(id,title,due,status,webViewLink)' })
+    return items.filter(i => i.due).map(i => ({ id: `task:${i.id}`, title: `${i.status === 'completed' ? 'Tarefa concluída' : 'Tarefa'}: ${i.title || 'sem título'}`,
+      url: i.webViewLink ?? 'https://tasks.google.com', allDay: true, start: i.due!.slice(0, 10) }))
+  }))
+}
+
+/** Uma agenda com falha não esconde as outras: junta o que carregou e avisa que faltou algo. */
+async function settle(requests: Promise<GoogleEvent[]>[]): Promise<Loaded> {
+  const results = await Promise.allSettled(requests)
+  return { events: results.flatMap(r => r.status === 'fulfilled' ? r.value : []), incomplete: results.some(r => r.status === 'rejected') }
+}
+
+async function fetchEverything(accessToken: string, range: Range) {
+  const [calendars, tasks] = await Promise.allSettled([fetchCalendars(accessToken, range), fetchTasks(accessToken, range)])
+  const loaded = [calendars, tasks].flatMap(r => r.status === 'fulfilled' ? [r.value] : [])
+  const failed = (r: PromiseSettledResult<Loaded>) => r.status === 'rejected' || r.value.incomplete
+  const missing = [failed(calendars) && 'agendas', failed(tasks) && 'tarefas'].filter(Boolean).join(' e ')
+  return { events: loaded.flatMap(l => l.events), warning: missing && `Não foi possível carregar todas as ${missing} do Google.` }
+}
+
+/** Renova o acesso sozinho: a autorização fica criptografada com a senha do cofre. */
+export function useGoogleToken() {
+  const v = useVault()
   const readRefreshToken = async () => {
     const { data, error } = await supabase.from('google_connections').select('token_enc').maybeSingle(); if (error) throw error
     return data ? v.decText(data.token_enc) : null
@@ -74,24 +121,32 @@ export function useGoogleCalendar(range: { from: string; to: string } | null) {
   const forget = async () => { const { data } = await supabase.auth.getUser()
     const { error } = await supabase.from('google_connections').delete().eq('owner_id', data.user!.id); if (error) throw error }
 
-  const token = useQuery({ queryKey: TOKEN_KEY, staleTime: RENEW_MS, refetchInterval: RENEW_MS, retry: 1, queryFn: async () => {
+  const token = useQuery({ queryKey: TOKEN_KEY, staleTime: RENEW_MS, refetchInterval: RENEW_MS, retry: 1, queryFn: async (): Promise<{ accessToken?: string; outdated?: boolean } | null> => {
     const refreshToken = await readRefreshToken()
     if (!refreshToken) return null
-    try { return (await callServer({ refreshToken })).accessToken } catch (e) {
+    try { const { accessToken, scope } = await callServer({ refreshToken }); return hasAllScopes(scope) ? { accessToken } : { outdated: true } } catch (e) {
       if (e instanceof GoogleError && e.status === 409) { await forget(); return null }
       throw e
     } } })
-  const accessToken = token.data ?? null
-  const events = useQuery({ enabled: !!accessToken && !!range, queryKey: ['google-events', range, accessToken], gcTime: 0, retry: 1,
-    queryFn: () => fetchEvents(accessToken!, range!) })
+  return { token, accessToken: token.data?.accessToken ?? null, readRefreshToken, forget }
+}
+
+export function useGoogleCalendar(range: Range | null) {
+  const v = useVault(); const qc = useQueryClient(); const { token, accessToken, readRefreshToken, forget } = useGoogleToken()
+  const events = useQuery({ enabled: !!accessToken && !!range, queryKey: ['google-events', range, accessToken], gcTime: 0, retry: 1, refetchInterval: REFRESH_MS,
+    queryFn: () => fetchEverything(accessToken!, range!) })
 
   async function connect() {
     const redirectUri = `${location.origin}/google-callback.html`
-    const { accessToken, refreshToken } = await callServer({ ...await requestCode(redirectUri), redirectUri })
+    const { accessToken, refreshToken, scope } = await callServer({ ...await requestCode(redirectUri), redirectUri })
+    if (!hasAllScopes(scope)) throw new Error('Faltou uma permissão. Conecte de novo e marque todas as caixinhas na tela do Google.')
     if (!refreshToken) throw new Error('O Google não liberou a conexão automática. Tente de novo.')
+    // Pode ser outra conta: esquece o que foi sincronizado antes, para enviar tudo de novo.
+    const { data } = await supabase.auth.getUser()
+    const { error: resetError } = await supabase.from('google_sync').delete().eq('owner_id', data.user!.id); if (resetError) throw resetError
     const { error } = await supabase.from('google_connections').upsert({ token_enc: await v.encText(refreshToken), updated_at: new Date().toISOString() }, { onConflict: 'owner_id' })
     if (error) throw error
-    await qc.cancelQueries({ queryKey: TOKEN_KEY }); qc.setQueryData(TOKEN_KEY, accessToken)
+    await qc.cancelQueries({ queryKey: TOKEN_KEY }); qc.setQueryData(TOKEN_KEY, { accessToken })
   }
   async function disconnect() {
     const refreshToken = await readRefreshToken()
@@ -100,5 +155,6 @@ export function useGoogleCalendar(range: { from: string; to: string } | null) {
     if (refreshToken) await callServer({ refreshToken, revoke: true }).catch(() => {
       throw new Error('O app foi desconectado, mas o Google não confirmou. Remova o acesso também em myaccount.google.com/permissions.') })
   }
-  return { connected: !!accessToken, loading: token.isLoading, events: accessToken ? events.data ?? [] : [], error: (token.error ?? events.error) as Error | null, connect, disconnect }
+  const warning = token.error ? 'Não foi possível conectar ao Google Agenda.' : token.data?.outdated ? 'Conecte o Google Agenda de novo para deixar tudo igual nos dois lados.' : events.data?.warning
+  return { connected: !!accessToken, loading: token.isLoading, events: accessToken ? events.data?.events ?? NO_EVENTS : NO_EVENTS, warning, connect, disconnect }
 }

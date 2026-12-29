@@ -6,7 +6,7 @@ import timeGridPlugin from '@fullcalendar/timegrid'
 import dayGridPlugin from '@fullcalendar/daygrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import ptBr from '@fullcalendar/core/locales/pt-br'
-import { addDays, addMinutes, differenceInCalendarDays, differenceInMinutes, format, startOfDay } from 'date-fns'
+import { addDays, addMinutes, differenceInCalendarDays, differenceInMinutes, format, startOfDay, isSameDay } from 'date-fns'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import AppointmentForm from '../components/AppointmentForm'
 import ColorDots from '../components/ColorDots'
@@ -14,6 +14,7 @@ import EventMenu from '../components/EventMenu'
 import TodaySessions from '../components/TodaySessions'
 import { emptyDraft, type AppointmentDraft } from '../lib/appointmentDraft'
 import { useGoogleCalendar } from '../lib/googleCalendar'
+import { useSyncWarning } from '../lib/googleSync'
 import { supabase } from '../lib/supabase'
 import { occurrences, type RecurrenceRule } from '../lib/recurrence'
 import { canMarkDone, eventColor, eventTitle, STATUS_META, type Appointment, type Patient, type Status } from '../lib/types'
@@ -37,6 +38,17 @@ async function extendOpenSeries() {
 
 const shiftWeekdays = (rule: RecurrenceRule | null, days: number) => rule && { ...rule, weekdays: rule.weekdays.map(w => (((w + days) % 7) + 7) % 7) }
 
+/** Mostra das 7h às 22h e amplia quando há algo marcado fora desse horário. */
+function visibleHours(items: { start: string; end?: string }[]) {
+  let from = 7, to = 22
+  for (const item of items) {
+    const start = new Date(item.start), end = new Date(item.end ?? item.start)
+    if (!isSameDay(start, end)) return { slotMinTime: '00:00:00', slotMaxTime: '24:00:00' }
+    from = Math.min(from, start.getHours()); to = Math.max(to, end.getHours() + (end.getMinutes() ? 1 : 0))
+  }
+  return { slotMinTime: `${String(from).padStart(2, '0')}:00:00`, slotMaxTime: `${to}:00:00` }
+}
+
 export default function Agenda() {
   const qc = useQueryClient(); const formRef = useRef<HTMLFormElement>(null); const selRef = useRef<HTMLDivElement>(null)
   const [formOpen, setFormOpen] = useState(false)
@@ -54,7 +66,7 @@ export default function Agenda() {
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
       .gte('start_at', range!.from).lt('start_at', range!.to).order('start_at'); if (error) throw error
     return data as Appointment[] } })
-  const google = useGoogleCalendar(range)
+  const google = useGoogleCalendar(range); const syncWarning = useSyncWarning()
   const runGoogle = (action: () => Promise<void>) => { setErr(''); action().catch((e: Error) => setErr(e.message)) }
   const today = useQuery({ enabled: extended.isSuccess, queryKey: ['appts', 'today'], queryFn: async () => {
     const start = startOfDay(new Date())
@@ -130,10 +142,10 @@ export default function Agenda() {
       <button onClick={() => setFormOpen(!formOpen)}>{formOpen ? 'Fechar' : 'Agendar'}</button></div>
     {today.data && <TodaySessions sessions={today.data} onStatus={setStatus} />}
     {formOpen && <AppointmentForm ref={formRef} draft={form} patients={active} pending={create.isPending} onChange={patch => setForm(f => ({ ...f, ...patch }))} onSubmit={() => { setErr(''); create.mutate() }} />}
-    {(err || google.error) && <p className="err" role="alert">{err || google.error?.message}</p>}
+    {[err, google.warning, google.connected && syncWarning].map(w => w && <p key={w} className="err" role="alert">{w}</p>)}
     <div className="row" style={{ marginBottom: 8 }}>{Object.values(STATUS_META).map(m =>
       <span key={m.label} className="mut"><span className="dot" style={{ background: m.color }} />{m.label}</span>)}
-      {google.connected && <span className="mut"><span className="dot google-dot" />Google Agenda (só leitura)</span>}
+      {google.connected && <span className="mut"><span className="dot google-dot" />Google Agenda</span>}
       <span className="mut">Clique num horário vazio para agendar; arraste para remarcar; clique com o botão direito para mudar a situação ou a cor.</span></div>
 
     {sel && <div className="card" ref={selRef}><div className="row"><b style={{ flex: 1 }}>{eventTitle(sel)} — {new Date(sel.start_at).toLocaleString('pt-BR', { dateStyle: 'full', timeStyle: 'short' })}</b>
@@ -153,7 +165,7 @@ export default function Agenda() {
       <p><button className="link" onClick={() => confirm('Excluir só este horário?') && remove.mutate()}>excluir só este horário</button></p></div>}
 
     <div className="card"><FullCalendar plugins={[timeGridPlugin, dayGridPlugin, interactionPlugin]} locale={ptBr}
-      initialView={window.innerWidth < 760 ? 'timeGridDay' : 'timeGridWeek'} height="auto" slotMinTime="07:00:00" slotMaxTime="22:00:00" allDaySlot={google.events.some(e => e.allDay)} eventAllow={span => !span.allDay}
+      initialView={window.innerWidth < 760 ? 'timeGridDay' : 'timeGridWeek'} height="auto" {...visibleHours([...(appts.data ?? []).map(a => ({ start: a.start_at, end: a.end_at })), ...google.events.filter(e => !e.allDay)])} allDaySlot={google.events.some(e => e.allDay)} eventAllow={span => !span.allDay}
       nowIndicator selectable editable selectMirror
       headerToolbar={{ left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' }}
       datesSet={d => setRange({ from: d.start.toISOString(), to: d.end.toISOString() })}

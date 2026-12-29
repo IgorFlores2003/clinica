@@ -5,6 +5,7 @@ import { supabase, configured } from './lib/supabase'
 import { useProfile } from './lib/useProfile'
 import { VaultGate } from './lib/vault'
 import MfaGate from './lib/MfaGate'
+import { GoogleSync } from './lib/googleSync'
 import Avatar from './components/Avatar'
 import Logo from './components/Logo'
 import Login from './pages/Login'
@@ -33,7 +34,7 @@ export default function App() {
   if (loading) return loadingPage
   if (!session) return <Login />
   return (
-    <MfaGate key={session.user.id}><VaultGate><div className="shell">
+    <MfaGate key={session.user.id}><VaultGate><GoogleSync /><div className="shell">
       <nav className="no-print">
         <div className="brand"><Logo variant="name" width={160} /><Logo variant="symbol" width={24} /></div>
         <NavLink to="/agenda">Agenda</NavLink>

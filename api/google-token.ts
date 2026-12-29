@@ -31,7 +31,7 @@ export async function POST(request: Request) {
   if (!grant) return reply(400, { error: 'invalid_request' })
 
   const google = await post('https://oauth2.googleapis.com/token', { client_id: CLIENT_ID, client_secret: GOOGLE_CLIENT_SECRET.trim(), ...grant })
-  const token = await google.json().catch(() => ({})) as { access_token?: string; refresh_token?: string; error?: string }
+  const token = await google.json().catch(() => ({})) as { access_token?: string; refresh_token?: string; scope?: string; error?: string }
   if (!google.ok || !token.access_token) return reply(token.error === 'invalid_grant' ? 409 : 502, { error: token.error ?? 'google_error' })
-  return reply(200, { accessToken: token.access_token, refreshToken: token.refresh_token })
+  return reply(200, { accessToken: token.access_token, refreshToken: token.refresh_token, scope: token.scope })
 }
