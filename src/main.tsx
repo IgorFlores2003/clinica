@@ -6,6 +6,7 @@ import { AuthProvider } from './lib/useAuth'
 import { supabase } from './lib/supabase'
 import { showToast } from './lib/toast'
 import App from './App'
+import UpdateNotice from './components/UpdateNotice'
 import './index.css'
 
 // Após um deploy, uma aba antiga pode pedir um arquivo que não existe mais: recarrega, no máximo uma vez por minuto.
@@ -28,6 +29,7 @@ const qc = new QueryClient({ mutationCache, defaultOptions: { queries: { staleTi
 supabase.auth.onAuthStateChange(event => { if (event === 'SIGNED_OUT') qc.clear() })
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
+    <UpdateNotice />
     <QueryClientProvider client={qc}>
       <AuthProvider><BrowserRouter><App /></BrowserRouter></AuthProvider>
     </QueryClientProvider>
