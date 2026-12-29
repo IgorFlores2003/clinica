@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
@@ -6,7 +7,8 @@ import PatientForm, { toForm, toRow } from '../components/PatientForm'
 import RecordDoc from '../components/RecordDoc'
 import SessionDocs from '../components/SessionDocs'
 import Documents from '../components/Documents'
-import PatientTests from '../components/PatientTests'
+
+const PatientTests = lazy(() => import('../components/PatientTests'))
 
 const tabs = ['Dados', 'Anamnese', 'Formulação', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
 
@@ -29,7 +31,7 @@ export default function PatientDetail() {
     {tab === 'Contrato' && <RecordDoc patientId={p.id} kind="contrato" />}
     {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
     {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
-    {tab === 'Testes' && <PatientTests patientId={p.id} />}
+    {tab === 'Testes' && <Suspense fallback={<p>Carregando…</p>}><PatientTests patientId={p.id} /></Suspense>}
     {tab === 'Documentos' && <Documents patientId={p.id} />}
   </>)
 }

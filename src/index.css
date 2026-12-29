@@ -5,15 +5,11 @@
   --serif:"Playfair Display",Georgia,serif;
   --sans:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-/* .sheet repete a paleta clara: o prontuário é papel mesmo no tema escuro */
-:root,.sheet{
+:root{
+  color-scheme:only light;
   --bg:#f8f2e8; --card:#fffcf6; --ink:#38241d; --mut:#725740; --line:#eadcc9;
   --pri:#38241d; --pri-ink:#f8f2e8; --pri-soft:#eadcc9; --pri-hover:#725740; --accent:#a48651;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#271813; --card:#38241d; --ink:#f8f2e8; --mut:#ceb79a; --line:#5a4236;
-  --pri:#eadcc9; --pri-ink:#38241d; --pri-soft:#4b342a; --pri-hover:#ceb79a; --accent:#a48651;
-}}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.5 var(--sans);background:var(--bg);color:var(--ink)}
 h1,h2,h3{font-family:var(--serif);font-weight:500}
