@@ -12,7 +12,8 @@ const MESSAGES: Record<string, string> = {
   unauthorized: 'Seu acesso expirou. Entre de novo e tente outra vez.', mfa_required: 'Seu acesso expirou. Entre de novo e tente outra vez.',
   too_large: `O PDF precisa ter até ${MAX_PDF_MB} MB.`, not_pdf: 'Esse arquivo não é um PDF.',
   unreadable: 'Não foi possível ler esse PDF. Confira se ele abre normalmente e não tem senha.',
-  no_credit: 'A conta da inteligência artificial está sem crédito. Adicione crédito para voltar a ler PDFs.',
+  quota: 'O limite de uso da inteligência artificial foi atingido. Tente de novo mais tarde.',
+  bad_key: 'A chave da inteligência artificial não foi aceita. Confira a chave na Vercel.',
   not_scale: 'Esse PDF não parece ser um teste ou escala em branco.',
 }
 

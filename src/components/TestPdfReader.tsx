@@ -13,7 +13,7 @@ export default function TestPdfReader({ onRead }: { onRead: (test: ScannedTest) 
   return <div className="pdf-drop" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); read(e.dataTransfer.files[0]) }}>
     <label className="file-button">{reading ? 'Lendo o PDF…' : 'Preencher a partir de um PDF'}
       <input type="file" accept="application/pdf,.pdf" disabled={reading} onChange={e => { read(e.target.files?.[0]); e.target.value = '' }} /></label>
-    <p className="mut hint">Escolha ou arraste um PDF de até {MAX_PDF_MB} MB. Ele é enviado para uma inteligência artificial (Claude, da Anthropic): use só a escala em branco, nunca uma já respondida ou com dados de paciente.</p>
+    <p className="mut hint">Escolha ou arraste um PDF de até {MAX_PDF_MB} MB. Ele é enviado para o Gemini, do Google, que no plano gratuito pode guardar o conteúdo e mostrá-lo a revisores. Use só escala em branco e que você possa compartilhar, nunca uma já respondida ou com dados de paciente.</p>
     {reading && <p className="mut" role="status">Isso pode levar até um minuto.</p>}
     {error && <p className="err" role="alert">{error}</p>}
     {warnings && <div role="status"><p><b>Campos preenchidos. Confira tudo com o PDF antes de salvar.</b></p>
