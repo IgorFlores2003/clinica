@@ -8,7 +8,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       // Nunca cachear respostas da API (dados sensíveis): só o shell do app.
-      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'], navigateFallbackDenylist: [/^\/rest/, /^\/auth/] },
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'], navigateFallbackDenylist: [/^\/rest/, /^\/auth/, /^\/api/, /^\/google-callback/] },
       manifest: {
         name: 'Yasmim Daina · Psicologia', short_name: 'Yasmim Daina', lang: 'pt-BR',
         theme_color: '#38241d', background_color: '#f8f2e8', display: 'standalone',

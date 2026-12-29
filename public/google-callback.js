@@ -1,6 +1,6 @@
-const params = new URLSearchParams(location.hash.slice(1))
+const params = new URLSearchParams(location.search)
 history.replaceState(null, '', location.pathname)
 const channel = new BroadcastChannel('google-calendar')
-channel.postMessage({ state: params.get('state'), token: params.get('access_token'), expiresIn: Number(params.get('expires_in')), error: params.get('error') })
+channel.postMessage({ state: params.get('state'), code: params.get('code'), error: params.get('error') })
 channel.close()
 window.close()

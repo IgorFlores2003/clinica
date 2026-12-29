@@ -13,7 +13,7 @@ import ColorDots from '../components/ColorDots'
 import EventMenu from '../components/EventMenu'
 import TodaySessions from '../components/TodaySessions'
 import { emptyDraft, type AppointmentDraft } from '../lib/appointmentDraft'
-import { connectGoogle, disconnectGoogle, useGoogleEvents } from '../lib/googleCalendar'
+import { useGoogleCalendar } from '../lib/googleCalendar'
 import { supabase } from '../lib/supabase'
 import { occurrences, type RecurrenceRule } from '../lib/recurrence'
 import { canMarkDone, eventColor, eventTitle, STATUS_META, type Appointment, type Patient, type Status } from '../lib/types'
@@ -54,7 +54,8 @@ export default function Agenda() {
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
       .gte('start_at', range!.from).lt('start_at', range!.to).order('start_at'); if (error) throw error
     return data as Appointment[] } })
-  const google = useGoogleEvents(range)
+  const google = useGoogleCalendar(range)
+  const runGoogle = (action: () => Promise<void>) => { setErr(''); action().catch((e: Error) => setErr(e.message)) }
   const today = useQuery({ enabled: extended.isSuccess, queryKey: ['appts', 'today'], queryFn: async () => {
     const start = startOfDay(new Date())
     const { data, error } = await supabase.from('appointments').select('*, patients(full_name)')
@@ -124,8 +125,8 @@ export default function Agenda() {
 
   return (<>
     <div className="row"><h1 style={{ flex: 1 }}>Agenda</h1>
-      {google.connected ? <button className="link" onClick={disconnectGoogle}>Desconectar Google</button>
-        : <button className="ghost" onClick={() => { setErr(''); connectGoogle(setErr) }}>Conectar Google Agenda</button>}
+      {google.connected ? <button className="link" onClick={() => runGoogle(google.disconnect)}>Desconectar Google</button>
+        : !google.loading && <button className="ghost" onClick={() => runGoogle(google.connect)}>Conectar Google Agenda</button>}
       <button onClick={() => setFormOpen(!formOpen)}>{formOpen ? 'Fechar' : 'Agendar'}</button></div>
     {today.data && <TodaySessions sessions={today.data} onStatus={setStatus} />}
     {formOpen && <AppointmentForm ref={formRef} draft={form} patients={active} pending={create.isPending} onChange={patch => setForm(f => ({ ...f, ...patch }))} onSubmit={() => { setErr(''); create.mutate() }} />}
