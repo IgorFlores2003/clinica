@@ -83,6 +83,19 @@ button.color-dot:hover:not(:disabled){filter:brightness(1.12)}
   --fc-button-bg-color:var(--pri);--fc-button-border-color:var(--pri);--fc-button-active-bg-color:var(--pri-hover);--fc-button-active-border-color:var(--pri-hover);
   --fc-button-hover-bg-color:var(--pri-hover);--fc-button-hover-border-color:var(--pri-hover);--fc-button-text-color:var(--pri-ink)}
 .fc .fc-toolbar-title{font-family:var(--serif)}
+/* Anamnese */
+.anam{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:24px}.anam aside{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow-y:auto;padding-right:6px}
+.anam h2{margin:0;font-size:28px}.anam-kicker{margin:0;font-size:14px}.anam-select{display:none}
+.anam-nav h3{margin:16px 0 4px;color:var(--mut);font:600 13px var(--sans)}.anam-nav button.link{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:7px 10px;border-radius:8px;text-align:left;font-size:14px;color:var(--ink)}
+.anam-nav button.link:hover{background:#f5ece0}.anam-nav button[aria-current=true]{background:#eadcc9;font-weight:600}.anam-nav small{display:block;color:var(--mut);font-weight:400}.anam-nav button.link:has(small){display:block}
+.anam-count{padding:1px 7px;border-radius:10px;background:var(--pri);color:var(--pri-ink);font-size:12px}
+.anam-guide{margin:10px 0 18px;padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:#f8f1e7;font-size:15px}.anam-guide.urgent{border-color:#b3412f;background:#fbeeea}
+.anam-field{margin-bottom:14px}.anam-field .dcc-head{justify-content:flex-start}.anam-field .dcc-head label{flex:0 1 auto;text-align:left}.anam-use{margin-left:auto;font-size:12px}.anam-ask{margin:0 0 8px;font-size:15px}
+.anam-options select{flex:1;min-width:160px}.anam-options{margin-bottom:8px}.anam-terms{margin:0 0 10px}.chip{padding:5px 11px;border-radius:16px;font-size:13px}.anam-terms>.row{gap:6px;margin-top:8px}
+.anam-term{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}.anam-term p{margin:6px 0}
+.anam-row{justify-content:space-between;margin:18px 0 8px}.anam-row h3{margin:0}.anam-steps{justify-content:space-between;margin-top:20px}
+/* Papel timbrado */
+.letter table{width:100%;border-collapse:collapse}.letter td{padding:0 18mm;border:0;text-align:left;vertical-align:top}
 /* Edição de item da agenda */
 .editor-form{margin-top:14px;padding-top:8px;border-top:1px solid var(--line)}.hint{margin:4px 0 0;font-size:13px}.meet{margin-top:12px}
 .more{margin-top:12px}.more summary{cursor:pointer;color:var(--mut)}
@@ -126,6 +139,7 @@ button.dcc-info:hover,button.dcc-info[aria-expanded=true]{background:var(--pri);
   .dcc-actions{margin:20px -14px -18px;padding:12px 14px} button.dcc-info{flex-basis:28px;height:28px}
 }
 @media(max-width:760px){
+  .anam{display:block;padding:18px 14px}.anam aside{position:static;max-height:none;padding:0;margin-bottom:16px}.anam-list{display:none}.anam-select{display:block;margin-top:10px}.anam-use{display:none}
   .shell{flex-direction:column}
   nav{flex-direction:row;align-items:center;width:auto;height:auto;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 0 10px 10px}
   nav a{white-space:nowrap}
@@ -136,7 +150,19 @@ button.dcc-info:hover,button.dcc-info[aria-expanded=true]{background:var(--pri);
   .row:has(>h1){margin-bottom:12px}
   main{padding:14px} .fc .fc-toolbar{flex-direction:column;gap:8px}
 }
+@page letter{margin:0}@page letter-plain{margin:14mm 0}
 @media print{
+  .letter{page:letter;color:var(--ink);font-size:12px;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main:has(.letter){padding:0;max-width:none}.shell:has(.letter){display:block}body:has(.letter){background:#fff}
+  .letter thead td{padding-top:14mm;padding-bottom:9mm}.letter tfoot td{height:34mm}.letter h1{margin:0 0 6px;font-size:22px}.letter h2{margin:16px 0 6px;padding-bottom:3px;border-bottom:1px solid #ceb79a;font-size:16px;break-after:avoid}
+  .letter-item{margin-bottom:8px;break-inside:avoid}.letter-item p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .letter-mark{position:fixed;inset:0;display:grid;place-items:center;color:#38241d;opacity:.035;z-index:-1}
+  .letter footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;height:24mm;padding:0 18mm;border-top:1.2mm solid #a58550;background:#38241d;color:#f8f2e8}.letter footer div{display:grid;gap:3px}
+  /* Safari e iPhone não repetem cabeçalho e rodapé: ficam só no começo e no fim, com margem em todas as páginas. */
+  @supports (font:-apple-system-body){
+    .letter{page:letter-plain;position:relative}.letter thead,.letter tbody{display:table-row-group}.letter thead td{padding-top:0}.letter tfoot{display:none}
+    .letter-mark{position:absolute;inset:60mm 0 auto}.letter footer{position:static;margin-top:12mm;break-inside:avoid}
+  }
   .no-print,nav,.dcc-info,.dcc-tip{display:none!important}.print-only{display:block}
   main:has(.dcc){padding:0;max-width:none}.shell:has(.dcc){display:block}body:has(.dcc){background:#fff;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   .dcc{padding:0;border:0;box-shadow:none;background:none}.dcc-logo{text-align:center;margin-bottom:10px}.dcc h2{font-size:21px;margin-bottom:10px}

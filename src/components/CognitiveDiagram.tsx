@@ -1,49 +1,22 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment } from 'react'
 import { DIAGRAM_FIELDS as F, situationFields, type Diagram, type DiagramField } from '../lib/cognitiveDiagram'
+import { useDraft } from '../lib/useDraft'
+import DraftActions from './DraftActions'
+import HelpBalloon from './HelpBalloon'
 import Logo from './Logo'
 
 const FLOW: DiagramField[][] = [[F.experiences], [F.coreBeliefs], [F.rule, F.attitude, F.assumption], [F.coping, F.copingFunction]]
 const SITUATIONS = [1, 2, 3]
 
 export default function CognitiveDiagram({ initial, onSave }: { initial: Diagram; onSave: (diagram: Diagram) => Promise<void> }) {
-  const [values, setValues] = useState(initial); const [saved, setSaved] = useState(initial)
-  const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>(''); const [openHelp, setOpenHelp] = useState('')
-  const dirty = values !== saved
-  const latest = useRef({ values, dirty, onSave })
-  useEffect(() => { latest.current = { values, dirty, onSave } })
-
-  // Trocar de aba no app salva sozinho; fechar a página do navegador pede confirmação.
-  useEffect(() => () => {
-    const { values, dirty, onSave } = latest.current
-    if (dirty) onSave(values).catch(() => alert('A Conceituação Cognitiva não foi salva. Volte a essa aba e clique em Salvar.'))
-  }, [])
-  useEffect(() => {
-    if (!dirty) return
-    const warn = (e: BeforeUnloadEvent) => e.preventDefault()
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [dirty])
-  useEffect(() => {
-    if (!openHelp) return
-    const onPointer = (e: PointerEvent) => { if (!(e.target as Element).closest('.dcc-info,.dcc-tip')) setOpenHelp('') }
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenHelp('') }
-    document.addEventListener('pointerdown', onPointer); document.addEventListener('keydown', onKey)
-    return () => { document.removeEventListener('pointerdown', onPointer); document.removeEventListener('keydown', onKey) }
-  }, [openHelp])
-
-  async function save() {
-    const snapshot = values
-    setStatus('saving')
-    try { await onSave(snapshot); setSaved(snapshot); setStatus('saved') } catch { setStatus('error') }
-  }
+  const { values, setValues, dirty, status, save } = useDraft(initial, onSave, 'A Conceituação Cognitiva não foi salva. Volte a essa aba e clique em Salvar.')
 
   const field = ({ id, label, help, example }: DiagramField, type?: 'text' | 'date') => {
     const input = { id, value: values[id] ?? '', 'aria-describedby': `${id}_help`, autoComplete: 'off',
       onChange: (e: { target: { value: string } }) => setValues(v => ({ ...v, [id]: e.target.value })) }
     return <div key={id} className="dcc-field">
       <div className="dcc-head"><label htmlFor={id}>{label}</label>
-        <button type="button" className="dcc-info" aria-label={`Ajuda sobre ${label}`} aria-expanded={openHelp === id} onClick={() => setOpenHelp(openHelp === id ? '' : id)}>i</button>
-        <div id={`${id}_help`} role="tooltip" className={openHelp === id ? 'dcc-tip open' : 'dcc-tip'}><strong>{label}</strong>{help}<em>Exemplo: {example}</em></div></div>
+        <HelpBalloon id={`${id}_help`} label={label} help={help} example={example} /></div>
       {type ? <input type={type} {...input} /> : <div className="dcc-grow" data-value={input.value}><textarea rows={1} {...input} /></div>}
     </div>
   }
@@ -61,9 +34,6 @@ export default function CognitiveDiagram({ initial, onSave }: { initial: Diagram
     <i className="dcc-arrow" aria-hidden="true" />
     <div className="dcc-row dcc-1">{field(F.maintenance)}{field(F.basis)}</div>
     <p className="mut dcc-source">Adaptação clínica de J. S. Beck, Terapia cognitivo-comportamental, 3ª ed., Artmed, 2022, cap. 3 e Apêndice B.</p>
-    <div className="row dcc-actions no-print"><button type="button" disabled={status === 'saving'} onClick={save}>{status === 'saving' ? 'Salvando…' : 'Salvar'}</button>
-      <button type="button" className="ghost" onClick={() => window.print()}>Imprimir / PDF</button>
-      {status === 'error' ? <span className="err" role="alert">Não foi possível salvar. Tente de novo.</span>
-        : <span className="mut" role="status">{dirty ? 'Alterações não salvas' : status === 'saved' && 'Salvo (criptografado)'}</span>}</div>
+    <DraftActions status={status} dirty={dirty} onSave={() => save()} onPrint={() => window.print()} />
   </section>
 }

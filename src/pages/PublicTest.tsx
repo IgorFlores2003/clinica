@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
+import Letterhead from '../components/Letterhead'
 import Logo from '../components/Logo'
+import { printAs } from '../lib/printAs'
 import { supabase } from '../lib/supabase'
 
 const Notice = ({ children }: { children: ReactNode }) =>
@@ -14,7 +16,10 @@ export default function PublicTest() {
   useEffect(() => { supabase.rpc('get_test', { p_token: token }).then(({ data }) => { setT(data); if (data) setAns(data.questions.map(() => null)) }) }, [token])
   if (t === undefined) return <div className="center">Carregando…</div>
   if (!t) return <Notice><p>Este link é inválido, expirou ou já foi respondido.</p></Notice>
-  if (done) return <Notice><h2>Respostas enviadas</h2><p>Obrigada por responder. Você já pode fechar esta página.</p></Notice>
+  if (done) return <><div className="no-print"><Notice><h2>Respostas enviadas</h2><p>Obrigada por responder. Se quiser, guarde uma cópia agora: depois de fechar esta página, o link não abre mais.</p>
+    <button onClick={() => printAs(`Respostas - ${t.name}`)}>Baixar PDF das respostas</button><p className="mut hint">Na tela que abrir, escolha “Salvar como PDF”. No iPhone, toque em compartilhar e depois em “Salvar em Arquivos”. O PDF fica só com você; evite salvar em aparelho de outra pessoa.</p></Notice></div>
+    <Letterhead><h1>{t.name}</h1><p>Respondido em {new Date().toLocaleDateString('pt-BR')}</p>
+      {t.questions.map((q, i) => <div key={i} className="letter-item"><b>{i + 1}. {q}</b><p>{t.options.find(o => o.value === ans[i])?.label}</p></div>)}</Letterhead></>
   async function send() {
     const { error } = await supabase.rpc('submit_test', { p_token: token, p_answers: ans })
     if (error) setErr('Não foi possível enviar. O link pode ter expirado.'); else setDone(true)

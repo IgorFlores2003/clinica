@@ -1,0 +1,3354 @@
+{
+ "sections": [
+  {
+   "id": "A",
+   "group": "Abertura e demanda",
+   "title": "Identificação e contato",
+   "guide": "Comece pela forma como a pessoa quer ser chamada. Reaproveite o cadastro existente e confirme apenas o que for relevante.",
+   "fields": [
+    {
+     "id": "A01",
+     "label": "Nome de uso",
+     "use": "Pré-consulta opcional",
+     "ask": "Como você gostaria que eu te chamasse?",
+     "help": "Registre o nome de uso ou social e, se a pessoa desejar, os pronomes. Mantenha dados civis necessários em cadastro próprio."
+    },
+    {
+     "id": "A02",
+     "label": "Nascimento",
+     "use": "Pré-consulta opcional",
+     "ask": "Qual é sua data de nascimento?",
+     "help": "Calcule a idade na data da entrevista. Use esse contexto ao perguntar sobre transições e responsabilidades."
+    },
+    {
+     "id": "A03",
+     "label": "Localidade",
+     "use": "Pré-consulta opcional",
+     "ask": "Em que cidade, estado e país você vive hoje?",
+     "help": "Considere fuso horário e rede de cuidado disponível. No atendimento remoto, confira também o local da sessão."
+    },
+    {
+     "id": "A04",
+     "label": "Contato seguro",
+     "use": "Pré-consulta opcional",
+     "ask": "Qual canal e horário são seguros para combinar sessões com você?",
+     "help": "Pergunte se alguém acessa as mensagens e se pode deixar recado. Registre telefone ou e-mail somente quando necessário."
+    },
+    {
+     "id": "A05",
+     "label": "Comunicação",
+     "use": "Pré-consulta opcional",
+     "ask": "Em qual idioma você prefere conversar? Algum recurso tornaria o atendimento mais confortável ou acessível?",
+     "help": "Considere leitura, audição, visão, pausas, mobilidade e comunicação alternativa. Registre a adaptação acordada."
+    },
+    {
+     "id": "A06",
+     "label": "Motivo em poucas palavras",
+     "use": "Pré-consulta opcional",
+     "ask": "O que te fez buscar psicoterapia neste momento?",
+     "help": "Deixe espaço para a pessoa contar com as próprias palavras. Ofereça a possibilidade de falar só na sessão."
+    },
+    {
+     "id": "A07",
+     "label": "Expectativa inicial",
+     "use": "Pré-consulta opcional",
+     "ask": "O que você gostaria que mudasse com a terapia?",
+     "help": "Registre a resposta inicial sem exigir uma meta fechada."
+    },
+    {
+     "id": "A08",
+     "label": "Preferência de acolhimento",
+     "use": "Pré-consulta opcional",
+     "ask": "Há algo que você prefere conversar pessoalmente ou que gostaria que eu soubesse antes do encontro?",
+     "help": "Explique que pode deixar campos em branco. Nunca use esta resposta como canal de atendimento urgente."
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "group": "Abertura e demanda",
+   "title": "Abertura e condições do encontro",
+   "guide": "Registre os combinados e verifique se é possível conversar com privacidade. Use esta seção também quando as condições mudarem.",
+   "fields": [
+    {
+     "id": "B01",
+     "label": "Registro da entrevista",
+     "use": "Registro clínico",
+     "ask": "Vincule código do caso, data e hora, profissional, registro profissional, modalidade e número do encontro.",
+     "help": "Inclua a data da atualização se completar a entrevista em outra sessão. Identifique a pessoa responsável pelas anotações."
+    },
+    {
+     "id": "B02",
+     "label": "Participantes e fontes",
+     "use": "Registro clínico",
+     "ask": "Quem está presente? Quais informações vêm do paciente, de terceiros ou de documentos?",
+     "help": "Identifique cada fonte e sua data. Registre o motivo e os limites da participação de terceiros. Reserve espaço individual."
+    },
+    {
+     "id": "B03",
+     "label": "Privacidade",
+     "use": "Em sessão",
+     "ask": "Você pode falar com liberdade agora? Alguém consegue ouvir ou acompanhar esta conversa?",
+     "help": "Em caso de pouca privacidade, combine uma alternativa antes de abordar violência, sexualidade ou outras questões sensíveis."
+    },
+    {
+     "id": "B04",
+     "label": "Local no atendimento remoto",
+     "use": "Se pertinente",
+     "ask": "Onde você está agora e como posso retomar o contato se a chamada cair?",
+     "help": "Confirme localização suficiente para viabilizar ajuda, telefone de retorno e alternativa de conexão. Atualize se houver deslocamento."
+    },
+    {
+     "id": "B05",
+     "label": "Pessoa de apoio",
+     "use": "Em sessão",
+     "ask": "Se houver uma emergência, quem seria uma pessoa segura para contatar? Como posso localizá-la?",
+     "help": "Registre nome de uso, vínculo, contato, limites e circunstâncias combinadas. Não presuma que um familiar seja seguro."
+    },
+    {
+     "id": "B06",
+     "label": "Acordos de cuidado",
+     "use": "Registro clínico",
+     "ask": "Registre a explicação sobre o atendimento, o sigilo e seus limites, o registro clínico e as dúvidas apresentadas.",
+     "help": "Documente a compreensão e a concordância. Separe autorizações específicas, como contato com outro profissional, de acordos gerais."
+    },
+    {
+     "id": "B07",
+     "label": "Condições e continuidade",
+     "use": "Registro clínico",
+     "ask": "Registre frequência, duração, contatos entre sessões, cancelamentos e encaminhamento em caso de urgência.",
+     "help": "Confirme como acessar ajuda fora da sessão. Registre se houver necessidade de outra modalidade ou de apoio presencial."
+    },
+    {
+     "id": "B08",
+     "label": "Disponibilidade hoje",
+     "use": "Em sessão",
+     "ask": "Algo pode dificultar nossa conversa hoje, como cansaço, dor, medicação ou falta de tempo?",
+     "help": "Combine ritmo e pausas. Se houver alteração aguda ou perigo, priorize avaliação e proteção antes do roteiro."
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "group": "Abertura e demanda",
+   "title": "Demanda e motivo da procura",
+   "guide": "Ouça a narrativa inicial antes de detalhar. Diferencie o pedido da pessoa das expectativas de quem a encaminhou.",
+   "fields": [
+    {
+     "id": "C01",
+     "label": "Queixa principal",
+     "use": "Em sessão",
+     "ask": "Por onde você gostaria de começar? O que está mais difícil hoje?",
+     "help": "Registre a expressão usada pela pessoa. Pergunte o sentido de termos como “crise”, “bloqueio” ou “descontrole”."
+    },
+    {
+     "id": "C02",
+     "label": "Por que agora",
+     "use": "Em sessão",
+     "ask": "O que mudou para você procurar ajuda justamente agora?",
+     "help": "Explore um evento recente, acúmulo de dificuldades, acesso ao cuidado ou uma oportunidade de mudança."
+    },
+    {
+     "id": "C03",
+     "label": "Origem da procura",
+     "use": "Em sessão",
+     "ask": "A decisão de vir partiu de você? Houve indicação, pedido ou pressão de alguém?",
+     "help": "Se houver encaminhamento, identifique a pergunta do encaminhador e o que a pessoa deseja para si."
+    },
+    {
+     "id": "C04",
+     "label": "Prioridades",
+     "use": "Em sessão",
+     "ask": "Se pudéssemos começar por uma dificuldade, qual faria mais diferença? O que também precisa de atenção?",
+     "help": "Ordene as demandas em conjunto. Abra um registro de evolução para cada problema com história própria."
+    },
+    {
+     "id": "C05",
+     "label": "Vivência do problema",
+     "use": "Em sessão",
+     "ask": "Como você entende o que está acontecendo? O que mais te preocupa nessa situação?",
+     "help": "Diferencie explicações pessoais de fatos e de hipóteses profissionais. Pergunte como pessoas próximas entendem a questão."
+    },
+    {
+     "id": "C06",
+     "label": "Sofrimento atual",
+     "use": "Em sessão",
+     "ask": "Quanto isso está pesando na sua vida hoje? Como você percebe esse peso?",
+     "help": "Se ajudar, use uma nota de 0 a 10, de nenhum incômodo ao maior imaginável, com exemplo concreto e data. Não some notas."
+    },
+    {
+     "id": "C07",
+     "label": "Mudança percebida",
+     "use": "Em sessão",
+     "ask": "O que você faz de modo diferente desde que isso começou? O que continua fazendo bem?",
+     "help": "Investigue esforço, sofrimento oculto e adaptações. Desempenho semelhante pode exigir muito mais energia."
+    },
+    {
+     "id": "C08",
+     "label": "Necessidade imediata",
+     "use": "Em sessão",
+     "ask": "Antes de seguirmos, existe alguma coisa que precisa de ajuda ou proteção ainda hoje?",
+     "help": "Se houver preocupação, avance diretamente para segurança e avalie a situação em tempo real."
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "group": "Abertura e demanda",
+   "title": "História da dificuldade atual",
+   "guide": "Repita este bloco para cada dificuldade prioritária. Aceite datas aproximadas e diferencie o primeiro episódio da piora mais recente.",
+   "fields": [
+    {
+     "id": "D01",
+     "label": "Dificuldade em foco",
+     "use": "Em sessão",
+     "ask": "Como você daria um nome curto a esse problema? Pode contar a última vez que aconteceu?",
+     "help": "Use uma descrição reconhecível pela pessoa. Identifique local, momento, companhia e o que aconteceu."
+    },
+    {
+     "id": "D02",
+     "label": "Primeiros sinais",
+     "use": "Em sessão",
+     "ask": "Quando percebeu isso pela primeira vez? Como estava a sua vida antes?",
+     "help": "Situe idade ou período, início gradual ou súbito e nível anterior de funcionamento."
+    },
+    {
+     "id": "D03",
+     "label": "Contexto de início",
+     "use": "Em sessão",
+     "ask": "O que estava acontecendo na época em casa, no trabalho, nos relacionamentos ou na saúde?",
+     "help": "Explore mudanças próximas ao início sem pressupor que tenham causado o problema."
+    },
+    {
+     "id": "D04",
+     "label": "Curso e recorrência",
+     "use": "Em sessão",
+     "ask": "Desde então, houve fases de melhora, piora ou períodos em que isso desapareceu?",
+     "help": "Organize uma linha do tempo. Registre intervalos, recaídas e recuperação entre episódios."
+    },
+    {
+     "id": "D05",
+     "label": "Frequência e duração",
+     "use": "Em sessão",
+     "ask": "Em uma semana ou mês típico, quantas vezes acontece? Quanto dura e quanto tempo leva para se recuperar?",
+     "help": "Escolha uma janela adequada. Se for contínuo, registre variações ao longo do dia e dias de maior impacto."
+    },
+    {
+     "id": "D06",
+     "label": "Intensidade e sinais",
+     "use": "Em sessão",
+     "ask": "Como percebe que está começando? E como fica quando chega ao ponto mais difícil?",
+     "help": "Peça exemplos de sinais emocionais, físicos e comportamentais. Diferencie episódio típico e episódio mais intenso."
+    },
+    {
+     "id": "D07",
+     "label": "Contextos e exceções",
+     "use": "Em sessão",
+     "ask": "Em quais situações tende a piorar? Em quais quase não acontece, mesmo quando seria esperado?",
+     "help": "Procure diferenças de ambiente, demandas, horários, presença de apoio, sono ou uso de substâncias."
+    },
+    {
+     "id": "D08",
+     "label": "Tentativas de lidar",
+     "use": "Em sessão",
+     "ask": "O que você já tentou fazer para lidar com isso? O que ajudou na hora e o que mudou depois?",
+     "help": "Registre estratégias e efeitos relatados. Deixe a hipótese de manutenção para a conceituação cognitiva."
+    },
+    {
+     "id": "D09",
+     "label": "Impacto e referência",
+     "use": "Em sessão",
+     "ask": "Que perda ou limitação resume melhor o impacto hoje? Como era antes?",
+     "help": "Escolha um indicador observável, como dias de ausência, tarefas interrompidas ou tempo para concluir uma atividade."
+    }
+   ],
+   "repeats": "Dificuldade"
+  },
+  {
+   "id": "E",
+   "group": "Segurança",
+   "title": "Segurança no momento",
+   "guide": "Converse em tempo real e com privacidade. Se houver perigo imediato, interrompa o roteiro e organize proteção e assistência urgente.",
+   "fields": [
+    {
+     "id": "E01",
+     "label": "Segurança física",
+     "use": "Em sessão",
+     "ask": "Você se sente em segurança agora? Alguém está ameaçando, controlando ou machucando você?",
+     "help": "Verifique perigo atual, possibilidade de falar livremente e segurança de dependentes. Não contate uma possível fonte de violência."
+    },
+    {
+     "id": "E02",
+     "label": "Pensamentos de morte",
+     "use": "Em sessão",
+     "ask": "Nas últimas semanas, desejou morrer, desaparecer ou dormir e não acordar? Isso acontece agora?",
+     "help": "Esclareça o sentido de “desaparecer”. Diferencie desejo de morte de pensamento de provocar a própria morte."
+    },
+    {
+     "id": "E03",
+     "label": "Ideação suicida",
+     "use": "Em sessão",
+     "ask": "Você pensou em tirar a própria vida? Quando foi a última vez? Está pensando nisso agora?",
+     "help": "Pergunte diretamente. Investigue frequência, duração, intensidade e mudanças recentes. Não deduza ausência de risco pelo comportamento."
+    },
+    {
+     "id": "E04",
+     "label": "Intenção e horizonte",
+     "use": "Se pertinente",
+     "ask": "Quando esses pensamentos aparecem, existe intenção de agir? Você sente que pode agir nas próximas horas ou dias?",
+     "help": "Explore ambivalência, urgência, capacidade de buscar ajuda e mudanças na intenção. Não exija promessa de segurança."
+    },
+    {
+     "id": "E05",
+     "label": "Plano, acesso e preparativos",
+     "use": "Se pertinente",
+     "ask": "Chegou a fazer um plano, a preparar algo ou tem acesso agora ao que pensou em usar?",
+     "help": "Registre só o necessário para proteção. Verifique proximidade temporal e necessidade de restringir o acesso com apoio seguro."
+    },
+    {
+     "id": "E06",
+     "label": "Tentativas anteriores",
+     "use": "Em sessão",
+     "ask": "Já tentou tirar a própria vida ou começou a agir e interrompeu ou foi impedido? Quando foi a vez mais recente?",
+     "help": "Diferencie tentativa, preparação e interrupção. Registre intenção na época, consequências médicas, atendimento e circunstâncias atuais."
+    },
+    {
+     "id": "E07",
+     "label": "Autolesão",
+     "use": "Em sessão",
+     "ask": "Já se machucou de propósito, mesmo sem querer morrer? Aconteceu recentemente ou há vontade agora?",
+     "help": "Investigue intenção em cada episódio, função, frequência, lesão atual e necessidade de cuidado médico. Não presuma intenção."
+    },
+    {
+     "id": "E08",
+     "label": "Risco a terceiros",
+     "use": "Em sessão",
+     "ask": "Você tem pensado em ferir alguém ou sente que pode perder o controle e machucar outra pessoa?",
+     "help": "Distinga pensamento indesejado de intenção. Se pertinente, avalie alvo, plano, acesso, proximidade, histórico e necessidade de proteção."
+    },
+    {
+     "id": "E09",
+     "label": "Condição imediata",
+     "use": "Registro clínico",
+     "ask": "Registre lesão, intoxicação, desorientação, agitação, perda de controle ou incapacidade de cuidar de si ou de dependentes.",
+     "help": "Se houver urgência médica ou ameaça iminente, mobilize o serviço de emergência local sem aguardar o fim da entrevista."
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "group": "Segurança",
+   "title": "Proteção e conduta diante de risco",
+   "guide": "Se houver risco ou dúvida, avalie no encontro. Não use pontuação automática. Em perigo iminente, mantenha contato e mobilize ajuda presencial segura.",
+   "fields": [
+    {
+     "id": "F01",
+     "label": "Fatores de proteção",
+     "use": "Em sessão",
+     "ask": "O que tem te ajudado a atravessar os momentos mais difíceis? O que ou quem importa para você hoje?",
+     "help": "Identifique razões para viver, vínculos, valores e apoios realmente disponíveis. A presença de apoio não anula o risco."
+    },
+    {
+     "id": "F02",
+     "label": "Sinais de alerta",
+     "use": "Se pertinente",
+     "ask": "Como você percebe que uma crise está se aproximando? O que costuma acontecer antes de piorar?",
+     "help": "Mapeie sinais reconhecíveis pela pessoa, situações precipitantes, isolamento, mudanças de sono, perdas ou uso de substâncias."
+    },
+    {
+     "id": "F03",
+     "label": "Ações possíveis",
+     "use": "Se pertinente",
+     "ask": "O que já ajudou a passar pelos primeiros minutos de uma crise? O que você conseguiria fazer hoje?",
+     "help": "Construa ações concretas e viáveis. Considere barreiras. Essas ações não substituem assistência urgente quando necessária."
+    },
+    {
+     "id": "F04",
+     "label": "Rede acessível",
+     "use": "Se pertinente",
+     "ask": "Quem pode estar com você em segurança? Como podemos entrar em contato agora? Há uma segunda opção?",
+     "help": "Confirme disponibilidade, local protegido e pessoas ou serviços de confiança. Registre contatos de forma proporcional à necessidade."
+    },
+    {
+     "id": "F05",
+     "label": "Ambiente mais seguro",
+     "use": "Se pertinente",
+     "ask": "O que precisa mudar no ambiente para reduzir o perigo? Quem pode ajudar a fazer isso com segurança?",
+     "help": "Combine redução de acesso a meios de dano sem expor o paciente ou outras pessoas. Verifique o que já foi feito."
+    },
+    {
+     "id": "F06",
+     "label": "Acesso ao cuidado",
+     "use": "Se pertinente",
+     "ask": "Se o risco aumentar, aonde você pode ir e como vai chegar? O que faria se a primeira opção falhasse?",
+     "help": "Defina serviço local, forma de acesso, alternativa e apoio para deslocamento. Confirme se a pessoa compreendeu o plano."
+    },
+    {
+     "id": "F07",
+     "label": "Avaliação clínica atual",
+     "use": "Registro clínico",
+     "ask": "Descreva evidências, incertezas, mudanças recentes, fatores agravantes e protetivos e capacidade atual de manter a segurança.",
+     "help": "Fundamente a urgência e a decisão. Uma negativa isolada ou uma categoria de risco não substitui a avaliação clínica."
+    },
+    {
+     "id": "F08",
+     "label": "Medidas e transferência",
+     "use": "Registro clínico",
+     "ask": "Registre horário, pessoas e serviços acionados, resposta, encaminhamento, informações compartilhadas e confirmação do acolhimento.",
+     "help": "Em perigo iminente, acione a emergência local e organize acompanhamento seguro. No remoto, confirme localização e mantenha o contato enquanto mobiliza a rede."
+    },
+    {
+     "id": "F09",
+     "label": "Seguimento",
+     "use": "Registro clínico",
+     "ask": "Quem fará o próximo contato, por qual canal e quando? Como será revista a segurança?",
+     "help": "Documente o plano combinado, sua disponibilidade para a pessoa, orientações, recusas, barreiras e providências ainda pendentes."
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "group": "Funcionamento e saúde",
+   "title": "Humor, ansiedade e regulação",
+   "guide": "Comece pelo relato espontâneo. Aprofunde as experiências presentes ou passadas que ajudem a compreender a demanda.",
+   "fields": [
+    {
+     "id": "G01",
+     "label": "Humor habitual e recente",
+     "use": "Em sessão",
+     "ask": "Como você tem se sentido nas últimas semanas? Em que isso difere do seu jeito habitual?",
+     "help": "Explore tristeza, vazio, irritação, esperança e oscilações. Registre duração, contexto e repercussão."
+    },
+    {
+     "id": "G02",
+     "label": "Interesse e prazer",
+     "use": "Em sessão",
+     "ask": "Como tem sido começar e aproveitar coisas de que costuma gostar?",
+     "help": "Anedonia é a diminuição do interesse ou prazer. Diferencie falta de oportunidade, dificuldade de iniciar e perda de prazer durante a atividade."
+    },
+    {
+     "id": "G03",
+     "label": "Energia e iniciativa",
+     "use": "Em sessão",
+     "ask": "Como está sua disposição para começar e terminar tarefas? Em que horários isso muda?",
+     "help": "Diferencie falta de energia, sonolência, dor, sobrecarga e dificuldade de decidir por onde começar."
+    },
+    {
+     "id": "G04",
+     "label": "Períodos de ativação",
+     "use": "Se pertinente",
+     "ask": "Já passou por uma fase bem diferente do habitual, com mais energia ou irritação e precisando dormir menos sem sentir cansaço?",
+     "help": "Pergunte duração, mudança percebida por outros, fala, projetos, gastos, decisões impulsivas e relação com medicamentos ou substâncias."
+    },
+    {
+     "id": "G05",
+     "label": "Preocupações e ansiedade",
+     "use": "Em sessão",
+     "ask": "O que ocupa sua cabeça quando tenta descansar? Você consegue deixar essas preocupações de lado?",
+     "help": "Explore temas, frequência, sinais corporais, imprevisibilidade, busca de garantias e interferência."
+    },
+    {
+     "id": "G06",
+     "label": "Crises de medo",
+     "use": "Se pertinente",
+     "ask": "Já sentiu medo ou desconforto muito intenso que aumentou rapidamente? O que percebeu e como reagiu?",
+     "help": "Descreva início, sintomas, contexto, repetição, receio de nova crise, mudanças de rotina e avaliação médica quando pertinente."
+    },
+    {
+     "id": "G07",
+     "label": "Medos e esquivas",
+     "use": "Se pertinente",
+     "ask": "Há lugares, pessoas ou atividades que você evita ou só enfrenta com algum cuidado especial?",
+     "help": "Pergunte o que teme que ocorra, como se protege, custo das adaptações e presença de perigo real."
+    },
+    {
+     "id": "G08",
+     "label": "Manejo das emoções",
+     "use": "Em sessão",
+     "ask": "Quando sente raiva, culpa, vergonha ou outra emoção intensa, o que costuma fazer? Quanto demora para se recompor?",
+     "help": "Explore expressão, inibição, conflitos, formas de reparação e estratégias que já funcionam."
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "group": "Funcionamento e saúde",
+   "title": "Pensamentos, percepção e impulsos",
+   "guide": "Investigue de modo neutro quando houver indícios. Descreva a experiência, o contexto e o impacto antes de atribuir uma interpretação clínica.",
+   "fields": [
+    {
+     "id": "H01",
+     "label": "Pensamento repetitivo",
+     "use": "Se pertinente",
+     "ask": "Há assuntos que ficam voltando à mente, mesmo quando você tenta seguir o dia?",
+     "help": "Ruminação é voltar repetidamente a um tema, muitas vezes a fatos passados. Explore tempo gasto e interferência."
+    },
+    {
+     "id": "H02",
+     "label": "Intrusões",
+     "use": "Se pertinente",
+     "ask": "Aparecem pensamentos ou imagens indesejados que te perturbam? Como você os entende?",
+     "help": "Intrusões surgem sem que a pessoa queira. Diferencie conteúdo temido, desejo, intenção e comportamento."
+    },
+    {
+     "id": "H03",
+     "label": "Rituais e verificações",
+     "use": "Se pertinente",
+     "ask": "Você sente que precisa repetir ações ou fazer algo mentalmente para aliviar a tensão ou evitar que algo aconteça?",
+     "help": "Explore checagens, pedidos de certeza, contagens, tempo gasto e o que ocorre ao resistir. Considere contexto cultural."
+    },
+    {
+     "id": "H04",
+     "label": "Experiências perceptivas",
+     "use": "Se pertinente",
+     "ask": "Já percebeu algo que as pessoas ao redor pareciam não perceber? Como foi?",
+     "help": "Explore modalidade, vigília, sono, luto, substâncias, frequência e explicação pessoal. Se houver ordens de dano, avalie segurança de imediato."
+    },
+    {
+     "id": "H05",
+     "label": "Desconfiança e ameaça",
+     "use": "Se pertinente",
+     "ask": "Tem se sentido observado, em perigo ou alvo de algo? O que aconteceu para você se sentir assim?",
+     "help": "Considere possibilidade de ameaça real. Explore contexto, convicção, explicações alternativas e impacto sem confrontar."
+    },
+    {
+     "id": "H06",
+     "label": "Estranhamento e lacunas",
+     "use": "Se pertinente",
+     "ask": "Já se sentiu distante de si, como se o ambiente não fosse real, ou percebeu períodos dos quais não se lembra?",
+     "help": "Despersonalização envolve estranheza de si. Desrealização envolve o ambiente. Investigue contexto e duração sem sugerir causa."
+    },
+    {
+     "id": "H07",
+     "label": "Impulsos e decisões",
+     "use": "Se pertinente",
+     "ask": "Há ocasiões em que age antes de conseguir pensar nas consequências? Pode dar um exemplo recente?",
+     "help": "Pergunte sobre gastos, conflitos, direção, exposição a perigos e controle percebido. Diferencie padrão habitual e mudança recente."
+    },
+    {
+     "id": "H08",
+     "label": "Hábitos difíceis de controlar",
+     "use": "Se pertinente",
+     "ask": "Há atividades, como jogos, apostas, compras ou uso de telas, que estão ocupando mais espaço do que você gostaria?",
+     "help": "Explore tentativas de reduzir, prejuízo financeiro, sono, relações, prazer, função e perda de controle."
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "group": "Funcionamento e saúde",
+   "title": "Rotina e funcionamento diário",
+   "guide": "Reconstrua um dia comum do despertar ao sono. Compare com um dia de folga e com um período em que a pessoa funcionava melhor.",
+   "fields": [
+    {
+     "id": "I01",
+     "label": "Dia típico",
+     "use": "Em sessão",
+     "ask": "Pense em um dia recente que represente sua rotina. O que aconteceu desde que acordou até a hora de dormir?",
+     "help": "Percorra manhã, tarde e noite. Registre horários aproximados, mudanças de humor, companhia e tarefas adiadas."
+    },
+    {
+     "id": "I02",
+     "label": "Descanso e lazer",
+     "use": "Em sessão",
+     "ask": "O que muda nos dias de folga? Quando você consegue descansar ou se divertir?",
+     "help": "Explore atividades que geram prazer, realização ou conexão. Pergunte o que ficou de fora nas últimas semanas."
+    },
+    {
+     "id": "I03",
+     "label": "Autocuidado",
+     "use": "Em sessão",
+     "ask": "Como está cuidar da higiene, se alimentar, sair de casa e manter compromissos de saúde?",
+     "help": "Diferencie capacidade, oportunidade, iniciativa e necessidade de apoio. Pergunte sobre mudanças recentes."
+    },
+    {
+     "id": "I04",
+     "label": "Autonomia prática",
+     "use": "Em sessão",
+     "ask": "Como você organiza compras, refeições, deslocamentos, contas e tarefas de casa?",
+     "help": "Identifique ajuda necessária, divisão de responsabilidades, segurança e diferença em relação ao padrão anterior."
+    },
+    {
+     "id": "I05",
+     "label": "Sono e descanso",
+     "use": "Em sessão",
+     "ask": "Que horas costuma se deitar e levantar? Quanto demora para dormir, quantas vezes acorda e como se sente ao levantar?",
+     "help": "Registre duração, turnos, cochilos, despertar precoce, pesadelos, ronco ou pausas percebidas e efeito durante o dia."
+    },
+    {
+     "id": "I06",
+     "label": "Alimentação e apetite",
+     "use": "Em sessão",
+     "ask": "Como são as refeições ao longo do dia? Notou mudanças no apetite, no peso ou no acesso a alimentos?",
+     "help": "Explore regularidade, condições materiais, prazer e mudanças de saúde. Evite juízos sobre peso ou aparência."
+    },
+    {
+     "id": "I07",
+     "label": "Relação com o corpo e a comida",
+     "use": "Se pertinente",
+     "ask": "Há sofrimento com a aparência, perda de controle ao comer, restrição ou tentativas de compensar o que comeu?",
+     "help": "Se presente, explore frequência, contexto, consequências físicas e necessidade de cuidado especializado. Evite detalhamento desnecessário."
+    },
+    {
+     "id": "I08",
+     "label": "Movimento e repouso",
+     "use": "Em sessão",
+     "ask": "Que atividades físicas ou formas de movimento fazem parte da sua semana? Como você se sente depois?",
+     "help": "Pergunte sobre frequência, prazer, limitações, recuperação, dor e barreiras. Evite presumir metas de desempenho."
+    },
+    {
+     "id": "I09",
+     "label": "Ambiente digital",
+     "use": "Se pertinente",
+     "ask": "Que papel o celular, as redes e outras telas têm no seu dia e na hora de dormir?",
+     "help": "Explore apoio, comparação, interrupções, conflitos e perdas de sono. Investigue impactos concretos em vez de julgar pelo tempo."
+    }
+   ]
+  },
+  {
+   "id": "J",
+   "group": "Funcionamento e saúde",
+   "title": "Cuidados em saúde mental",
+   "guide": "Organize a sequência dos cuidados recebidos. Preserve a diferença entre diagnóstico referido, registro documental e hipótese atual.",
+   "fields": [
+    {
+     "id": "J01",
+     "label": "Episódios anteriores",
+     "use": "Em sessão",
+     "ask": "Em outros momentos da vida, você já precisou de ajuda por sofrimento emocional ou mudanças de comportamento?",
+     "help": "Situe idade, sintomas, duração, prejuízo, recuperação e relação com a dificuldade atual."
+    },
+    {
+     "id": "J02",
+     "label": "Diagnósticos informados",
+     "use": "Em sessão",
+     "ask": "Algum profissional já conversou com você sobre uma hipótese ou diagnóstico? Como você entendeu isso?",
+     "help": "Registre termo usado, profissional, época, contexto, fonte e revisões. Não converta relato em conclusão própria."
+    },
+    {
+     "id": "J03",
+     "label": "Psicoterapias anteriores",
+     "use": "Em sessão",
+     "ask": "Já fez psicoterapia? Como eram as sessões, por quanto tempo e por que o acompanhamento terminou?",
+     "help": "Explore motivo, abordagem se conhecida, frequência, aliança e razões de alta, interrupção ou troca."
+    },
+    {
+     "id": "J04",
+     "label": "O que ajudou ou atrapalhou",
+     "use": "Em sessão",
+     "ask": "O que foi útil em atendimentos anteriores? Houve algo que te fez se sentir pouco à vontade ou que não gostaria de repetir?",
+     "help": "Identifique preferências de ritmo, comunicação, atividades entre sessões e experiências negativas de cuidado."
+    },
+    {
+     "id": "J05",
+     "label": "Crises e internações",
+     "use": "Se pertinente",
+     "ask": "Já precisou de pronto atendimento, internação ou cuidado intensivo por questões emocionais ou uso de substâncias?",
+     "help": "Registre período, motivo, tipo de cuidado, evolução, orientações de alta e seguimento. Retome segurança quando pertinente."
+    },
+    {
+     "id": "J06",
+     "label": "Acompanhamento atual",
+     "use": "Em sessão",
+     "ask": "Quem acompanha sua saúde mental hoje? O que está sendo trabalhado e como você percebe o resultado?",
+     "help": "Inclua psiquiatria, psicologia, serviços públicos, grupos e outros apoios. Verifique sobreposições e lacunas."
+    },
+    {
+     "id": "J07",
+     "label": "Avaliações anteriores",
+     "use": "Se pertinente",
+     "ask": "Já fez alguma avaliação psicológica, neuropsicológica ou de aprendizagem? Que devolutiva recebeu?",
+     "help": "Identifique data, objetivo, recomendações e utilidade atual. Solicite documento apenas quando agregar informação necessária."
+    },
+    {
+     "id": "J08",
+     "label": "Articulação com a rede",
+     "use": "Registro clínico",
+     "ask": "Registre se é útil conversar com outro profissional, para qual objetivo e com quais limites.",
+     "help": "Documente autorização pertinente, destinatário, data, informação necessária e retorno. Não importe registros integrais por rotina."
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "group": "Funcionamento e saúde",
+   "title": "Saúde física e neurológica",
+   "guide": "Considere como o estado físico e os tratamentos se relacionam com a queixa. Dê prioridade a alterações recentes ou agudas.",
+   "fields": [
+    {
+     "id": "K01",
+     "label": "Saúde geral",
+     "use": "Em sessão",
+     "ask": "Como tem estado sua saúde física? Que mudanças percebeu no último ano?",
+     "help": "Pergunte sobre condições clínicas, acompanhamento em curso, limitações, tratamentos e relação temporal com a queixa."
+    },
+    {
+     "id": "K02",
+     "label": "Sintomas físicos e dor",
+     "use": "Em sessão",
+     "ask": "Há dor, fadiga, tontura, palpitação, falta de ar, enxaqueca ou outro sintoma que interfere na rotina?",
+     "help": "Descreva início, frequência, intensidade, cuidados recebidos e prejuízo. Evite presumir causa emocional."
+    },
+    {
+     "id": "K03",
+     "label": "Condições clínicas",
+     "use": "Se pertinente",
+     "ask": "Há alguma condição hormonal, cardíaca, respiratória, metabólica ou outra que influencie seu bem-estar?",
+     "help": "Registre o que foi informado e o acompanhamento. Diferencie achado médico conhecido e preocupação ainda sem avaliação."
+    },
+    {
+     "id": "K04",
+     "label": "História neurológica",
+     "use": "Se pertinente",
+     "ask": "Já teve uma pancada importante na cabeça, desmaio, convulsão, AVC ou outra alteração neurológica?",
+     "help": "Se presente, registre época, perda de consciência, atendimento, recuperação, mudanças percebidas e fonte."
+    },
+    {
+     "id": "K05",
+     "label": "Internações e cirurgias",
+     "use": "Se pertinente",
+     "ask": "Há acidentes, cirurgias ou internações que mudaram sua rotina ou a forma como você se sente?",
+     "help": "Inclua sequelas, reabilitação, medos associados e suporte atual. Evite inventário de procedimentos sem relevância."
+    },
+    {
+     "id": "K06",
+     "label": "Mudanças reprodutivas",
+     "use": "Se pertinente",
+     "ask": "Alguma mudança ligada ao ciclo menstrual, gestação, pós-parto, fertilidade ou menopausa tem relação com o que está vivendo?",
+     "help": "Peça permissão. Considere perdas reprodutivas, mudanças hormonais, sono, suporte disponível e assistência em curso."
+    },
+    {
+     "id": "K07",
+     "label": "Condições sensoriais e mobilidade",
+     "use": "Se pertinente",
+     "ask": "Há alguma mudança em visão, audição, equilíbrio, movimento ou comunicação que demande adaptação?",
+     "help": "Verifique recursos usados e barreiras no ambiente. Considere essas condições ao interpretar atenção e linguagem."
+    },
+    {
+     "id": "K08",
+     "label": "Cuidados e acesso",
+     "use": "Em sessão",
+     "ask": "Quando foi sua última avaliação de saúde? Ficou alguma orientação ou investigação pendente?",
+     "help": "Explore acesso à atenção primária, disponibilidade de exames relevantes e dificuldade de continuidade. Não peça todos os exames por padrão."
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "group": "Funcionamento e saúde",
+   "title": "Medicamentos e outras substâncias de uso clínico",
+   "guide": "Repita para cada medicamento ou produto relevante, atual ou anterior. Confirme nome e dose quando houver dúvida.",
+   "fields": [
+    {
+     "id": "L01",
+     "label": "Nome e finalidade",
+     "use": "Em sessão",
+     "ask": "Que medicamentos, suplementos, fitoterápicos ou produtos para dormir você usa ou usou recentemente? Para quê?",
+     "help": "Inclua uso psiquiátrico e não psiquiátrico, prescrito ou por conta própria. Registre o nome relatado e a finalidade."
+    },
+    {
+     "id": "L02",
+     "label": "Prescrição",
+     "use": "Se pertinente",
+     "ask": "Quem orientou esse uso e quem acompanha os efeitos atualmente?",
+     "help": "Registre especialidade ou serviço, sem coletar contatos desnecessários. Diferencie uso próprio de prescrição profissional."
+    },
+    {
+     "id": "L03",
+     "label": "Dose e rotina",
+     "use": "Se pertinente",
+     "ask": "Qual dose foi orientada? Como e em quais horários você realmente costuma usar?",
+     "help": "Registre unidade, frequência, via se relevante, uso eventual e última tomada. Marque como desconhecido o que precisar confirmar."
+    },
+    {
+     "id": "L04",
+     "label": "Início e mudanças",
+     "use": "Se pertinente",
+     "ask": "Quando começou? Houve alteração da dose, troca, pausa ou retirada recente?",
+     "help": "Relacione a linha do tempo com o início ou a piora dos sintomas. Indique se a mudança teve orientação do prescritor."
+    },
+    {
+     "id": "L05",
+     "label": "Benefícios",
+     "use": "Se pertinente",
+     "ask": "O que mudou depois que começou a usar? Como percebe se está ajudando?",
+     "help": "Peça um exemplo funcional, o intervalo até notar diferença e o benefício que esperava."
+    },
+    {
+     "id": "L06",
+     "label": "Efeitos indesejados",
+     "use": "Se pertinente",
+     "ask": "Percebeu algum desconforto ou mudança em sono, atenção, apetite, humor ou vida sexual?",
+     "help": "Registre relação temporal e comunicação com a equipe. Não atribua causalidade nem oriente ajuste de dose por este roteiro."
+    },
+    {
+     "id": "L07",
+     "label": "Dificuldades de uso",
+     "use": "Se pertinente",
+     "ask": "O que dificulta seguir o que foi orientado? Já precisou usar de forma diferente?",
+     "help": "Explore acesso, custo, esquecimento, receio, uso acima do combinado, combinações e preocupação com dependência, sem julgamento."
+    },
+    {
+     "id": "L08",
+     "label": "Histórico e reações",
+     "use": "Se pertinente",
+     "ask": "Se já deixou de usar, por quê? Houve alergia ou reação importante a algum produto?",
+     "help": "Identifique motivo, resposta, evento adverso, conduta recebida e necessidade de contato com o serviço de saúde."
+    }
+   ],
+   "repeats": "Medicamento ou produto"
+  },
+  {
+   "id": "M",
+   "group": "Funcionamento e saúde",
+   "title": "Álcool, nicotina e outras substâncias",
+   "guide": "Introduza o tema sem julgamento. Repita por substância relevante e diferencie consumo atual, passado e mudanças recentes.",
+   "fields": [
+    {
+     "id": "M01",
+     "label": "Panorama de uso",
+     "use": "Em sessão",
+     "ask": "Que lugar têm na sua rotina álcool, nicotina, café, energéticos, cannabis, remédios sem orientação ou outras substâncias?",
+     "help": "Pergunte de forma neutra sobre uso atual e anterior, incluindo cigarros eletrônicos e combinações. Se não houver uso, siga adiante."
+    },
+    {
+     "id": "M02",
+     "label": "História e padrão",
+     "use": "Se pertinente",
+     "ask": "Quando começou? Quanto usa em um dia típico, com qual frequência e quando foi a última vez?",
+     "help": "Use unidades compreensíveis, como xícaras, latas ou doses. Diferencie uso habitual de episódios de maior consumo."
+    },
+    {
+     "id": "M03",
+     "label": "Contexto e função",
+     "use": "Se pertinente",
+     "ask": "Em que situações usa, com quem e o que espera sentir ou aliviar?",
+     "help": "Explore usos sociais, regulação emocional, tentativa de dormir ou se concentrar e relação com a queixa."
+    },
+    {
+     "id": "M04",
+     "label": "Controle e vontade intensa",
+     "use": "Se pertinente",
+     "ask": "Já percebeu vontade difícil de controlar ou acabou usando mais do que pretendia? Já tentou diminuir?",
+     "help": "Fissura é desejo intenso de usar. Pergunte sobre tentativas de mudança, períodos sem uso e fatores associados à retomada."
+    },
+    {
+     "id": "M05",
+     "label": "Tolerância e abstinência",
+     "use": "Se pertinente",
+     "ask": "Com o tempo, precisou de mais para sentir o mesmo efeito? O que acontece quando reduz ou interrompe?",
+     "help": "Tolerância é a redução do efeito com a mesma quantidade. Abstinência envolve sintomas após reduzir ou parar. Investigue intercorrências graves e assistência médica."
+    },
+    {
+     "id": "M06",
+     "label": "Consequências",
+     "use": "Se pertinente",
+     "ask": "Houve conflitos, acidentes, apagões, problemas de saúde, gastos ou prejuízo em compromissos ligados ao uso?",
+     "help": "Verifique situações de risco, direção, combinação com medicamentos, uso recente e segurança de outras pessoas."
+    },
+    {
+     "id": "M07",
+     "label": "Cuidado anterior",
+     "use": "Se pertinente",
+     "ask": "Já buscou ajuda, fez tratamento, passou por internação ou participou de um grupo por causa do uso?",
+     "help": "Registre tipo de ajuda, duração, resultados, barreiras e o que favoreceu períodos de mudança."
+    },
+    {
+     "id": "M08",
+     "label": "Objetivo da pessoa",
+     "use": "Se pertinente",
+     "ask": "Há algo que você gostaria de mudar ou entender melhor sobre esse uso?",
+     "help": "Explore motivação, preocupações e apoios. Se houver suspeita de intoxicação ou abstinência grave, priorize atendimento médico."
+    }
+   ],
+   "repeats": "Substância"
+  },
+  {
+   "id": "N",
+   "group": "História e contexto",
+   "title": "Família de origem e vínculos",
+   "guide": "Considere a família como a pessoa a define. Priorize relações e acontecimentos relevantes em vez de dados identificáveis dos familiares.",
+   "fields": [
+    {
+     "id": "N01",
+     "label": "Quem cuidou de você",
+     "use": "Em sessão",
+     "ask": "Com quem você cresceu? Quem mais participou da sua criação?",
+     "help": "Identifique cuidadores, vínculos significativos e mudanças de convivência. Inclua família extensa, adoção ou acolhimento se fizer sentido."
+    },
+    {
+     "id": "N02",
+     "label": "Relação com cuidadores",
+     "use": "Em sessão",
+     "ask": "Como era a relação com cada uma dessas pessoas? O que costumava acontecer quando você precisava de ajuda?",
+     "help": "Diferencie relações ao longo do tempo, afeto, disponibilidade, rupturas, proteção e situação atual."
+    },
+    {
+     "id": "N03",
+     "label": "Irmãos e outros vínculos",
+     "use": "Se pertinente",
+     "ask": "Que papel irmãos ou outras pessoas da sua geração tiveram na sua vida?",
+     "help": "Explore proximidade, rivalidade, diferenças de tratamento, cuidado mútuo e contato atual."
+    },
+    {
+     "id": "N04",
+     "label": "Clima familiar",
+     "use": "Em sessão",
+     "ask": "Como as pessoas em casa lidavam com erros, conflitos, emoções e pedidos de ajuda?",
+     "help": "Pergunte por exemplos de regras, reparação, apoio, expectativas e formas de expressar afeto."
+    },
+    {
+     "id": "N05",
+     "label": "Papéis e responsabilidades",
+     "use": "Se pertinente",
+     "ask": "Que responsabilidades você assumiu em casa? Como isso mudou ao longo dos anos?",
+     "help": "Explore autonomia, sobrecarga, expectativas e cuidado de adultos ou crianças. Evite presumir que uma função tenha sido prejudicial."
+    },
+    {
+     "id": "N06",
+     "label": "Transições e perdas",
+     "use": "Se pertinente",
+     "ask": "Houve mudanças de casa, separações, falecimentos ou afastamentos importantes? Como você viveu essas mudanças?",
+     "help": "Registre idade aproximada, circunstâncias relevantes, apoio e impacto, sem exigir nomes ou detalhes."
+    },
+    {
+     "id": "N07",
+     "label": "História familiar de saúde",
+     "use": "Se pertinente",
+     "ask": "Pelo que sabe, há histórico familiar de sofrimento mental, tratamento, uso problemático de substâncias, suicídio ou condições neurológicas?",
+     "help": "Use parentesco, fonte e grau de certeza. Não atribua diagnósticos a familiares com base apenas em descrição indireta."
+    },
+    {
+     "id": "N08",
+     "label": "Família hoje",
+     "use": "Em sessão",
+     "ask": "Com quem mantém contato? O que gostaria de preservar ou mudar nessas relações?",
+     "help": "Identifique vínculos escolhidos, afastamentos protetivos e limites. Se útil, organize gerações e relações em um genograma separado."
+    }
+   ]
+  },
+  {
+   "id": "O",
+   "group": "História e contexto",
+   "title": "Infância, adolescência e transições",
+   "guide": "Aprofunde o desenvolvimento quando houver relação com a queixa. Aceite “não sei” e diferencie lembranças próprias de relatos familiares.",
+   "fields": [
+    {
+     "id": "O01",
+     "label": "Gestação e nascimento",
+     "use": "Se pertinente",
+     "ask": "Você sabe de alguma intercorrência na gestação, no parto ou nos primeiros meses que possa ser relevante hoje?",
+     "help": "Aprofunde prematuridade, internação ou complicação conhecida apenas diante de indicação clínica. Identifique a fonte."
+    },
+    {
+     "id": "O02",
+     "label": "Marcos do desenvolvimento",
+     "use": "Se pertinente",
+     "ask": "Há algum relato de dificuldade precoce para falar, se movimentar, brincar, se comunicar ou ganhar autonomia?",
+     "help": "Pergunte sobre idade aproximada, perda de habilidades e apoios recebidos. Evite exigir datas que a pessoa não conhece."
+    },
+    {
+     "id": "O03",
+     "label": "Infância e temperamento",
+     "use": "Em sessão",
+     "ask": "Como você se descreveria quando criança? O que te interessava, assustava ou ajudava a se acalmar?",
+     "help": "Peça exemplos em diferentes ambientes. Inclua curiosidades, talentos, brincadeiras, vínculos e situações difíceis."
+    },
+    {
+     "id": "O04",
+     "label": "Adaptação e convivência",
+     "use": "Se pertinente",
+     "ask": "Como você lidava com outras crianças, mudanças de rotina, regras e frustrações?",
+     "help": "Investigue amizades, inclusão, rejeição, interesses, necessidades sensoriais e estratégias que funcionaram."
+    },
+    {
+     "id": "O05",
+     "label": "Adolescência",
+     "use": "Em sessão",
+     "ask": "Como viveu as mudanças corporais, a busca por autonomia, as amizades e os primeiros vínculos afetivos?",
+     "help": "Explore pertencimento, autoimagem, conflitos, identidade e momentos em que percebeu mudanças no bem-estar."
+    },
+    {
+     "id": "O06",
+     "label": "Vida adulta",
+     "use": "Em sessão",
+     "ask": "Quais passagens para a vida adulta tiveram mais impacto em você?",
+     "help": "Considere saída de casa, vínculos, responsabilidades, migração, trabalho, escolhas e mudanças de papel."
+    },
+    {
+     "id": "O07",
+     "label": "Envelhecimento",
+     "use": "Se pertinente",
+     "ask": "O que mudou com o avanço da idade na sua saúde, autonomia, rotina ou rede de convivência?",
+     "help": "Inclua aposentadoria, perdas, reorganização de papéis, capacidades preservadas e suporte desejado."
+    },
+    {
+     "id": "O08",
+     "label": "Marcos positivos",
+     "use": "Em sessão",
+     "ask": "Que experiências ou conquistas ajudaram você a se tornar quem é hoje?",
+     "help": "Construa uma linha do tempo que inclua conquistas e apoios, além das dificuldades."
+    }
+   ]
+  },
+  {
+   "id": "P",
+   "group": "História e contexto",
+   "title": "Estudos, trabalho e vida financeira",
+   "guide": "Relacione a trajetória com satisfação, oportunidades e funcionamento atual. Inclua trabalho doméstico, informal e de cuidado.",
+   "fields": [
+    {
+     "id": "P01",
+     "label": "Escolaridade e percurso",
+     "use": "Em sessão",
+     "ask": "Até onde estudou? Como foi seu caminho na escola, em cursos ou na faculdade?",
+     "help": "Inclua área, mudanças, interrupções, retomadas, conquistas, acesso e contexto de aprendizagem."
+    },
+    {
+     "id": "P02",
+     "label": "Aprendizagem",
+     "use": "Se pertinente",
+     "ask": "Que matérias ou tarefas eram mais fáceis ou difíceis? Alguma dificuldade exigiu apoio específico?",
+     "help": "Investigue leitura, escrita, matemática, compreensão, organização, repetência, adaptações e diferença entre fases."
+    },
+    {
+     "id": "P03",
+     "label": "Convivência escolar",
+     "use": "Se pertinente",
+     "ask": "Como era sua relação com colegas e professores? Em que momentos se sentia parte do grupo ou de fora?",
+     "help": "Explore vínculos, discriminação, intimidação, mudanças de escola e impacto atual, sem pressionar por detalhes."
+    },
+    {
+     "id": "P04",
+     "label": "Papel atual",
+     "use": "Em sessão",
+     "ask": "Qual atividade ocupa a maior parte do seu tempo hoje? O que ela exige de você?",
+     "help": "Registre ocupação, estudo, cuidado, procura de trabalho ou afastamento. Inclua horários, jornada, turnos e autonomia."
+    },
+    {
+     "id": "P05",
+     "label": "Trajetória profissional",
+     "use": "Se pertinente",
+     "ask": "Como foram suas experiências de trabalho? O que motivou mudanças, saídas ou afastamentos?",
+     "help": "Explore tempo aproximado, escolhas, oportunidades, períodos de desemprego, satisfação e padrões percebidos."
+    },
+    {
+     "id": "P06",
+     "label": "Condições e relações",
+     "use": "Em sessão",
+     "ask": "Como são a carga de trabalho, as cobranças e o convívio com colegas, chefia ou clientes?",
+     "help": "Considere recursos, assédio, discriminação, insegurança, reconhecimento, pausas e limites."
+    },
+    {
+     "id": "P07",
+     "label": "Impacto no desempenho",
+     "use": "Se pertinente",
+     "ask": "O que ficou mais difícil cumprir? O que acontece quando tenta descansar ou se afastar das demandas?",
+     "help": "Explore faltas, erros, atraso, exaustão, trabalho fora de hora, recuperação e estratégias que ajudam."
+    },
+    {
+     "id": "P08",
+     "label": "Condições materiais",
+     "use": "Se pertinente",
+     "ask": "Dinheiro, moradia, alimentação, transporte ou acesso a serviços têm afetado seu bem-estar ou a possibilidade de fazer terapia?",
+     "help": "Pergunte sobre impacto e barreiras concretas. Valores exatos e documentos financeiros raramente são necessários."
+    }
+   ]
+  },
+  {
+   "id": "Q",
+   "group": "História e contexto",
+   "title": "Casa, relações e sexualidade",
+   "guide": "Pergunte como a pessoa define seus vínculos. Para intimidade e sexualidade, peça permissão e respeite o quanto ela deseja compartilhar.",
+   "fields": [
+    {
+     "id": "Q01",
+     "label": "Moradia e convivência",
+     "use": "Em sessão",
+     "ask": "Com quem você mora? Como se sente em casa e como as tarefas são divididas?",
+     "help": "Considere privacidade, estabilidade, espaço para descanso, apoio e mudanças recentes. Se houver ameaça, retome a segurança."
+    },
+    {
+     "id": "Q02",
+     "label": "Vínculos afetivos",
+     "use": "Em sessão",
+     "ask": "Como você descreveria sua vida afetiva hoje? Está de acordo com o que deseja para si?",
+     "help": "Evite pressupor parceria, estado civil, configuração de relacionamento ou desejo de formar família."
+    },
+    {
+     "id": "Q03",
+     "label": "Relação atual",
+     "use": "Se pertinente",
+     "ask": "Como vocês se comunicam, tomam decisões e resolvem desacordos? O que funciona bem e o que causa sofrimento?",
+     "help": "Explore respeito, confiança, apoio, intimidade, autonomia, divisão de responsabilidades e segurança."
+    },
+    {
+     "id": "Q04",
+     "label": "Vínculos anteriores",
+     "use": "Se pertinente",
+     "ask": "Algum relacionamento ou término anterior ainda influencia como você se sente ou se relaciona?",
+     "help": "Situe períodos e efeitos. Explore perdas e aprendizados sem pedir cronologia de todas as relações."
+    },
+    {
+     "id": "Q05",
+     "label": "Identidade e pertencimento",
+     "use": "Se pertinente",
+     "ask": "Há algo sobre seu gênero, orientação sexual ou modo de se relacionar que você gostaria que eu entendesse?",
+     "help": "Use os termos escolhidos pela pessoa. Investigue acolhimento, discriminação e segurança quando relevantes. Não patologize a identidade."
+    },
+    {
+     "id": "Q06",
+     "label": "Sexualidade e intimidade",
+     "use": "Se pertinente",
+     "ask": "Se for confortável conversar sobre isso, existe algo na sua vida sexual ou íntima que gostaria de abordar?",
+     "help": "Considere satisfação, desejo, dor, mudanças, consentimento, limites, saúde e possível relação com tratamentos."
+    },
+    {
+     "id": "Q07",
+     "label": "Filhos e dependentes",
+     "use": "Se pertinente",
+     "ask": "Há filhos ou outras pessoas que dependem de você? Como é essa relação e de que apoio dispõe para cuidar?",
+     "help": "Registre faixa etária, rotina, convivência, demandas e preocupações pertinentes. Evite registrar dados pessoais de terceiros sem necessidade."
+    },
+    {
+     "id": "Q08",
+     "label": "Projetos familiares",
+     "use": "Se pertinente",
+     "ask": "Alguma questão sobre ter ou não ter filhos, cuidar de familiares ou reorganizar a família tem sido importante?",
+     "help": "Explore desejos, pressões, perdas, conflitos e sobrecarga sem presumir um projeto de vida."
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "group": "História e contexto",
+   "title": "Rede social, contexto e identidade",
+   "guide": "Considere os recursos, barreiras e formas de pertencimento que dão sentido à história da pessoa.",
+   "fields": [
+    {
+     "id": "R01",
+     "label": "Pessoas significativas",
+     "use": "Em sessão",
+     "ask": "Quem faz parte da sua vida hoje? Com quem você consegue conversar quando está passando por algo difícil?",
+     "help": "Diferencie contato frequente, confiança e apoio disponível em uma necessidade concreta."
+    },
+    {
+     "id": "R02",
+     "label": "Qualidade dos vínculos",
+     "use": "Em sessão",
+     "ask": "Como você se sente com a quantidade e a qualidade do contato que tem com outras pessoas?",
+     "help": "Explore solidão, escolha por momentos a sós, afastamentos, satisfação e oportunidades de convivência."
+    },
+    {
+     "id": "R03",
+     "label": "Padrões de relacionamento",
+     "use": "Se pertinente",
+     "ask": "Como costuma pedir ajuda, discordar, colocar limites ou se aproximar de alguém?",
+     "help": "Peça episódios concretos e diferenças entre contextos. Evite transformar uma situação isolada em traço de personalidade."
+    },
+    {
+     "id": "R04",
+     "label": "Origem e território",
+     "use": "Se pertinente",
+     "ask": "Onde você cresceu? Mudanças de cidade, país, idioma ou comunidade tiveram impacto em você?",
+     "help": "Considere migração, vínculos à distância, perdas, referências culturais e acesso à comunidade local."
+    },
+    {
+     "id": "R05",
+     "label": "Cultura e discriminação",
+     "use": "Se pertinente",
+     "ask": "Há algo da sua história, raça ou cor, cultura, deficiência ou posição social que influencia como você é tratado ou busca ajuda?",
+     "help": "Respeite a autodefinição. Investigue experiências de preconceito, barreiras institucionais e fontes de proteção sem presumir sofrimento."
+    },
+    {
+     "id": "R06",
+     "label": "Espiritualidade e crenças",
+     "use": "Se pertinente",
+     "ask": "Alguma crença, religião, prática ou comunidade tem importância para você? De que forma?",
+     "help": "Acolha também a ausência de religião. Pergunte se é fonte de apoio, sentido, tensão ou conflito na busca de cuidado."
+    },
+    {
+     "id": "R07",
+     "label": "Participação e lazer",
+     "use": "Em sessão",
+     "ask": "Que amizades, atividades, grupos ou lugares fazem você sentir que pertence ou que pode ser você mesmo?",
+     "help": "Inclua vida comunitária, interesses culturais, esportes, convivência virtual, prazer e impedimentos atuais."
+    },
+    {
+     "id": "R08",
+     "label": "Jeito habitual de ser",
+     "use": "Em sessão",
+     "ask": "Como você se descreveria em uma fase tranquila? O que pessoas próximas reconheceriam em você?",
+     "help": "Explore estilos habituais de sentir, decidir e se relacionar. Diferencie o que é duradouro do que mudou com o sofrimento."
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "group": "História e contexto",
+   "title": "Perdas, adversidades e violência",
+   "guide": "Em privacidade, peça permissão, ofereça pausa e acolha a recusa. Priorize a segurança atual. Não solicite uma descrição detalhada dos eventos.",
+   "fields": [
+    {
+     "id": "S01",
+     "label": "Permissão e limites",
+     "use": "Em sessão",
+     "ask": "Podemos conversar sobre experiências difíceis que ainda afetam você? Há algo que prefere deixar para outro momento?",
+     "help": "Explique por que o tema pode ser relevante e os limites do sigilo. A pessoa pode mencionar apenas o impacto atual."
+    },
+    {
+     "id": "S02",
+     "label": "Lutos e rupturas",
+     "use": "Se pertinente",
+     "ask": "Houve uma perda, separação ou mudança que continua mexendo com sua vida? Como tem sido lidar com isso?",
+     "help": "Considere mortes, saúde, trabalho, território e projetos interrompidos. Pergunte sobre significado, rituais, apoio e funcionamento."
+    },
+    {
+     "id": "S03",
+     "label": "Adversidades na infância",
+     "use": "Se pertinente",
+     "ask": "Na infância ou adolescência, houve situações de abandono, ameaça, humilhação, agressão ou contato sexual indesejado que queira mencionar?",
+     "help": "Aceite incerteza e lembranças incompletas. Não induza reconstruções de memória. Pergunte o que a pessoa precisa agora."
+    },
+    {
+     "id": "S04",
+     "label": "Violência na vida adulta",
+     "use": "Se pertinente",
+     "ask": "Alguém já te intimidou, agrediu, impediu de sair, controlou seu dinheiro ou seus contatos, ou pressionou você a fazer algo sexual sem consentimento?",
+     "help": "Inclua violência em relações íntimas e meios digitais. Acolha sem culpabilizar e identifique se está ocorrendo agora."
+    },
+    {
+     "id": "S05",
+     "label": "Outras experiências marcantes",
+     "use": "Se pertinente",
+     "ask": "Você viveu ou presenciou alguma situação de perigo, acidente, desastre ou adoecimento que ainda tenha efeitos hoje?",
+     "help": "Peça apenas contexto e época aproximada. Não exija nomes, provas ou narrativa gráfica."
+    },
+    {
+     "id": "S06",
+     "label": "Efeitos atuais",
+     "use": "Se pertinente",
+     "ask": "Algo volta sem você querer, como lembranças ou pesadelos? Tem evitado situações ou se sentido em alerta mesmo depois do ocorrido?",
+     "help": "Explore gatilhos, sensação de estar revivendo o evento, culpa, distanciamento, sono, duração e prejuízo."
+    },
+    {
+     "id": "S07",
+     "label": "Segurança e apoio",
+     "use": "Se pertinente",
+     "ask": "Existe contato atual com quem te machucou? Há algum risco para você ou alguém sob seus cuidados? Como é seguro falar com você?",
+     "help": "Diante de risco, retome a avaliação de segurança imediatamente. Não envie mensagens sensíveis a canal possivelmente monitorado."
+    },
+    {
+     "id": "S08",
+     "label": "Acolhimento e proteção",
+     "use": "Registro clínico",
+     "ask": "Registre a necessidade principal, suporte oferecido, escolhas, rede acionada e providências cabíveis.",
+     "help": "Avalie deveres de proteção e notificação aplicáveis ao caso. Registre o mínimo necessário e combine como retomar o tema com segurança."
+    }
+   ]
+  },
+  {
+   "id": "T",
+   "group": "História e contexto",
+   "title": "Atenção, memória e organização",
+   "guide": "Aprofunde quando houver queixa ou mudança funcional. Use situações reais e diferencie relato, desempenho observado e resultado de avaliação formal.",
+   "fields": [
+    {
+     "id": "T01",
+     "label": "Natureza e início",
+     "use": "Se pertinente",
+     "ask": "Que mudança na sua maneira de pensar ou realizar tarefas você percebeu? É algo antigo ou recente?",
+     "help": "Investigue início, curso, progressão, variações e situações de melhor desempenho. Mudança abrupta com confusão exige avaliação imediata."
+    },
+    {
+     "id": "T02",
+     "label": "Atenção e concentração",
+     "use": "Se pertinente",
+     "ask": "Como é acompanhar uma conversa, leitura ou tarefa até o fim? O que acontece quando há interrupções?",
+     "help": "Diferencie distração, fadiga, perda de interesse e dificuldade de retomar. Compare contextos com e sem estímulos concorrentes."
+    },
+    {
+     "id": "T03",
+     "label": "Memória cotidiana",
+     "use": "Se pertinente",
+     "ask": "O que costuma esquecer? Lembra com uma pista ou precisa que alguém conte tudo de novo?",
+     "help": "Pergunte por conversas, nomes, recados, compromissos e repetição de perguntas. Registre exemplos e consequências."
+    },
+    {
+     "id": "T04",
+     "label": "Planejamento e tempo",
+     "use": "Se pertinente",
+     "ask": "Como se organiza quando precisa iniciar uma tarefa, estimar tempo e cumprir várias etapas?",
+     "help": "Explore priorização, início, flexibilidade diante de mudanças, conclusão e necessidade de ajuda externa."
+    },
+    {
+     "id": "T05",
+     "label": "Linguagem e habilidades",
+     "use": "Se pertinente",
+     "ask": "Percebe dificuldade para encontrar palavras, entender instruções, ler, escrever ou lidar com números?",
+     "help": "Compare com escolaridade, idioma, audição e padrão anterior. Explore habilidades motoras ou espaciais se houver indício."
+    },
+    {
+     "id": "T06",
+     "label": "Orientação e segurança",
+     "use": "Se pertinente",
+     "ask": "Já se perdeu em um local conhecido, confundiu horários ou teve dificuldade de fazer algo habitual com segurança?",
+     "help": "Pergunte por frequência, impacto e avaliações já realizadas. Considere deslocamento, medicações e tarefas domésticas."
+    },
+    {
+     "id": "T07",
+     "label": "Fatores associados",
+     "use": "Se pertinente",
+     "ask": "Em que medida sono, dor, humor, pressão, medicações ou consumo de substâncias mudam essas dificuldades?",
+     "help": "Compare períodos diferentes. Evite concluir uma causa apenas porque os fatos aconteceram juntos."
+    },
+    {
+     "id": "T08",
+     "label": "Apoios e compensações",
+     "use": "Se pertinente",
+     "ask": "O que ajuda a se organizar ou lembrar? Alguém percebeu mudanças parecidas?",
+     "help": "Registre lembretes, rotina, adaptações e autonomia. Se necessário, discuta avaliação complementar e autorização para outras fontes."
+    }
+   ]
+  },
+  {
+   "id": "U",
+   "group": "Objetivos e fechamento",
+   "title": "Recursos, objetivos e expectativas",
+   "guide": "Transforme o que importa para a pessoa em objetivos reconhecíveis no cotidiano. Ajuste as metas ao longo do atendimento.",
+   "fields": [
+    {
+     "id": "U01",
+     "label": "Melhor funcionamento",
+     "use": "Em sessão",
+     "ask": "Em que período da vida você se sentiu mais próximo de como gostaria de estar? Como era sua rotina?",
+     "help": "Explore ambiente, vínculos, habilidades e condições concretas. Se nunca houve uma fase boa, procure momentos de menor dificuldade."
+    },
+    {
+     "id": "U02",
+     "label": "Habilidades e apoios",
+     "use": "Em sessão",
+     "ask": "Pode me contar uma situação difícil que conseguiu atravessar? O que fez diferença?",
+     "help": "Identifique ações, qualidades, ajuda recebida e recursos que continuam disponíveis."
+    },
+    {
+     "id": "U03",
+     "label": "Valores e sentido",
+     "use": "Em sessão",
+     "ask": "O que mais importa para você hoje? Do que gostaria de se aproximar, mesmo enquanto enfrenta dificuldades?",
+     "help": "Explore relações, cuidado, autonomia, contribuição, segurança e outros valores trazidos pela pessoa."
+    },
+    {
+     "id": "U04",
+     "label": "Esperanças e futuro",
+     "use": "Em sessão",
+     "ask": "Quando pensa nos próximos meses, o que espera e o que te preocupa?",
+     "help": "Diferencie planos pessoais e expectativas impostas. Se surgir desesperança importante, retome a avaliação de segurança."
+    },
+    {
+     "id": "U05",
+     "label": "Mudança desejada",
+     "use": "Em sessão",
+     "ask": "Se a terapia estivesse ajudando, o que você estaria fazendo de diferente em uma situação real?",
+     "help": "Registre ação, contexto e frequência desejada nas palavras da pessoa. Repita por objetivo prioritário."
+    },
+    {
+     "id": "U06",
+     "label": "Como acompanhar",
+     "use": "Em sessão",
+     "ask": "O que você e eu poderíamos observar para perceber uma pequena melhora? Como isso acontece hoje?",
+     "help": "Defina uma referência atual, um sinal de progresso e quando rever. Considere também esforço, qualidade de vida e efeitos indesejados."
+    },
+    {
+     "id": "U07",
+     "label": "Preferências de trabalho",
+     "use": "Em sessão",
+     "ask": "Como você espera que eu participe das sessões? O que ajuda você a falar, refletir ou testar algo novo?",
+     "help": "Pergunte por ritmo, grau de orientação, atividades entre sessões, receios, preferências culturais e experiências anteriores."
+    },
+    {
+     "id": "U08",
+     "label": "Barreiras e ajustes",
+     "use": "Em sessão",
+     "ask": "O que pode dificultar a continuidade? Que ajuste tornaria o acompanhamento mais viável?",
+     "help": "Explore disponibilidade, custo, tecnologia, cansaço, transporte, cuidados com terceiros e apoio. Combine uma alternativa possível."
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "group": "Objetivos e fechamento",
+   "title": "Fechamento da anamnese",
+   "guide": "Devolva o que compreendeu em linguagem simples. Separe a síntese da história das hipóteses que serão trabalhadas no diagrama cognitivo.",
+   "fields": [
+    {
+     "id": "V01",
+     "label": "Resumo compartilhado",
+     "use": "Em sessão",
+     "ask": "Posso resumir o que entendi até aqui? O que ficou incompleto ou diferente do que você quis dizer?",
+     "help": "Registre as correções e palavras importantes. Verifique se entendeu a ordem dos acontecimentos e a prioridade."
+    },
+    {
+     "id": "V02",
+     "label": "Informação faltante",
+     "use": "Em sessão",
+     "ask": "O que eu não perguntei e seria importante saber sobre você ou sobre o que está vivendo?",
+     "help": "Respeite o desejo de adiar alguma parte e combine o momento de retomá-la."
+    },
+    {
+     "id": "V03",
+     "label": "Experiência do encontro",
+     "use": "Em sessão",
+     "ask": "Como foi conversar sobre isso? Como você se sente agora, perto de encerrarmos?",
+     "help": "Pergunte sobre desconforto, ritmo, dúvidas e sensação de acolhimento. Verifique novamente a segurança quando pertinente."
+    },
+    {
+     "id": "V04",
+     "label": "Próximo passo combinado",
+     "use": "Em sessão",
+     "ask": "O que faz sentido priorizarmos no próximo encontro? Há algo que você gostaria de observar até lá?",
+     "help": "Registre acordos, dúvidas, apoio e viabilidade. Confirme data ou forma de retorno."
+    },
+    {
+     "id": "V05",
+     "label": "Síntese descritiva",
+     "use": "Registro clínico",
+     "ask": "Resuma demanda, início, curso, contexto, impacto, cuidados anteriores, recursos e objetivos acordados.",
+     "help": "Separe fala do paciente, informação de terceiros e observação. Evite repetir toda a ficha ou apresentar hipóteses como fatos."
+    },
+    {
+     "id": "V06",
+     "label": "Lacunas e divergências",
+     "use": "Registro clínico",
+     "ask": "O que ainda falta esclarecer? Quais dados dependem de confirmação ou de outra fonte?",
+     "help": "Diferencie informação desconhecida, não investigada, adiada e recusada. Registre por que a confirmação seria importante."
+    },
+    {
+     "id": "V07",
+     "label": "Encaminhamentos e continuidade",
+     "use": "Registro clínico",
+     "ask": "Registre necessidade de avaliação complementar, encaminhamento, contato com a rede, responsáveis e prazos.",
+     "help": "Documente a justificativa e o que foi efetivamente feito. Se houver risco, inclua avaliação e ações na seção de segurança."
+    },
+    {
+     "id": "V08",
+     "label": "Atualização e revisão",
+     "use": "Registro clínico",
+     "ask": "Quais informações precisam ser revistas e quando? Qual será o foco da próxima etapa?",
+     "help": "Preserve a data e a autoria de cada atualização. O exame do estado mental a seguir descreve o encontro atual."
+    }
+   ]
+  },
+  {
+   "id": "W",
+   "group": "Exame do estado mental",
+   "title": "Apresentação e contato",
+   "guide": "Descreva o encontro atual. Em cada domínio, indique a fonte e escreva o que sustenta a observação. Os exemplos dos balões são fictícios.",
+   "fields": [
+    {
+     "id": "W01",
+     "label": "Contexto e limites",
+     "use": "Exame do estado mental",
+     "ask": "Identifique data, horário, modalidade, pessoas presentes e condições que afetaram a observação.",
+     "help": "O enquadramento, a qualidade do som, a privacidade e o idioma limitam o que é possível afirmar. Diferencie uma falha técnica de uma alteração clínica.",
+     "example": "“Por vídeo, com três interrupções do áudio. Visíveis apenas face e tronco.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Presencial",
+       "definition": "Profissional e paciente estão no mesmo ambiente.",
+       "example": "Entrevista presencial em sala reservada."
+      },
+      {
+       "term": "Por videoconferência",
+       "definition": "O contato ocorre por áudio e vídeo. Descreva o que ficou visível.",
+       "example": "Entrevista por videoconferência, com face e tronco visíveis."
+      },
+      {
+       "term": "Apenas por áudio",
+       "definition": "A modalidade impede observar aparência, gestos e expressão facial.",
+       "example": "Contato por áudio. Aspectos visuais não avaliados."
+      },
+      {
+       "term": "Privacidade confirmada",
+       "definition": "A pessoa informou ter condições de falar sem ser ouvida.",
+       "example": "Relata estar em ambiente privativo no momento da entrevista."
+      },
+      {
+       "term": "Privacidade limitada",
+       "definition": "Presença ou circulação de outras pessoas interfere na conversa.",
+       "example": "Houve entrada de terceiros e a conversa foi pausada."
+      },
+      {
+       "term": "Interferência técnica",
+       "definition": "Problemas de conexão podem simular pausas, lentidão ou falhas de compreensão.",
+       "example": "Áudio intermitente limitou a avaliação da latência das respostas."
+      },
+      {
+       "term": "Observação parcial",
+       "definition": "Só parte do corpo, da sessão ou da comunicação pôde ser acompanhada.",
+       "example": "Enquadramento restrito à face. Postura global e marcha não observadas."
+      },
+      {
+       "term": "Com acompanhante",
+       "definition": "Houve participação de outra pessoa. Diferencie as fontes.",
+       "example": "Parte da entrevista ocorreu com acompanhante. As informações complementares foram identificadas separadamente."
+      }
+     ]
+    },
+    {
+     "id": "W02",
+     "label": "Aparência e autocuidado",
+     "use": "Exame do estado mental",
+     "ask": "Descreva apresentação, higiene aparente, vestuário e mudanças observáveis que tenham relevância clínica.",
+     "help": "Considere cultura, recursos, condições de saúde e o que de fato é visível. Evite julgamentos estéticos ou inferir autocuidado habitual por uma sessão.",
+     "example": "“Relata dificuldade para tomar banho nos últimos dias. Aparência parcialmente visível na câmera.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Apresentação cuidada",
+       "definition": "Há sinais observáveis de cuidado pessoal no contexto do encontro.",
+       "example": "Apresentação cuidada, com vestuário limpo e organizado."
+      },
+      {
+       "term": "Higiene aparente preservada",
+       "definition": "Não se observaram sinais de dificuldade de higiene nos aspectos acessíveis.",
+       "example": "Higiene aparente preservada nos aspectos observáveis durante a entrevista."
+      },
+      {
+       "term": "Autocuidado reduzido referido",
+       "definition": "A pessoa relata diminuição do cuidado habitual. Especifique o que mudou.",
+       "example": "Refere redução da frequência de banho em relação à rotina habitual."
+      },
+      {
+       "term": "Vestuário compatível com o contexto",
+       "definition": "A roupa é condizente com a situação e o ambiente. Considere cultura e recursos.",
+       "example": "Vestuário compatível com a temperatura e o contexto do atendimento."
+      },
+      {
+       "term": "Vestuário com sinais de descuido",
+       "definition": "Descreva fatos, sem atribuir motivo ou emitir juízo estético.",
+       "example": "Observaram-se manchas visíveis e desalinhamento das peças de roupa."
+      },
+      {
+       "term": "Postura ereta",
+       "definition": "Tronco mantido em posição vertical.",
+       "example": "Permaneceu com o tronco ereto durante a maior parte da sessão."
+      },
+      {
+       "term": "Postura encurvada",
+       "definition": "Flexão do tronco ou dos ombros para a frente.",
+       "example": "Manteve o tronco inclinado para a frente e a cabeça baixa."
+      },
+      {
+       "term": "Mímica facial reduzida",
+       "definition": "Pouca variação de expressão facial. Também chamada hipomimia.",
+       "example": "Observou-se pouca mudança na expressão facial entre os temas abordados."
+      },
+      {
+       "term": "Aparência parcialmente observável",
+       "definition": "Limitação da modalidade ou do ambiente.",
+       "example": "A câmera permitiu observar somente a face. Demais aspectos da apresentação não avaliados."
+      }
+     ]
+    },
+    {
+     "id": "W03",
+     "label": "Atitude e vínculo",
+     "use": "Exame do estado mental",
+     "ask": "Como inicia o contato, responde, pede esclarecimento, aceita ajuda ou expressa limites?",
+     "help": "Rapport é a sintonia que facilita a comunicação. Registre condutas observáveis. Pouco contato visual isolado não define resistência.",
+     "example": "“Respondeu brevemente no início e passou a dar exemplos após a explicação do encontro.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Atitude colaborativa",
+       "definition": "Participa da conversa e das tarefas combinadas.",
+       "example": "Manteve atitude colaborativa, respondeu às perguntas e pediu esclarecimentos."
+      },
+      {
+       "term": "Receptividade",
+       "definition": "Mostra abertura ao contato e às propostas de conversa.",
+       "example": "Mostrou-se receptivo às perguntas e às intervenções ao longo da entrevista."
+      },
+      {
+       "term": "Espontaneidade",
+       "definition": "Inicia assuntos e oferece informações sem necessidade de perguntas sucessivas.",
+       "example": "Trouxe informações espontaneamente e desenvolveu os temas propostos."
+      },
+      {
+       "term": "Atitude reservada",
+       "definition": "Compartilha pouco ou delimita os temas que aceita explorar.",
+       "example": "Respondeu de forma breve e preferiu adiar alguns temas."
+      },
+      {
+       "term": "Atitude reticente",
+       "definition": "Demonstra hesitação antes de fornecer informações.",
+       "example": "Hesitou ao abordar conflitos familiares e solicitou tempo para responder."
+      },
+      {
+       "term": "Atitude desconfiada",
+       "definition": "Expressa dúvidas sobre intenções, sigilo ou uso das informações. Descreva o contexto.",
+       "example": "Expressou receio quanto ao uso das informações e pediu esclarecimentos sobre sigilo."
+      },
+      {
+       "term": "Atitude defensiva",
+       "definition": "Responde como se precisasse se proteger de crítica ou julgamento. Registre a conduta concreta.",
+       "example": "Ao falar sobre o conflito, justificou repetidamente suas decisões antes de ouvir a pergunta completa."
+      },
+      {
+       "term": "Atitude hostil",
+       "definition": "Hostilidade expressa em palavras ou atos dirigidos a alguém. Evite confundir com discordância.",
+       "example": "Elevou a voz e dirigiu insultos à entrevistadora ao abordar o episódio."
+      },
+      {
+       "term": "Contato visual intermitente",
+       "definition": "Alternância entre olhar para o interlocutor e desviar o olhar. Considere a cultura e a câmera.",
+       "example": "Alternou períodos de contato visual e de olhar dirigido ao chão."
+      },
+      {
+       "term": "Rapport estabelecido",
+       "definition": "Há sintonia e comunicação recíproca suficientes para o encontro.",
+       "example": "Estabeleceu-se diálogo recíproco, com espaço para perguntas e correções."
+      },
+      {
+       "term": "Rapport gradual",
+       "definition": "A aproximação e a troca se desenvolveram ao longo da conversa.",
+       "example": "Inicialmente com respostas breves, passou a elaborar relatos à medida que a conversa avançou."
+      },
+      {
+       "term": "Contato visual sustentado",
+       "definition": "Olhar dirigido ao interlocutor por períodos prolongados. Observe sem atribuir significado isolado.",
+       "example": "Manteve contato visual durante a maior parte da conversa."
+      },
+      {
+       "term": "Atitude evasiva",
+       "definition": "Desvia ou evita perguntas específicas. Respeite limites e descreva em que circunstâncias ocorreu.",
+       "example": "Ao abordar o tema familiar, mudou de assunto em diferentes momentos."
+      }
+     ]
+    },
+    {
+     "id": "W04",
+     "label": "Consciência e vigilância",
+     "use": "Exame do estado mental",
+     "ask": "Observe se permanece desperto, responsivo e estável. Pergunte sobre sono, substâncias e medicamentos quando pertinente.",
+     "help": "Vigilância é o grau de alerta. Sonolência envolve tendência a adormecer. Flutuação é a variação do estado de alerta ao longo do tempo. Mudança aguda com confusão requer atenção imediata.",
+     "example": "“Manteve os olhos fechados em parte da conversa e precisou ser chamado duas vezes.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Vigil ou em alerta",
+       "definition": "Mantém-se desperto e responsivo sem precisar de estímulos adicionais.",
+       "example": "Permaneceu vigil e responsivo durante a entrevista."
+      },
+      {
+       "term": "Lucidez",
+       "definition": "Há clareza da consciência e contato compreensível com o que ocorre no encontro. Avalie a orientação separadamente.",
+       "example": "Apresentou-se lúcido, com compreensão do contexto imediato da entrevista."
+      },
+      {
+       "term": "Alerta estável",
+       "definition": "O grau de vigília se mantém ao longo do contato.",
+       "example": "O nível de alerta se manteve estável durante o encontro."
+      },
+      {
+       "term": "Sonolência",
+       "definition": "Tendência a adormecer, com despertar ou retomada diante de estímulo.",
+       "example": "Apresentou sonolência e retomou o contato após ser chamado pelo nome."
+      },
+      {
+       "term": "Flutuação da consciência",
+       "definition": "Variação do nível de alerta e resposta ao longo do tempo. Mudança aguda exige avaliação imediata.",
+       "example": "Alternou períodos de vigília e de resposta reduzida aos chamados."
+      },
+      {
+       "term": "Obnubilação",
+       "definition": "Redução da clareza da consciência, com lentidão e dificuldade de acompanhar o ambiente. Exige avaliação clínica imediata se aguda.",
+       "example": "Observou-se redução da clareza da consciência, com necessidade de repetir chamados e perguntas simples."
+      },
+      {
+       "term": "Hipervigilância ambiental",
+       "definition": "Monitoramento excessivo de possíveis ameaças. Diferencie de estar simplesmente desperto.",
+       "example": "Interrompeu o relato repetidas vezes para conferir ruídos e movimentos ao redor."
+      },
+      {
+       "term": "Confusão aguda a esclarecer",
+       "definition": "Mudança recente da atenção e consciência, por vezes oscilante. Suspeita de delirium requer avaliação médica imediata.",
+       "example": "Foi relatada mudança recente do estado habitual, com flutuação da atenção observada no contato. Conduta imediata [registrar]."
+      }
+     ]
+    },
+    {
+     "id": "W05",
+     "label": "Orientação",
+     "use": "Exame do estado mental",
+     "ask": "Se necessário, confira como reconhece a própria identidade, o lugar, o momento e a finalidade do encontro.",
+     "help": "Orientação autopsíquica diz respeito a quem a pessoa é. A alopsíquica diz respeito ao ambiente, ao tempo e ao espaço. Registre apenas as dimensões exploradas.",
+     "example": "“Identificou o local e o motivo da consulta. Data não investigada.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Orientação autopsíquica preservada",
+       "definition": "Reconhece a própria identidade e informações pessoais básicas.",
+       "example": "Identificou corretamente o próprio nome e dados pessoais investigados."
+      },
+      {
+       "term": "Orientação alopsíquica preservada",
+       "definition": "Reconhece tempo e espaço. Use apenas se essas dimensões tiverem sido investigadas.",
+       "example": "Identificou corretamente o período e o local em que se encontrava."
+      },
+      {
+       "term": "Orientação temporal",
+       "definition": "Reconhecimento de data, dia, época ou sequência temporal.",
+       "example": "Identificou corretamente o dia, o mês e o ano da entrevista."
+      },
+      {
+       "term": "Orientação espacial",
+       "definition": "Reconhecimento do lugar em que se encontra.",
+       "example": "Identificou o local e a cidade em que se encontrava."
+      },
+      {
+       "term": "Orientação situacional",
+       "definition": "Compreensão do contexto e motivo do encontro.",
+       "example": "Reconheceu a finalidade da consulta e o papel da entrevistadora."
+      },
+      {
+       "term": "Desorientação temporal",
+       "definition": "Dificuldade significativa de se situar no tempo. Descreva os erros e o contexto.",
+       "example": "Não conseguiu situar o mês e o ano, mesmo após esclarecimento da pergunta."
+      },
+      {
+       "term": "Desorientação espacial",
+       "definition": "Dificuldade de reconhecer a localização atual.",
+       "example": "Não reconheceu o local em que se encontrava durante a entrevista."
+      },
+      {
+       "term": "Desorientação autopsíquica",
+       "definition": "Dificuldade de reconhecer a própria identidade. Mudança aguda requer avaliação imediata.",
+       "example": "Apresentou dificuldade para informar a própria identidade durante o contato."
+      },
+      {
+       "term": "Orientação parcialmente investigada",
+       "definition": "Somente algumas dimensões foram verificadas.",
+       "example": "Orientação pessoal e situacional verificadas. Orientação temporal e espacial não investigada."
+      },
+      {
+       "term": "Orientação global investigada",
+       "definition": "Use somente quando as dimensões citadas tiverem sido de fato conferidas.",
+       "example": "Reconheceu a própria identidade, o local, o período e a finalidade do encontro."
+      }
+     ]
+    },
+    {
+     "id": "W06",
+     "label": "Psicomotricidade",
+     "use": "Exame do estado mental",
+     "ask": "Observe movimentos, postura, gestos, ritmo, inquietação, lentificação e mudanças durante o contato.",
+     "help": "Psicomotricidade é a expressão motora da atividade mental. Agitação envolve aumento da atividade. Lentificação é a redução do ritmo. Estereotipias são movimentos repetidos de modo semelhante.",
+     "example": "“Movimentou as mãos repetidamente ao abordar o trabalho. Marcha fora do enquadramento.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Normocinesia",
+       "definition": "Atividade motora em ritmo compatível com a situação observada.",
+       "example": "Psicomotricidade sem alterações evidentes nos movimentos observados."
+      },
+      {
+       "term": "Inquietação motora",
+       "definition": "Movimentação frequente, com dificuldade para permanecer em repouso.",
+       "example": "Mudou de posição com frequência e movimentou os pés enquanto falava."
+      },
+      {
+       "term": "Agitação psicomotora",
+       "definition": "Aumento acentuado da atividade motora que pode interferir no contato.",
+       "example": "Levantou-se repetidamente e caminhou pela sala durante a entrevista."
+      },
+      {
+       "term": "Lentificação psicomotora",
+       "definition": "Redução perceptível do ritmo dos movimentos e gestos.",
+       "example": "Realizou movimentos lentos, com gesticulação reduzida."
+      },
+      {
+       "term": "Inibição psicomotora",
+       "definition": "Diminuição da iniciativa ou da expressão motora espontânea.",
+       "example": "Permaneceu quase imóvel, com poucos gestos espontâneos."
+      },
+      {
+       "term": "Hipomimia",
+       "definition": "Diminuição da expressão facial observável.",
+       "example": "Apresentou mímica facial reduzida durante o relato."
+      },
+      {
+       "term": "Hipermimia",
+       "definition": "Expressão facial muito acentuada em relação ao contexto.",
+       "example": "Apresentou expressões faciais amplas e intensas ao narrar os episódios."
+      },
+      {
+       "term": "Estereotipias motoras",
+       "definition": "Movimentos repetidos em padrão semelhante. Não presuma causa ou intenção.",
+       "example": "Repetiu movimentos rítmicos das mãos em diferentes momentos da sessão."
+      },
+      {
+       "term": "Tiques motores",
+       "definition": "Movimentos breves, recorrentes e geralmente não rítmicos. Caracterize antes de nomear.",
+       "example": "Observaram-se piscamentos breves e repetidos em intervalos irregulares."
+      },
+      {
+       "term": "Maneirismos",
+       "definition": "Gestos ou ações habituais executados de modo peculiar e exagerado.",
+       "example": "Repetiu uma sequência elaborada de gestos antes de iniciar as respostas."
+      },
+      {
+       "term": "Acatisia a investigar",
+       "definition": "Inquietação interna acompanhada de necessidade de se mover. Movimento isolado não basta para identificá-la.",
+       "example": "Refere desconforto ao ficar parado e necessidade de caminhar, com alívio ao se mover."
+      },
+      {
+       "term": "Marcha não observada",
+       "definition": "O enquadramento ou a posição da pessoa não permitiu examinar a marcha.",
+       "example": "Permaneceu sentada durante o contato. Marcha não observada."
+      },
+      {
+       "term": "Acinesia a investigar",
+       "definition": "Ausência ou redução extrema de movimentos voluntários. Diferencie de permanecer quieto por escolha.",
+       "example": "Quase não houve movimento espontâneo no período observado. Contexto e conduta [registrar]."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "X",
+   "group": "Exame do estado mental",
+   "title": "Cognição, fala e linguagem",
+   "guide": "Descreva exemplos do desempenho durante a conversa. Não transforme impressão clínica em resultado de testagem ou estimativa de inteligência.",
+   "fields": [
+    {
+     "id": "X01",
+     "label": "Atenção e concentração",
+     "use": "Exame do estado mental",
+     "ask": "Consegue acompanhar perguntas, sustentar o tema e retomar a conversa depois de uma interrupção?",
+     "help": "Atenção sustentada é manter o foco ao longo do tempo. Distraibilidade é a facilidade de desviar o foco. Observe ruído, cansaço e interferências da chamada.",
+     "example": "“Perdeu o fio após ruídos externos e retomou com uma breve pista.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Atenção sustentada preservada",
+       "definition": "Consegue manter o foco por um período adequado à atividade.",
+       "example": "Acompanhou a entrevista sem necessidade de redirecionamento."
+      },
+      {
+       "term": "Normotenacidade",
+       "definition": "Capacidade de manter a atenção no assunto escolhido, dentro do esperado para o encontro.",
+       "example": "Manteve o foco no tema até concluir as respostas."
+      },
+      {
+       "term": "Normovigilância atencional",
+       "definition": "Capacidade de direcionar a atenção a estímulos novos relevantes. Distinga do nível de consciência.",
+       "example": "Percebeu as intervenções da entrevistadora e ajustou o foco da conversa."
+      },
+      {
+       "term": "Hipotenacidade",
+       "definition": "Dificuldade de sustentar a atenção no mesmo assunto ou tarefa.",
+       "example": "Precisou de redirecionamentos frequentes para concluir o relato."
+      },
+      {
+       "term": "Hipertenacidade",
+       "definition": "Fixação excessiva em um estímulo ou assunto, com dificuldade de mudar o foco.",
+       "example": "Manteve-se fixado no mesmo detalhe mesmo após mudanças de assunto."
+      },
+      {
+       "term": "Hipoprosexia",
+       "definition": "Redução global da atenção. Identifique em quais atividades a dificuldade ficou evidente.",
+       "example": "Apresentou dificuldade recorrente para acompanhar perguntas simples e manter o foco."
+      },
+      {
+       "term": "Distraibilidade",
+       "definition": "O foco se desloca facilmente para estímulos pouco relevantes.",
+       "example": "Interrompeu respostas sempre que surgiram ruídos no corredor."
+      },
+      {
+       "term": "Atenção seletiva",
+       "definition": "Capacidade de priorizar uma informação e deixar outras em segundo plano.",
+       "example": "Acompanhou a conversa apesar do ruído ambiente."
+      },
+      {
+       "term": "Atenção alternada",
+       "definition": "Capacidade de alternar o foco entre atividades e retomá-las.",
+       "example": "Alternou a leitura do registro com a conversa e retomou o ponto anterior."
+      },
+      {
+       "term": "Atenção oscilante",
+       "definition": "O foco varia ao longo do encontro.",
+       "example": "Alternou períodos de concentração e de perda do fio da conversa."
+      },
+      {
+       "term": "Hipovigilância atencional",
+       "definition": "Dificuldade para deslocar a atenção a estímulos novos. Diferencie de sonolência.",
+       "example": "Demorou a dirigir a atenção às intervenções da entrevistadora durante o relato."
+      },
+      {
+       "term": "Hipervigilância atencional",
+       "definition": "A atenção se dirige muito facilmente a estímulos novos. Indique quais estímulos desviaram o foco.",
+       "example": "Desviou prontamente a atenção a ruídos e a movimentos ao redor."
+      }
+     ]
+    },
+    {
+     "id": "X02",
+     "label": "Memória",
+     "use": "Exame do estado mental",
+     "ask": "Observe registro de informações, lembrança de fatos recentes e remotos e uso de pistas. Diferencie queixa de desempenho observado.",
+     "help": "Memória imediata mantém algo por instantes. Memória recente se refere a fatos próximos e remota a períodos antigos. Memória de trabalho mantém e manipula dados durante uma tarefa.",
+     "example": "“Relata esquecer consultas. Recordou o combinado do encontro anterior sem ajuda.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Memória imediata",
+       "definition": "Retenção de informações por instantes, ligada também à atenção.",
+       "example": "Reproduziu logo em seguida as informações breves apresentadas."
+      },
+      {
+       "term": "Memória recente",
+       "definition": "Recordação de acontecimentos próximos no tempo.",
+       "example": "Relatou em sequência os acontecimentos da manhã."
+      },
+      {
+       "term": "Memória remota",
+       "definition": "Recordação de fatos mais antigos da vida.",
+       "example": "Descreveu acontecimentos da infância e da trajetória escolar."
+      },
+      {
+       "term": "Memória de trabalho",
+       "definition": "Manter e manipular informações enquanto realiza uma tarefa.",
+       "example": "Manteve em mente as duas opções discutidas e comparou suas consequências."
+      },
+      {
+       "term": "Memória prospectiva",
+       "definition": "Lembrar de executar uma intenção futura.",
+       "example": "Relata esquecer compromissos futuros quando não utiliza lembretes."
+      },
+      {
+       "term": "Fixação ou registro",
+       "definition": "Capacidade de registrar novas informações para recordação posterior.",
+       "example": "Precisou de repetição para registrar a orientação apresentada."
+      },
+      {
+       "term": "Evocação espontânea",
+       "definition": "Recuperação de uma informação sem pistas.",
+       "example": "Recordou espontaneamente o combinado do encontro anterior."
+      },
+      {
+       "term": "Evocação com pistas",
+       "definition": "Recordação facilitada por uma dica contextual.",
+       "example": "Recordou o assunto do último encontro após uma pista verbal."
+      },
+      {
+       "term": "Queixa mnésica subjetiva",
+       "definition": "Dificuldade de memória relatada pela pessoa. Não equivale a déficit demonstrado.",
+       "example": "Refere esquecimentos de recados no cotidiano. Memória não examinada formalmente."
+      },
+      {
+       "term": "Hipomnésia a investigar",
+       "definition": "Diminuição da capacidade de recordar. Considere atenção, sono e oportunidade de registro.",
+       "example": "Apresentou dificuldade de recordar informações recentes mesmo após pistas. Achado a esclarecer."
+      },
+      {
+       "term": "Lacuna amnésica",
+       "definition": "Período delimitado do qual a pessoa relata não se lembrar.",
+       "example": "Refere não recordar parte dos acontecimentos do período descrito."
+      },
+      {
+       "term": "Memória sem alterações evidentes na conversa",
+       "definition": "Desempenho funcional nas situações observadas. Não implica avaliação formal de todos os sistemas de memória.",
+       "example": "Na entrevista, recuperou informações recentes e antigas pertinentes ao relato, sem dificuldade evidente."
+      },
+      {
+       "term": "Amnésia anterógrada a investigar",
+       "definition": "Dificuldade de formar novas lembranças após um marco temporal. Exige avaliação específica.",
+       "example": "A pessoa e o acompanhante relatam dificuldade de reter novos acontecimentos desde [marco]."
+      },
+      {
+       "term": "Amnésia retrógrada a investigar",
+       "definition": "Perda de lembranças de acontecimentos anteriores a um evento. Situe o intervalo e a fonte.",
+       "example": "Refere não recordar fatos anteriores a [marco], sobretudo do período [informar]."
+      }
+     ]
+    },
+    {
+     "id": "X03",
+     "label": "Compreensão e expressão",
+     "use": "Exame do estado mental",
+     "ask": "Como compreende as perguntas e comunica ideias? Observe vocabulário, busca de palavras e necessidade de reformulação.",
+     "help": "Linguagem receptiva envolve compreender. Expressiva envolve formular e comunicar. Considere idioma, escolaridade, audição e acesso aos recursos de comunicação.",
+     "example": "“Pediu que duas perguntas fossem reformuladas e respondeu após exemplos.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Linguagem compreensível",
+       "definition": "As ideias são expressas de forma inteligível para o interlocutor.",
+       "example": "Utilizou linguagem compreensível ao descrever a situação."
+      },
+      {
+       "term": "Compreensão verbal preservada",
+       "definition": "Demonstra compreender o que lhe foi dito nas situações exploradas.",
+       "example": "Compreendeu perguntas simples e complexas sem reformulação."
+      },
+      {
+       "term": "Expressão verbal preservada",
+       "definition": "Consegue formular e transmitir as ideias no encontro.",
+       "example": "Expressou suas ideias com clareza e usou exemplos pertinentes."
+      },
+      {
+       "term": "Eloquente",
+       "definition": "Comunicação expressiva e articulada. É um descritor de estilo. Especifique o que observou.",
+       "example": "Expressou-se de forma eloquente, com vocabulário variado e exemplos claros."
+      },
+      {
+       "term": "Vocabulário diversificado",
+       "definition": "Utiliza repertório variado de palavras. Não permite estimar inteligência isoladamente.",
+       "example": "Utilizou vocabulário diversificado e ajustou os termos ao contexto."
+      },
+      {
+       "term": "Dificuldade de compreensão",
+       "definition": "Dificuldade em entender a mensagem. Verifique idioma, atenção, audição e áudio.",
+       "example": "Necessitou que as perguntas fossem divididas em frases mais curtas."
+      },
+      {
+       "term": "Anomia",
+       "definition": "Dificuldade de encontrar o nome de objetos ou conceitos conhecidos.",
+       "example": "Fez pausas para buscar palavras e descreveu a função dos objetos em vez de nomeá-los."
+      },
+      {
+       "term": "Circunlóquio",
+       "definition": "Uso de uma descrição indireta no lugar de uma palavra.",
+       "example": "Recorreu a descrições mais longas ao tentar nomear objetos cotidianos."
+      },
+      {
+       "term": "Parafasia",
+       "definition": "Troca de sons ou palavras durante a expressão verbal. Um lapso isolado requer cautela.",
+       "example": "Foram observadas substituições de palavras por outras de sentido próximo."
+      },
+      {
+       "term": "Neologismos",
+       "definition": "Uso de palavras criadas ou com sentido particular. Verifique gírias e contexto cultural.",
+       "example": "Utilizou termos próprios e explicou o sentido atribuído a eles."
+      },
+      {
+       "term": "Ecolalia",
+       "definition": "Repetição de palavras ou frases ouvidas de outra pessoa.",
+       "example": "Repetiu as últimas palavras de várias perguntas antes de responder."
+      }
+     ]
+    },
+    {
+     "id": "X04",
+     "label": "Fala e prosódia",
+     "use": "Exame do estado mental",
+     "ask": "Registre espontaneidade, ritmo, volume, articulação, pausas, latência e possibilidade de alternar turnos.",
+     "help": "Prosódia é a melodia e a entonação da fala. Latência é o intervalo antes da resposta. Fala pressionada é difícil de interromper. Diferencie de atraso de conexão.",
+     "example": "“Voz baixa, pausas prolongadas antes das respostas e articulação compreensível.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Fala espontânea",
+       "definition": "Produz fala por iniciativa própria.",
+       "example": "Iniciou e desenvolveu o relato espontaneamente."
+      },
+      {
+       "term": "Fala fluente",
+       "definition": "O fluxo verbal ocorre com continuidade e sem interrupções marcantes.",
+       "example": "Fala fluente, com continuidade ao longo das respostas."
+      },
+      {
+       "term": "Fala eloquente",
+       "definition": "Fala expressiva e bem articulada. Eloquência não informa, por si só, o ritmo ou a quantidade de fala.",
+       "example": "Fala eloquente, com exemplos expressivos e exposição clara das ideias."
+      },
+      {
+       "term": "Fala em ritmo habitual",
+       "definition": "Fala em ritmo e quantidade compatíveis com a situação. Especifique os aspectos avaliados.",
+       "example": "Ritmo e quantidade de fala compatíveis com a conversa."
+      },
+      {
+       "term": "Taquilalia",
+       "definition": "Fala em velocidade aumentada. Distinga rapidez de quantidade e pressão para falar.",
+       "example": "Fala acelerada, com manutenção da alternância de turnos."
+      },
+      {
+       "term": "Bradilalia",
+       "definition": "Fala em velocidade reduzida.",
+       "example": "Fala lenta, com prolongamento dos intervalos entre palavras."
+      },
+      {
+       "term": "Logorreia",
+       "definition": "Produção verbal excessiva e contínua. Descreva quantidade e facilidade de intervenção.",
+       "example": "Produção verbal abundante e contínua, com poucas pausas espontâneas."
+      },
+      {
+       "term": "Fala pressionada",
+       "definition": "Fluxo verbal difícil de interromper, com pouca oportunidade de intervenção.",
+       "example": "Manteve o fluxo de fala mesmo durante tentativas de intervenção da entrevistadora."
+      },
+      {
+       "term": "Fala lacônica",
+       "definition": "Respostas muito breves e pouco elaboradas.",
+       "example": "Respondeu de forma lacônica, geralmente com uma ou duas palavras."
+      },
+      {
+       "term": "Alogia",
+       "definition": "Redução marcante da produção verbal ou do conteúdo expresso. Considere ansiedade, idioma e disposição para falar.",
+       "example": "Pouca produção verbal espontânea, mesmo diante de perguntas abertas."
+      },
+      {
+       "term": "Mutismo",
+       "definition": "Ausência de fala durante o período observado. Descreva outras formas de comunicação e possíveis barreiras.",
+       "example": "Não houve emissão verbal durante o contato. Comunicou-se por gestos."
+      },
+      {
+       "term": "Latência aumentada",
+       "definition": "Intervalo prolongado entre a pergunta e o início da resposta. Verifique a conexão.",
+       "example": "Apresentou pausas prolongadas antes de iniciar as respostas."
+      },
+      {
+       "term": "Prosódia modulada",
+       "definition": "Variação de entonação, ritmo e ênfase ao longo do discurso.",
+       "example": "Variou a entonação e a ênfase de acordo com o tema."
+      },
+      {
+       "term": "Prosódia monótona",
+       "definition": "Pouca variação de entonação durante a fala.",
+       "example": "Manteve entonação pouco variável durante o relato."
+      },
+      {
+       "term": "Hipofonia",
+       "definition": "Volume vocal reduzido. Considere distância do microfone e ambiente.",
+       "example": "Voz de baixa intensidade, por vezes difícil de ouvir."
+      },
+      {
+       "term": "Volume elevado",
+       "definition": "Intensidade da voz acima da habitual no contexto.",
+       "example": "Elevou o volume da voz ao descrever o conflito."
+      },
+      {
+       "term": "Articulação nítida",
+       "definition": "Os sons da fala são produzidos de maneira clara.",
+       "example": "Articulação nítida e fala inteligível durante o encontro."
+      },
+      {
+       "term": "Articulação imprecisa",
+       "definition": "Sons da fala pouco definidos. Disartria implica alteração motora da fala e requer avaliação apropriada.",
+       "example": "A articulação de algumas palavras dificultou a compreensão e exigiu repetição."
+      },
+      {
+       "term": "Disfluência",
+       "definition": "Repetições, prolongamentos ou bloqueios que interrompem a fluência verbal.",
+       "example": "Houve repetições de sílabas e pausas no início de algumas palavras."
+      },
+      {
+       "term": "Fala pouco espontânea",
+       "definition": "Produção verbal que se inicia principalmente após solicitações do interlocutor.",
+       "example": "Falou principalmente em resposta às perguntas, com poucas iniciativas verbais."
+      }
+     ]
+    },
+    {
+     "id": "X05",
+     "label": "Organização e flexibilidade",
+     "use": "Exame do estado mental",
+     "ask": "Observe como ordena etapas, muda de perspectiva e adapta um plano quando encontra um obstáculo.",
+     "help": "Funções executivas apoiam planejamento, inibição e flexibilidade. Descreva a tarefa observada e o apoio necessário. Um episódio isolado não comprova déficit.",
+     "example": "“Ao planejar a semana, organizou três tarefas e sugeriu alternativa para um conflito de horário.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Planejamento preservado na tarefa",
+       "definition": "Organiza etapas coerentes em direção a uma meta.",
+       "example": "Ordenou as etapas necessárias para realizar a tarefa proposta."
+      },
+      {
+       "term": "Dificuldade de planejamento",
+       "definition": "Necessidade de ajuda para estabelecer etapas ou prioridades.",
+       "example": "Precisou de apoio para definir por onde começar e em que ordem agir."
+      },
+      {
+       "term": "Flexibilidade cognitiva",
+       "definition": "Consegue mudar de estratégia diante de nova informação.",
+       "example": "Reorganizou o plano ao identificar um imprevisto."
+      },
+      {
+       "term": "Rigidez cognitiva",
+       "definition": "Dificuldade de considerar alternativas ou mudar de estratégia.",
+       "example": "Manteve a estratégia inicial apesar da mudança nas condições da tarefa."
+      },
+      {
+       "term": "Monitoramento de erros",
+       "definition": "Percebe e corrige falhas no próprio desempenho.",
+       "example": "Identificou uma inconsistência no planejamento e a corrigiu espontaneamente."
+      },
+      {
+       "term": "Controle inibitório",
+       "definition": "Capacidade de interromper ou adiar uma resposta imediata na situação examinada.",
+       "example": "Aguardou o término das instruções antes de iniciar a tarefa."
+      },
+      {
+       "term": "Organização com apoio",
+       "definition": "Consegue estruturar a tarefa com pistas, listas ou ajuda verbal.",
+       "example": "Após receber uma pista, reorganizou a sequência das atividades."
+      }
+     ]
+    },
+    {
+     "id": "X06",
+     "label": "Raciocínio e abstração",
+     "use": "Exame do estado mental",
+     "ask": "Quando relevante, explore como compara alternativas, tira conclusões e explica uma ideia com as próprias palavras.",
+     "help": "Abstração é identificar um princípio geral além do exemplo concreto. Diferenças de linguagem e repertório cultural podem afetar a resposta. Não estime QI pela conversa.",
+     "example": "“Relacionou o episódio narrado a duas situações semelhantes e explicou o que tinham em comum.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Raciocínio lógico",
+       "definition": "Articula premissas e conclusões de modo compreensível.",
+       "example": "Relacionou fatos e justificou as conclusões apresentadas."
+      },
+      {
+       "term": "Abstração preservada na tarefa",
+       "definition": "Identifica relações gerais além de dados concretos.",
+       "example": "Identificou o princípio comum aos dois exemplos apresentados."
+      },
+      {
+       "term": "Pensamento concreto",
+       "definition": "Predomina interpretação literal ou baseada em características diretamente observáveis.",
+       "example": "Ao comparar as situações, destacou apenas características concretas."
+      },
+      {
+       "term": "Dificuldade de abstração",
+       "definition": "Tem dificuldade para passar de exemplos particulares a um conceito geral. Considere escolaridade e cultura.",
+       "example": "Precisou de pistas para identificar a relação geral entre os exemplos."
+      },
+      {
+       "term": "Capacidade de síntese",
+       "definition": "Seleciona e reúne os elementos centrais de um tema.",
+       "example": "Resumiu os pontos principais da conversa em poucas frases."
+      },
+      {
+       "term": "Resolução de problemas",
+       "definition": "Formula possibilidades, compara resultados e propõe uma ação.",
+       "example": "Apresentou duas alternativas para o problema e comparou suas consequências."
+      },
+      {
+       "term": "Abstração não explorada",
+       "definition": "A conversa não ofereceu base suficiente para concluir sobre essa função.",
+       "example": "A capacidade de abstração não foi examinada neste encontro."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Y",
+   "group": "Exame do estado mental",
+   "title": "Humor, afeto e pensamento",
+   "guide": "Diferencie o que a pessoa diz sentir do que é observável. Ao registrar o pensamento, separe velocidade, organização e conteúdo.",
+   "fields": [
+    {
+     "id": "Y01",
+     "label": "Humor referido",
+     "use": "Exame do estado mental",
+     "ask": "Pergunte como a pessoa se sente agora e qual tem sido o tom emocional dos últimos dias. Diferencie os períodos.",
+     "help": "Humor é o estado emocional subjetivo predominante. Eutimia indica humor em faixa habitual, sem elevação ou rebaixamento marcantes. Disforia indica mal-estar emocional, por vezes com irritação.",
+     "example": "“Refere tristeza na maior parte da semana e ansiedade durante a sessão.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Humor eutímico",
+       "definition": "Estado de ânimo sem elevação ou rebaixamento marcante no período referido.",
+       "example": "Descreve humor estável, próximo do habitual, sem tristeza ou elevação acentuadas no período investigado."
+      },
+      {
+       "term": "Humor deprimido ou hipotímico",
+       "definition": "Predomínio de tristeza ou rebaixamento do humor. Por si só não define transtorno depressivo.",
+       "example": "Refere humor deprimido na maior parte dos últimos dias."
+      },
+      {
+       "term": "Humor ansioso",
+       "definition": "Predomínio de apreensão, tensão ou preocupação.",
+       "example": "Refere apreensão persistente e dificuldade de relaxar."
+      },
+      {
+       "term": "Humor irritável",
+       "definition": "Predisposição aumentada a irritação diante de contratempos.",
+       "example": "Relata irritabilidade e menor tolerância a frustrações nesta semana."
+      },
+      {
+       "term": "Humor disfórico",
+       "definition": "Estado de mal-estar ou desconforto emocional, por vezes com irritação ou tensão.",
+       "example": "Refere mal-estar emocional difuso, acompanhado de tensão e irritabilidade."
+      },
+      {
+       "term": "Humor elevado ou hipertímico",
+       "definition": "Elevação do ânimo em relação ao padrão habitual. Investigue duração e contexto.",
+       "example": "Descreve ânimo acima do habitual nos últimos dias."
+      },
+      {
+       "term": "Humor eufórico",
+       "definition": "Sensação acentuada de alegria, entusiasmo ou bem-estar.",
+       "example": "Relata sensação intensa de alegria e entusiasmo, diferente de seu padrão habitual."
+      },
+      {
+       "term": "Humor expansivo",
+       "definition": "Aumento da expressão de entusiasmo e autoconfiança, com maior abertura ou desinibição.",
+       "example": "Relata sentir-se excepcionalmente confiante e mais expansivo nas interações recentes."
+      },
+      {
+       "term": "Humor oscilante",
+       "definition": "Variações percebidas ao longo de horas ou dias. Diferencie de mudanças afetivas observadas na sessão.",
+       "example": "Refere variações de humor ao longo do dia, com piora no período da manhã."
+      },
+      {
+       "term": "Humor angustiado",
+       "definition": "Sensação subjetiva de aflição ou sofrimento intenso.",
+       "example": "Descreve sensação de aflição durante o encontro."
+      },
+      {
+       "term": "Anedonia",
+       "definition": "Redução de interesse ou prazer. É um sintoma associado, distinto da tristeza.",
+       "example": "Refere perda de prazer em atividades antes apreciadas."
+      },
+      {
+       "term": "Sentimento de vazio",
+       "definition": "Descrição subjetiva de ausência ou esvaziamento emocional.",
+       "example": "Relata sensação de vazio mesmo em situações de convivência."
+      }
+     ]
+    },
+    {
+     "id": "Y02",
+     "label": "Afeto e reatividade",
+     "use": "Exame do estado mental",
+     "ask": "Observe expressão facial, voz, gestos, intensidade, variedade e mudanças conforme o assunto.",
+     "help": "Afeto é a expressão emocional observada. Restrito indica pouca variedade. Embotado indica menor intensidade. Reatividade é a mudança diante de um tema ou estímulo.",
+     "example": "“Expressão pouco variável no início. Sorriu e modulou a voz ao falar do filho.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Afeto de amplitude preservada",
+       "definition": "Expressa emoções variadas ao longo da interação.",
+       "example": "Apresentou variação de expressão facial e vocal conforme os temas."
+      },
+      {
+       "term": "Afeto modulado",
+       "definition": "Ajusta a expressão emocional em intensidade e qualidade ao longo do encontro.",
+       "example": "Observou-se modulação da intensidade emocional durante a conversa."
+      },
+      {
+       "term": "Afeto reativo",
+       "definition": "A expressão se modifica diante de temas, falas ou acontecimentos.",
+       "example": "Sorriu ao falar de um encontro agradável e se emocionou ao mencionar a perda."
+      },
+      {
+       "term": "Hiporreatividade afetiva",
+       "definition": "Resposta emocional observável pouco variável diante de mudanças de estímulo.",
+       "example": "Apresentou pouca mudança de expressão ao passar de temas difíceis para agradáveis."
+      },
+      {
+       "term": "Hiperreatividade afetiva",
+       "definition": "Resposta emocional observada muito intensa diante de certos estímulos.",
+       "example": "Apresentou mudança intensa da expressão emocional ao mencionar um desacordo."
+      },
+      {
+       "term": "Afeto restrito",
+       "definition": "Variedade reduzida de emoções expressas.",
+       "example": "Observou-se pequena variedade de expressões emocionais durante a sessão."
+      },
+      {
+       "term": "Afeto embotado",
+       "definition": "Redução marcada da intensidade da expressão emocional.",
+       "example": "Expressão facial e vocal de baixa intensidade mesmo ao abordar temas de grande importância pessoal."
+      },
+      {
+       "term": "Afeto aplanado",
+       "definition": "Expressão emocional quase ausente. Não permite concluir que a pessoa não sente emoções.",
+       "example": "Mímica, gestos e entonação apresentaram variação emocional mínima durante o contato."
+      },
+      {
+       "term": "Afeto ansioso",
+       "definition": "A expressão observada sugere tensão. Descreva os sinais que sustentam a impressão.",
+       "example": "Expressão facial tensa e voz trêmula ao abordar a próxima reunião."
+      },
+      {
+       "term": "Afeto triste",
+       "definition": "Expressão observável de tristeza, distinta do humor autorreferido.",
+       "example": "Olhos marejados e voz embargada durante o relato da perda."
+      },
+      {
+       "term": "Afeto pouco modulado",
+       "definition": "Pouca variação de intensidade ou qualidade afetiva de um assunto a outro.",
+       "example": "Observou-se pouca modulação da voz e da expressão facial nos diferentes temas abordados."
+      }
+     ]
+    },
+    {
+     "id": "Y03",
+     "label": "Congruência e labilidade",
+     "use": "Exame do estado mental",
+     "ask": "Como a expressão se relaciona com o relato? Há mudanças abruptas ou difíceis de modular?",
+     "help": "Congruência é a correspondência entre expressão e conteúdo. Labilidade é a oscilação acentuada e rápida. Sorriso em assunto doloroso pode refletir tensão e pede contexto.",
+     "example": "“Chorou ao relatar a perda e recuperou gradualmente a expressão anterior.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Afeto congruente",
+       "definition": "Expressão emocional compatível com o relato ou humor referido. Indique com o que há congruência.",
+       "example": "Expressão de tristeza congruente com o sofrimento relatado."
+      },
+      {
+       "term": "Incongruência aparente",
+       "definition": "Divergência entre expressão e relato que requer contexto. Nervosismo e convenções sociais podem interferir.",
+       "example": "Sorriu ao relatar um episódio doloroso. O sentido dessa reação foi explorado com a pessoa."
+      },
+      {
+       "term": "Estabilidade afetiva",
+       "definition": "Sem oscilações abruptas, ainda que a expressão varie com o tema.",
+       "example": "A expressão afetiva variou gradualmente, sem mudanças bruscas durante a entrevista."
+      },
+      {
+       "term": "Labilidade afetiva",
+       "definition": "Mudanças rápidas e acentuadas da expressão emocional.",
+       "example": "Alternou choro e riso em curto intervalo, sem mudança clara de assunto."
+      },
+      {
+       "term": "Incontinência afetiva",
+       "definition": "Dificuldade acentuada de conter a expressão emocional depois de iniciada.",
+       "example": "Apresentou episódios de choro prolongado e referiu dificuldade para interrompê-los."
+      },
+      {
+       "term": "Rigidez afetiva",
+       "definition": "Pouca mudança do padrão de expressão emocional mesmo quando o contexto muda.",
+       "example": "Manteve expressão emocional semelhante diante de assuntos com tonalidades distintas."
+      },
+      {
+       "term": "Ambivalência afetiva",
+       "definition": "Relato de sentimentos opostos simultâneos em relação à mesma situação. Não equivale a oscilação rápida.",
+       "example": "Descreve afeto e raiva simultâneos em relação à mesma pessoa."
+      }
+     ]
+    },
+    {
+     "id": "Y04",
+     "label": "Curso do pensamento",
+     "use": "Exame do estado mental",
+     "ask": "Observe velocidade, continuidade, interrupções e facilidade de acompanhar a sequência das ideias.",
+     "help": "Curso é o ritmo do pensamento. Bloqueio é a interrupção abrupta do encadeamento. Fuga de ideias envolve mudanças rápidas de tema com associações ainda identificáveis.",
+     "example": "“Relata mente acelerada. Mudou de tema várias vezes, mantendo ligação entre os assuntos.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Ritmo habitual do pensamento",
+       "definition": "Ritmo do pensamento compatível com a situação. Refere-se ao ritmo, sem concluir sobre o conteúdo.",
+       "example": "O encadeamento das ideias apresentou ritmo regular ao longo da conversa."
+      },
+      {
+       "term": "Curso contínuo",
+       "definition": "O relato avança sem interrupções súbitas do encadeamento.",
+       "example": "Manteve a sequência das ideias até concluir as respostas."
+      },
+      {
+       "term": "Taquipsiquismo",
+       "definition": "Aceleração do curso das ideias. Diferencie de fala rápida isolada.",
+       "example": "Refere sucessão rápida de pensamentos, com mudanças frequentes de tema no relato."
+      },
+      {
+       "term": "Bradipsiquismo",
+       "definition": "Lentificação do curso das ideias. Pausas isoladas não bastam para concluir.",
+       "example": "Refere lentidão para organizar as ideias e necessitou de tempo prolongado para desenvolver respostas."
+      },
+      {
+       "term": "Bloqueio do pensamento",
+       "definition": "Interrupção súbita do fluxo de ideias, com dificuldade de retomada. Verifique distrações e conexão.",
+       "example": "Interrompeu o relato no meio de uma frase e referiu que a ideia desapareceu."
+      },
+      {
+       "term": "Fuga de ideias",
+       "definition": "Mudança rápida entre temas, frequentemente com ligações superficiais ainda identificáveis.",
+       "example": "Passou rapidamente de um tema a outro por associações de palavras, sem concluir os assuntos iniciais."
+      },
+      {
+       "term": "Aceleração subjetiva",
+       "definition": "A pessoa percebe pensamentos muito rápidos, mesmo quando o ritmo observado é regular.",
+       "example": "Refere sensação de pensamento acelerado, embora tenha mantido ritmo regular no relato."
+      }
+     ]
+    },
+    {
+     "id": "Y05",
+     "label": "Forma do pensamento",
+     "use": "Exame do estado mental",
+     "ask": "A narrativa tem sequência compreensível? A pessoa responde ao que foi perguntado ou precisa de redirecionamento?",
+     "help": "Na circunstancialidade, há muitos detalhes, mas a pessoa chega à resposta. Na tangencialidade, desvia e não chega à resposta. Na perseveração, repete uma ideia apesar da mudança de assunto.",
+     "example": "“Deu muitos detalhes e chegou à resposta sem ajuda.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Pensamento linear",
+       "definition": "O relato segue uma sequência compreensível e dirigida ao assunto.",
+       "example": "Organizou o relato em sequência compreensível, respondendo ao que foi perguntado."
+      },
+      {
+       "term": "Pensamento coerente",
+       "definition": "Existe ligação lógica compreensível entre as ideias.",
+       "example": "As ideias mantiveram conexão lógica ao longo da entrevista."
+      },
+      {
+       "term": "Pensamento dirigido a objetivos",
+       "definition": "Mantém o propósito da resposta e chega à conclusão pertinente.",
+       "example": "Desenvolveu as respostas sem se afastar do objetivo da pergunta."
+      },
+      {
+       "term": "Prolixidade",
+       "definition": "Excesso de palavras ou explicações em relação ao ponto central.",
+       "example": "Ofereceu longas explicações e precisou de ajuda para sintetizar o relato."
+      },
+      {
+       "term": "Circunstancialidade",
+       "definition": "Inclui muitos detalhes e desvios, mas acaba chegando à resposta.",
+       "example": "Após vários detalhes secundários, retornou ao assunto e respondeu à pergunta."
+      },
+      {
+       "term": "Tangencialidade",
+       "definition": "Desvia-se do foco e não chega à resposta solicitada.",
+       "example": "Ao ser questionado sobre o sono, passou a falar de trabalho e não retomou a questão inicial."
+      },
+      {
+       "term": "Perseveração",
+       "definition": "Repete a mesma resposta ou ideia apesar de mudança da pergunta ou da tarefa.",
+       "example": "Repetiu a mesma explicação diante de perguntas sobre assuntos diferentes."
+      },
+      {
+       "term": "Afrouxamento das associações",
+       "definition": "As conexões entre ideias tornam-se frágeis ou difíceis de acompanhar.",
+       "example": "Em vários trechos, a relação entre as ideias permaneceu pouco clara mesmo após pedidos de esclarecimento."
+      },
+      {
+       "term": "Descarrilhamento",
+       "definition": "O encadeamento migra para temas com pouca ou nenhuma ligação aparente.",
+       "example": "Mudou de assunto no meio da narrativa sem ligação identificável com a ideia anterior."
+      },
+      {
+       "term": "Incoerência ou desagregação",
+       "definition": "Desorganização acentuada que prejudica a compreensão global. Exclua dificuldades de idioma ou áudio.",
+       "example": "Em parte da entrevista, não foi possível reconstruir uma sequência compreensível entre as ideias."
+      }
+     ]
+    },
+    {
+     "id": "Y06",
+     "label": "Conteúdo e autoria",
+     "use": "Exame do estado mental",
+     "ask": "Quais temas predominam? Explore preocupações, culpa, intrusões, suspeitas e percepção de controle ou autoria das ideias.",
+     "help": "Conteúdo é aquilo em que a pessoa pensa. Obsessões são intrusões recorrentes e indesejadas. Explore como ela entende o pensamento e se o reconhece como seu. Diferencie pensamento de intenção.",
+     "example": "“Relata imagens involuntárias que considera indesejadas e reconhece como próprias.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Conteúdo pertinente",
+       "definition": "Os temas respondem à situação discutida. Não implica ausência de outros conteúdos.",
+       "example": "O conteúdo das respostas manteve relação com os assuntos investigados."
+      },
+      {
+       "term": "Preocupação antecipatória",
+       "definition": "Pensamentos voltados a possíveis problemas futuros.",
+       "example": "Relata preocupação recorrente com possíveis falhas no trabalho."
+      },
+      {
+       "term": "Ruminação",
+       "definition": "Retomada repetitiva de acontecimentos, sentimentos ou dificuldades.",
+       "example": "Refere passar longos períodos revendo conversas e decisões anteriores."
+      },
+      {
+       "term": "Pensamentos intrusivos",
+       "definition": "Ideias ou imagens que surgem involuntariamente. Não equivalem a intenção de agir.",
+       "example": "Relata imagens indesejadas que surgem sem intenção e causam desconforto."
+      },
+      {
+       "term": "Obsessões",
+       "definition": "Ideias, imagens ou impulsos recorrentes, intrusivos e indesejados. Explore sofrimento e tentativa de neutralização.",
+       "example": "Descreve dúvidas intrusivas recorrentes, acompanhadas de tentativas de neutralizá-las mentalmente."
+      },
+      {
+       "term": "Egodistonia",
+       "definition": "O conteúdo é sentido como incompatível com os valores ou desejos da própria pessoa.",
+       "example": "Reconhece os pensamentos como próprios, mas incompatíveis com o que deseja fazer."
+      },
+      {
+       "term": "Ideia sobrevalorada",
+       "definition": "Crença de grande importância afetiva que ocupa espaço predominante. Avalie flexibilidade e contexto.",
+       "example": "O tema dominou grande parte do relato, embora a pessoa admitisse outras interpretações."
+      },
+      {
+       "term": "Ideias de referência",
+       "definition": "Atribuição de significado pessoal a acontecimentos aparentemente neutros. Avalie convicção e evidências.",
+       "example": "Refere interpretar comentários de desconhecidos como dirigidos a si, mas admite dúvida."
+      },
+      {
+       "term": "Conteúdo persecutório",
+       "definition": "Tema de ameaça ou perseguição. Considere primeiro segurança, contexto e possibilidade de ameaça real.",
+       "example": "Relata sentir-se seguido em trajetos habituais. Circunstâncias e fontes ainda em investigação."
+      },
+      {
+       "term": "Ideias de grandeza",
+       "definition": "Crenças sobre capacidades, poder ou importância extraordinários. Contextualize antes de classificar.",
+       "example": "Relata possuir capacidades excepcionais e atribui a elas decisões recentes."
+      },
+      {
+       "term": "Culpa e autorreprovação",
+       "definition": "Tendência a responsabilizar-se ou censurar-se de forma recorrente.",
+       "example": "Atribui a si a responsabilidade por acontecimentos que descreve como fora de seu controle."
+      },
+      {
+       "term": "Desesperança",
+       "definition": "Expectativa de ausência de melhora. Explore segurança diretamente quando presente.",
+       "example": "Refere dificuldade de imaginar melhora para os problemas atuais."
+      },
+      {
+       "term": "Autoria preservada",
+       "definition": "Reconhece os próprios pensamentos como seus, mesmo quando indesejados.",
+       "example": "Reconhece como próprios os pensamentos descritos."
+      },
+      {
+       "term": "Vivência de inserção de pensamento",
+       "definition": "A pessoa atribui a origem de certos pensamentos a uma ação externa. Diferencie de intrusões reconhecidas como próprias.",
+       "example": "Refere que algumas ideias seriam colocadas em sua mente por uma fonte externa."
+      },
+      {
+       "term": "Vivência de divulgação do pensamento",
+       "definition": "Sensação ou convicção de que terceiros têm acesso direto aos pensamentos. Explore o sentido atribuído.",
+       "example": "Relata acreditar que outras pessoas conhecem seus pensamentos sem que os tenha verbalizado."
+      },
+      {
+       "term": "Ideias de ruína",
+       "definition": "Convicções ou receios de perda extrema de recursos. Verifique as condições materiais concretas.",
+       "example": "Expressa receio persistente de perda total dos recursos financeiros. Situação material a esclarecer."
+      },
+      {
+       "term": "Conteúdo somático",
+       "definition": "Predomínio de temas ligados ao corpo e à saúde. Não implica que a queixa tenha origem psicológica.",
+       "example": "Grande parte do relato se concentrou nas sensações físicas e no impacto delas na rotina."
+      },
+      {
+       "term": "Vivência de retirada do pensamento",
+       "definition": "Atribuição do desaparecimento de pensamentos a uma ação externa. Diferencie de esquecimento ou interrupção do raciocínio.",
+       "example": "Relata a sensação de que uma influência externa retira ideias de sua mente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Z",
+   "group": "Exame do estado mental",
+   "title": "Percepção, julgamento e síntese",
+   "guide": "Ao concluir, retome segurança, limites e medidas tomadas. Se houver urgência, atue assim que surgir o indício, sem esperar esta página.",
+   "fields": [
+    {
+     "id": "Z01",
+     "label": "Sensopercepção",
+     "use": "Exame do estado mental",
+     "ask": "Se pertinente, pergunte sobre percepções incomuns. Registre modalidade, momento, frequência, convicção e impacto.",
+     "help": "Ilusão é interpretar de modo diferente um estímulo presente. Alucinação é uma experiência perceptiva sem estímulo externo correspondente. Explore sono, saúde, cultura e uso de substâncias.",
+     "example": "“Refere ouvir o nome ao adormecer. Não relata episódios em plena vigília.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Sem alterações perceptivas referidas",
+       "definition": "Use apenas quando a pessoa tiver sido perguntada sobre as experiências pertinentes. Descreva o período.",
+       "example": "Quando perguntada, a pessoa não referiu alterações perceptivas no momento do encontro."
+      },
+      {
+       "term": "Ilusão perceptiva",
+       "definition": "Um estímulo externo presente é percebido de modo equivocado.",
+       "example": "Relata ter confundido uma peça de roupa com uma figura humana e corrigido a percepção ao se aproximar."
+      },
+      {
+       "term": "Experiência alucinatória auditiva",
+       "definition": "Percepção de sons ou vozes sem fonte sonora correspondente identificada. Explore contexto e impacto.",
+       "example": "Refere ouvir uma voz em plena vigília sem identificar fonte sonora no ambiente."
+      },
+      {
+       "term": "Experiência alucinatória visual",
+       "definition": "Percepção visual sem estímulo correspondente identificado.",
+       "example": "Relata ver figuras durante a vigília sem localizar um objeto correspondente."
+      },
+      {
+       "term": "Experiência tátil",
+       "definition": "Sensações de contato, toque ou movimento sobre a pele. Considere causas físicas.",
+       "example": "Descreve sensação de toque na pele sem identificar contato externo."
+      },
+      {
+       "term": "Experiência olfativa",
+       "definition": "Percepção de odores sem fonte reconhecida. Avalie contexto de saúde.",
+       "example": "Refere sentir cheiro de fumaça sem identificar a origem."
+      },
+      {
+       "term": "Experiência gustativa",
+       "definition": "Percepção incomum de sabores. Considere medicamentos e condições clínicas.",
+       "example": "Relata gosto metálico recorrente fora das refeições."
+      },
+      {
+       "term": "Fenômeno hipnagógico",
+       "definition": "Experiência perceptiva na passagem da vigília para o sono.",
+       "example": "Relata ouvir o próprio nome somente ao adormecer."
+      },
+      {
+       "term": "Fenômeno hipnopômpico",
+       "definition": "Experiência perceptiva na transição do sono para a vigília.",
+       "example": "Descreve imagens breves apenas ao despertar."
+      },
+      {
+       "term": "Vozes de comando",
+       "definition": "Vozes percebidas como dando ordens. Se houver comando de dano, avalie segurança imediatamente.",
+       "example": "Refere ouvir uma voz que dá ordens. Registrar conteúdo clínico pertinente, controle percebido e avaliação de segurança."
+      },
+      {
+       "term": "Experiência cenestésica",
+       "definition": "Percepção incomum do interior do corpo. Considere explicações físicas e preserve a descrição da pessoa.",
+       "example": "Refere sensação incomum dentro do corpo, descrita como [palavras da pessoa]."
+      }
+     ]
+    },
+    {
+     "id": "Z02",
+     "label": "Experiência de si e do ambiente",
+     "use": "Exame do estado mental",
+     "ask": "Investigue estranheza em relação ao corpo, a si ou ao ambiente e se a pessoa reconhece a experiência como sensação.",
+     "help": "Despersonalização é sentir distanciamento de si. Desrealização é sentir o ambiente estranho ou irreal. Descreva a experiência e a preservação ou não do senso de realidade.",
+     "example": "“Durante a crise, sentiu o lugar distante, embora soubesse onde estava.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Senso de identidade preservado",
+       "definition": "Reconhece a si e a continuidade da própria experiência nas dimensões exploradas.",
+       "example": "Reconhece a própria identidade e descreve continuidade entre experiências passadas e atuais."
+      },
+      {
+       "term": "Senso de agência",
+       "definition": "Reconhecimento de ser autor das próprias ações.",
+       "example": "Identifica as ações relatadas como realizadas por iniciativa própria."
+      },
+      {
+       "term": "Despersonalização",
+       "definition": "Sensação de distanciamento ou estranheza em relação a si ou ao próprio corpo.",
+       "example": "Refere sensação de observar a si de fora durante momentos de ansiedade."
+      },
+      {
+       "term": "Desrealização",
+       "definition": "Sensação de que o ambiente está estranho, distante ou irreal.",
+       "example": "Relata que o ambiente parecia irreal, embora reconhecesse onde estava."
+      },
+      {
+       "term": "Estranhamento corporal",
+       "definition": "Percepção subjetiva de que uma parte do corpo parece diferente ou pouco familiar.",
+       "example": "Refere sensação transitória de que as próprias mãos pareciam estranhas."
+      },
+      {
+       "term": "Vivência de passividade",
+       "definition": "Sensação de que atos, impulsos ou experiências são determinados por uma influência externa.",
+       "example": "Relata sentir que alguns de seus movimentos seriam controlados por uma força externa."
+      }
+     ]
+    },
+    {
+     "id": "Z03",
+     "label": "Juízo de realidade",
+     "use": "Exame do estado mental",
+     "ask": "Como distingue uma impressão de um fato? Consegue considerar outras explicações? Verifique contexto e fontes.",
+     "help": "Juízo de realidade é a capacidade de confrontar interpretações com a realidade compartilhada. Uma crença cultural ou experiência incomum, por si só, não estabelece delírio.",
+     "example": "“Ao rever o episódio, considerou que a conversa próxima poderia não se referir a ela.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Juízo de realidade preservado no tema",
+       "definition": "Diferencia fatos, impressões e possibilidades no material examinado.",
+       "example": "Distinguiu o que observou diretamente do que interpretou sobre o episódio."
+      },
+      {
+       "term": "Capacidade de questionamento",
+       "definition": "Consegue rever a interpretação ou admitir incerteza.",
+       "example": "Considerou explicações alternativas para o episódio e reconheceu incerteza sobre sua interpretação inicial."
+      },
+      {
+       "term": "Convicção rígida",
+       "definition": "A pessoa demonstra pouca flexibilidade diante de explicações alternativas. Isso isoladamente não caracteriza delírio.",
+       "example": "Manteve forte convicção sobre o ocorrido e teve dificuldade de considerar outras explicações."
+      },
+      {
+       "term": "Juízo de realidade parcialmente comprometido",
+       "definition": "Há dificuldade circunscrita de confrontar certas interpretações com a realidade compartilhada. Documente a evidência.",
+       "example": "Em relação ao episódio discutido, apresentou dificuldade de diferenciar impressão subjetiva e fato verificável."
+      },
+      {
+       "term": "Ideia delirante a investigar",
+       "definition": "Crença mantida com convicção pouco modificável diante de evidências contrárias. Considere contexto cultural, ameaça real, saúde e outras fontes antes de classificar.",
+       "example": "Relata uma convicção que se manteve apesar de informações divergentes. O contexto e as evidências ainda precisam ser esclarecidos."
+      },
+      {
+       "term": "Avaliação inconclusiva",
+       "definition": "Não houve base suficiente para avaliar a relação entre interpretação e fatos.",
+       "example": "Os dados disponíveis não permitiram caracterizar o juízo de realidade quanto ao episódio."
+      }
+     ]
+    },
+    {
+     "id": "Z04",
+     "label": "Insight ou crítica",
+     "use": "Exame do estado mental",
+     "ask": "Pergunte o que percebe ter mudado, como explica a dificuldade e se reconhece consequências ou necessidade de ajuda.",
+     "help": "Insight é a compreensão do próprio estado e de seu impacto. Pode variar conforme o tema. Discordar da psicóloga não demonstra, por si só, falta de crítica.",
+     "example": "“Reconhece a queda no rendimento, mas ainda não percebe relação com o sono reduzido.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Insight preservado",
+       "definition": "Reconhece mudanças, suas repercussões e a possível necessidade de cuidado no tema avaliado.",
+       "example": "Identifica mudanças no sono e no rendimento e reconhece sua repercussão no cotidiano."
+      },
+      {
+       "term": "Insight parcial",
+       "definition": "Reconhece alguns aspectos do problema, mas tem compreensão limitada de outros.",
+       "example": "Reconhece o aumento das preocupações, mas ainda identifica pouco o efeito sobre a rotina."
+      },
+      {
+       "term": "Insight reduzido",
+       "definition": "Apresenta dificuldade significativa em reconhecer alterações ou consequências. Registre evidências concretas.",
+       "example": "Demonstra dificuldade de reconhecer a repercussão dos episódios de impulsividade descritos."
+      },
+      {
+       "term": "Insight ausente no aspecto avaliado",
+       "definition": "Não reconhece a alteração específica apesar de evidências consistentes. Discordar de uma hipótese não basta.",
+       "example": "Na dimensão investigada, não reconheceu a mudança de funcionamento identificada nos registros comparados."
+      },
+      {
+       "term": "Insight flutuante",
+       "definition": "O reconhecimento da dificuldade varia entre momentos ou contextos.",
+       "example": "Relata reconhecer os prejuízos após os episódios, mas não enquanto ocorrem."
+      },
+      {
+       "term": "Reconhecimento da necessidade de cuidado",
+       "definition": "Consegue identificar a utilidade ou os limites de receber ajuda.",
+       "example": "Reconhece necessidade de apoio e identifica o que espera do acompanhamento."
+      }
+     ]
+    },
+    {
+     "id": "Z05",
+     "label": "Juízo prático e impulsos",
+     "use": "Exame do estado mental",
+     "ask": "Peça um exemplo de decisão recente. Como considerou alternativas, consequências, segurança e possibilidade de esperar?",
+     "help": "Juízo prático é avaliar consequências ao decidir. Controle de impulsos é conseguir adiar uma resposta. Registre o contexto de cada capacidade separadamente.",
+     "example": "“Antes de responder à mensagem, aguardou e pediu ajuda para avaliar as opções.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Juízo prático preservado",
+       "definition": "Avalia alternativas e consequências na situação examinada.",
+       "example": "Ao discutir uma decisão recente, ponderou alternativas e consequências antes de agir."
+      },
+      {
+       "term": "Juízo prático prejudicado",
+       "definition": "Dificuldade de avaliar consequências relevantes no contexto descrito.",
+       "example": "Relata ter tomado decisões com impacto financeiro sem considerar os compromissos já assumidos."
+      },
+      {
+       "term": "Juízo dependente do contexto",
+       "definition": "O desempenho varia, por exemplo, com intensidade emocional ou uso de substâncias.",
+       "example": "Relata ponderar alternativas em momentos tranquilos e ter dificuldade de fazê-lo durante conflitos."
+      },
+      {
+       "term": "Controle de impulsos preservado",
+       "definition": "Consegue adiar ou interromper uma resposta imediata na situação investigada.",
+       "example": "Descreveu ter adiado a resposta até conseguir avaliar as alternativas."
+      },
+      {
+       "term": "Impulsividade referida",
+       "definition": "Relato de ação rápida, com pouca consideração das consequências.",
+       "example": "Refere agir antes de avaliar possíveis consequências quando sente raiva."
+      },
+      {
+       "term": "Desinibição observada",
+       "definition": "Redução da contenção habitual de determinadas condutas. Descreva o comportamento e o contexto.",
+       "example": "Interrompeu repetidamente as falas e fez comentários pessoais apesar dos limites combinados."
+      },
+      {
+       "term": "Busca de apoio para decidir",
+       "definition": "Mobiliza ajuda para avaliar uma situação ou manter a segurança.",
+       "example": "Identificou uma pessoa de confiança e descreveu como buscou apoio antes de decidir."
+      }
+     ]
+    },
+    {
+     "id": "Z06",
+     "label": "Volição e iniciativa",
+     "use": "Exame do estado mental",
+     "ask": "Observe intenção, capacidade de iniciar e persistir em ações. Pergunte o que conseguiu fazer nos últimos dias.",
+     "help": "Volição diz respeito à vontade e à ação intencional. Hipobulia designa redução da iniciativa ou vontade. Diferencie falta de oportunidade, cansaço, dor e perda de prazer.",
+     "example": "“Deseja retomar o curso, mas relata dificuldade para iniciar as tarefas mesmo com tempo disponível.”",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Normobulia",
+       "definition": "Vontade e iniciativa compatíveis com os objetivos e as condições atuais.",
+       "example": "Relata conseguir iniciar e sustentar as atividades que se propõe a realizar."
+      },
+      {
+       "term": "Hipobulia",
+       "definition": "Diminuição da vontade ou iniciativa. Diferencie de fadiga, impedimentos e perda de prazer.",
+       "example": "Refere querer retomar atividades, mas ter dificuldade de iniciá-las mesmo quando há oportunidade."
+      },
+      {
+       "term": "Abulia",
+       "definition": "Redução extrema ou ausência de iniciativa voluntária. Requer avaliação cuidadosa do contexto e da saúde.",
+       "example": "Segundo o relato, raramente inicia atividades básicas sem estímulo de outra pessoa."
+      },
+      {
+       "term": "Hiperbulia",
+       "definition": "Aumento da vontade ou iniciativa em relação ao padrão habitual. Observe viabilidade e continuidade das ações.",
+       "example": "Relata aumento recente da iniciativa e início simultâneo de vários projetos."
+      },
+      {
+       "term": "Apatia",
+       "definition": "Redução da motivação e do envolvimento em ações dirigidas a objetivos.",
+       "example": "Refere queda de motivação e menor participação em atividades que costumava iniciar."
+      },
+      {
+       "term": "Ambivalência volitiva",
+       "definition": "Tendências opostas em relação à mesma ação dificultam a decisão.",
+       "example": "Descreve vontade de iniciar a mudança e de evitá-la ao mesmo tempo."
+      },
+      {
+       "term": "Iniciativa com apoio",
+       "definition": "A ação é iniciada quando há lembrete, companhia ou estrutura externa.",
+       "example": "Relata iniciar as tarefas com mais facilidade após um lembrete combinado."
+      },
+      {
+       "term": "Persistência reduzida",
+       "definition": "A pessoa inicia ações, mas tem dificuldade de mantê-las. Diferencie de falta de oportunidade.",
+       "example": "Relata iniciar as atividades planejadas e interrompê-las antes da conclusão."
+      },
+      {
+       "term": "Redução da persistência com fadiga",
+       "definition": "O esforço se mantém por menos tempo em função do cansaço relatado. Diferencie de perda da vontade.",
+       "example": "Refere manter o desejo de realizar as tarefas, mas interrompê-las por cansaço."
+      }
+     ]
+    },
+    {
+     "id": "Z07",
+     "label": "Segurança e síntese do EEM",
+     "use": "Exame do estado mental",
+     "ask": "Integre achados relevantes, aspectos preservados que avaliou, limitações, risco atual, conduta e necessidade de reavaliação.",
+     "help": "Indique data e fonte. Separe o que a pessoa relatou do que você observou. Vincule a avaliação de segurança e a conduta. Não complete por padrão o que não foi investigado.",
+     "example": "“Relata sono reduzido. Durante a conversa, pediu três repetições. Áudio instável limita a interpretação.” Acrescente a avaliação de segurança e as medidas reais do encontro.",
+     "states": [
+      "Registrado",
+      "Não avaliado",
+      "Avaliação limitada",
+      "Não se aplica"
+     ],
+     "sources": [
+      "Observação",
+      "Relato do paciente",
+      "Observação e relato",
+      "Outra fonte"
+     ],
+     "terms": [
+      {
+       "term": "Desejo passivo de morte",
+       "definition": "Desejo de morrer ou não acordar. Investigue separadamente pensamentos suicidas, intenção e segurança atual.",
+       "example": "Refere desejo de não acordar. Momento mais recente e contexto [descrever]."
+      },
+      {
+       "term": "Ideação suicida",
+       "definition": "Pensamentos de tirar a própria vida. Não presuma presença ou ausência de intenção. Aprofunde em E e F agora.",
+       "example": "Refere pensamentos de tirar a própria vida em [período]. Situação no momento da avaliação [descrever]."
+      },
+      {
+       "term": "Intenção suicida",
+       "definition": "Disposição para agir em relação aos pensamentos. Registre o que foi perguntado e a resposta atual.",
+       "example": "Quanto à intenção de agir, relata [registrar resposta e referência temporal]."
+      },
+      {
+       "term": "Plano, acesso e preparativos",
+       "definition": "Dimensões diferentes da avaliação de segurança. Documente cada uma com o mínimo de detalhe necessário.",
+       "example": "Planejamento [registrar]. Acesso atual [registrar]. Preparativos [registrar]."
+      },
+      {
+       "term": "Autolesão",
+       "definition": "Comportamento de provocar lesão em si. Investigue a intenção e o cuidado necessário em cada episódio.",
+       "example": "Refere episódio de autolesão em [período]. Intenção relatada e necessidade de cuidado [descrever]."
+      },
+      {
+       "term": "Risco a terceiros",
+       "definition": "Avaliação de ameaça, intenção, controle percebido e possibilidade de dano. Diferencie pensamento intrusivo de intenção.",
+       "example": "Em relação à segurança de terceiros, relata [registrar]. Avaliação e medidas adotadas [descrever]."
+      },
+      {
+       "term": "Fatores de proteção",
+       "definition": "Recursos realmente acessíveis na situação atual. Não anulam fatores de risco.",
+       "example": "Identifica como apoio [registrar]. Disponibilidade verificada no encontro [descrever]."
+      },
+      {
+       "term": "Negativa após investigação direta",
+       "definition": "Registre apenas o que foi perguntado e negado, com período. Uma negativa não significa ausência de risco.",
+       "example": "Em resposta direta sobre [tema], nega [experiência investigada] em [período]."
+      },
+      {
+       "term": "Limites da avaliação",
+       "definition": "Deixe explícito o que ficou pendente e por quê. Se houver risco atual, priorize a proteção imediatamente.",
+       "example": "Não foi possível esclarecer [aspecto] devido a [limitação]. Providência adotada [registrar]."
+      },
+      {
+       "term": "Conduta e seguimento",
+       "definition": "Registre medidas reais, horários, pessoas ou serviços acionados e confirmação da continuidade do cuidado.",
+       "example": "Às [hora], foi realizada [ação]. Retorno obtido [registrar]. Seguimento combinado [descrever]."
+      },
+      {
+       "term": "Síntese descritiva do EEM",
+       "definition": "Integre apenas os achados sustentados pelo encontro e as limitações. Complete todos os trechos antes de salvar.",
+       "example": "Em [data e modalidade], observou-se [achados]. A pessoa relata [experiências]. Avaliação limitada por [fator]. Segurança e conduta [síntese]."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usage": [
+  [
+   "Antes do encontro",
+   "Somente A contém sugestões para o paciente preencher, de forma opcional, em ambiente protegido. Explique quem lerá, quando e como acessar ajuda em urgência. Não prometa monitoramento contínuo."
+  ],
+  [
+   "Na primeira conversa",
+   "Combine os limites do sigilo. Ouça a queixa, confira segurança e funcionamento, entenda os cuidados atuais e combine prioridades. Use os demais blocos conforme a demanda, ao longo de quantas sessões forem necessárias."
+  ],
+  [
+   "Segurança em tempo real",
+   "Se surgir perigo imediato, interrompa o roteiro. Mantenha contato, organize companhia segura e mobilize o serviço local de emergência. No remoto, confirme a localização. Registre a passagem do cuidado e o seguimento."
+  ],
+  [
+   "No registro",
+   "Use datas aproximadas e identifique as fontes. Diferencie “não investigado”, “não sabe”, “preferiu não responder” e “nega”. Marque inferências como hipóteses. Não deduza diagnóstico nem ausência de risco de um campo vazio."
+  ],
+  [
+   "No sistema",
+   "Mantenha B a Z em área profissional. Aplique permissões no servidor, proteja o armazenamento e registre alterações. Colete apenas o necessário e evite incluir respostas em URLs, ferramentas de análise ou notificações."
+  ],
+  [
+   "Exame do estado mental",
+   "Observe desde o início e preencha W a Z ao final. Indique a fonte e os limites do encontro. Os exemplos são fictícios. Este roteiro orienta a entrevista e não produz escore nem diagnóstico."
+  ]
+ ],
+ "references": [
+  {
+   "text": "Beck, J. S. (2022). Terapia cognitivo-comportamental, teoria e prática. 3ª ed. Artmed. Capítulos 5 e 6 e Apêndice B, partes 1 e 2.",
+   "url": ""
+  },
+  {
+   "text": "Hutz, C. S., Bandeira, D. R., Trentini, C. M. e Krug, J. S. (orgs.). Psicodiagnóstico. Artmed, 2016. Capítulos 5 e 6, incluindo o roteiro para adultos e idosos.",
+   "url": ""
+  },
+  {
+   "text": "Oda, A. M. G. R., Dalgalarrondo, P. e Banzato, C. E. M. (orgs.). Introdução à avaliação psiquiátrica. Artmed, 2022. Capítulos 1, 2 e 5.",
+   "url": ""
+  },
+  {
+   "text": "Materiais fornecidos. Formulário de Auxílio à Coleta da História, Anamnese para Avaliação Neuropsicológica e Modelo Tammy Marchiori de Exame do Estado Mental para Avaliação Online.",
+   "url": ""
+  },
+  {
+   "text": "Ministério da Saúde. Guia de acolhimento à crise em saúde mental. Ver fluxograma de cuidados para risco de suicídio.",
+   "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_acolhimento_crise_saude_mental.pdf#page=33"
+  },
+  {
+   "text": "NICE. Self-harm, NG225. Avaliação psicossocial, limites das escalas e planejamento de segurança.",
+   "url": "https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+  },
+  {
+   "text": "OMS. Escuta e apoio inicial em situações de violência.",
+   "url": "https://carecouragechange.euro.who.int/listen"
+  },
+  {
+   "text": "CRP 12. Atendimento psicológico on-line e Resolução CFP nº 9/2024.",
+   "url": "https://transparencia.cfp.org.br/crp12/pergunta-frequente/atendimentopsicologicoonline/"
+  },
+  {
+   "text": "Brasil. Lei nº 13.709/2018, LGPD. Ver arts. 5º, 6º, 11 e 46.",
+   "url": "https://planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm"
+  }
+ ]
+}

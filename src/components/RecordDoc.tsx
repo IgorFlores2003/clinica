@@ -1,7 +1,9 @@
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
+import { parseAnamnesis } from '../lib/anamnesis'
 import { useRecord } from '../lib/useRecord'
 import CognitiveDiagram from './CognitiveDiagram'
-import DocEditor from './DocEditor'
+
+const AnamnesisForm = lazy(() => import('./AnamnesisForm'))
 
 const LoadError = () => <p className="card err">Não foi possível abrir este documento. O conteúdo salvo não foi alterado; recarregue a página para tentar de novo.</p>
 
@@ -17,8 +19,8 @@ function parseDiagram(content: string): Record<string, string> | null {
   try { return JSON.parse(content) } catch { return null }
 }
 
-export const Anamnesis = ({ patientId }: { patientId: string }) => <RecordGate patientId={patientId} kind="anamnese">
-  {(content, save) => <div className="card"><DocEditor initial={content} onSave={save} /></div>}</RecordGate>
+export const Anamnesis = ({ patientId, patientName }: { patientId: string; patientName: string }) => <RecordGate patientId={patientId} kind="anamnese">
+  {(content, save) => { const data = parseAnamnesis(content); return data ? <Suspense fallback={<p>Carregando…</p>}><AnamnesisForm patientName={patientName} initial={data} onSave={d => save(JSON.stringify(d))} /></Suspense> : <LoadError /> }}</RecordGate>
 
 export const Conceptualization = ({ patientId }: { patientId: string }) => <RecordGate patientId={patientId} kind="formulacao">
   {(content, save) => { const diagram = parseDiagram(content); return diagram ? <CognitiveDiagram initial={diagram} onSave={d => save(JSON.stringify(d))} /> : <LoadError /> }}</RecordGate>

@@ -4,11 +4,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabase'
 import type { Patient } from '../lib/types'
 import PatientForm, { toForm, toRow } from '../components/PatientForm'
-import { Anamnesis, Conceptualization } from '../components/RecordDoc'
 import DeletePatient from '../components/DeletePatient'
 import SessionDocs from '../components/SessionDocs'
 import Documents from '../components/Documents'
 
+const Anamnesis = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Anamnesis })))
+const Conceptualization = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Conceptualization })))
 const PatientTests = lazy(() => import('../components/PatientTests'))
 
 const tabs = ['Dados', 'Anamnese', 'Conceituação Cognitiva', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
@@ -27,8 +28,8 @@ export default function PatientDetail() {
     <div className="row tabs no-print">{tabs.map(t => <button key={t} className={t === tab ? '' : 'ghost'} onClick={() => setParams({ aba: t }, { replace: true })}>{t}</button>)}</div>
     {tab === 'Dados' && <><PatientForm key={p.id + p.session_price} initial={toForm(p)} onSubmit={f => upd.mutate(toRow(f))} error={(upd.error as Error | null)?.message} />
       <button className="ghost" onClick={() => upd.mutate({ active: !p.active })}>{p.active ? 'Arquivar paciente' : 'Reativar paciente'}</button> <DeletePatient key={p.id} patient={p} />{upd.isSuccess && <span className="mut" role="status"> Alterações salvas</span>}</>}
-    {tab === 'Anamnese' && <Anamnesis key={p.id} patientId={p.id} />}
-    {tab === 'Conceituação Cognitiva' && <Conceptualization key={p.id} patientId={p.id} />}
+    {tab === 'Anamnese' && <Suspense fallback={<p>Carregando…</p>}><Anamnesis key={p.id} patientId={p.id} patientName={p.full_name} /></Suspense>}
+    {tab === 'Conceituação Cognitiva' && <Suspense fallback={<p>Carregando…</p>}><Conceptualization key={p.id} patientId={p.id} /></Suspense>}
     {tab === 'Contrato' && <Documents key="contract" patientId={p.id} kind="contract" />}
     {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
     {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
