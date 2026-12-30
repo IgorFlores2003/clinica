@@ -108,6 +108,18 @@ button.toast:hover{background:var(--card)}.toast svg{flex-shrink:0;fill:none;str
 .anam-options select{flex:1;min-width:160px}.anam-options{margin-bottom:8px}.anam-terms{margin:0 0 10px}.chip{padding:5px 11px;border-radius:16px;font-size:13px}.anam-terms>.row{gap:6px;margin-top:8px}
 .anam-term{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}.anam-term p{margin:6px 0}
 .anam-row{justify-content:space-between;margin:18px 0 8px}.anam-row h3{margin:0}.anam-steps{justify-content:space-between;margin-top:20px}
+/* Plano de tratamento */
+.plan-top{margin-bottom:12px}.plan-top>:first-child{flex:1 1 230px;margin:0;min-width:0;overflow-wrap:anywhere}.plan-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+.plan-list button.link{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;text-align:left;color:var(--ink);overflow-wrap:anywhere}.plan-list button.link:hover{background:#f5ece0}.plan-list button[aria-current=true]{background:var(--pri-soft)}.plan-list small{display:block;color:var(--mut)}
+.plan-chart{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.plan-ring{display:grid;place-items:center;width:104px;height:104px;border-radius:50%}.plan-ring div{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--card);text-align:center;line-height:1.2}.plan-ring b{font-size:20px}.plan-ring small{font-size:11px;color:var(--mut)}
+.plan-chart ul{flex:1;min-width:120px;margin:0;padding:0;list-style:none;font-size:14px}.plan-chart li{display:flex;align-items:center}.plan-chart li b{margin-left:auto}
+.plan-about h3{margin:0}.plan-about p,.plan-goals p,.plan-return p,.plan-action-body p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.plan-goals{padding-left:22px}.plan-goals li{margin-bottom:12px;overflow-wrap:anywhere}
+.plan-tag{display:inline-flex;align-items:center;white-space:nowrap;font-size:14px}
+.plan-action{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.plan-action details{flex:1;min-width:0}.plan-action summary{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;cursor:pointer;list-style:none;overflow-wrap:anywhere}.plan-action summary::-webkit-details-marker{display:none}
+.plan-action summary>span:first-child{min-width:0}.plan-action summary>span:first-child::before{content:"›";display:inline-block;width:16px;color:var(--mut)}.plan-action details[open] summary>span:first-child::before{rotate:90deg}.plan-action summary .hint{display:block;padding-left:16px}
+.plan-action-body{padding:10px 0 4px 16px}.plan-return{margin:10px 0;padding:8px 14px;border-left:3px solid var(--line)}
+.plan-goal-form{margin:0 0 12px;padding:8px 14px 12px;border:1px solid var(--line);border-radius:10px}.plan-goal-form .row{margin-top:8px}.plan-goal-form .row label{margin:0}.plan-form-end{margin-top:18px}
+@media(max-width:900px){.plan-layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){.plan-action{display:block}.plan-action summary{flex-direction:column;gap:4px}.plan-action summary .plan-tag{padding-left:16px}.plan-action>button{margin:10px 0 0 16px}}
 /* Papel timbrado */
 .letter table{width:100%;border-collapse:collapse}.letter td{padding:0 18mm;border:0;text-align:left;vertical-align:top}
 /* Edição de item da agenda */
@@ -169,7 +181,7 @@ button.dcc-info:hover,button.dcc-info[aria-expanded=true]{background:var(--pri);
   .letter{page:letter;color:var(--ink);font-size:12px;line-height:1.5;print-color-adjust:exact;-webkit-print-color-adjust:exact}
   main:has(.letter){padding:0;max-width:none}.shell:has(.letter){display:block}body:has(.letter){background:#fff}
   .letter thead td{padding-top:14mm;padding-bottom:9mm}.letter tfoot td{height:34mm}.letter h1{margin:0 0 6px;font-size:22px}.letter h2{margin:16px 0 6px;padding-bottom:3px;border-bottom:1px solid #ceb79a;font-size:16px;break-after:avoid}
-  .letter-item{margin-bottom:8px;break-inside:avoid}.letter-item p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .letter-sub{margin-left:14px;padding-left:10px;border-left:1px solid #ceb79a}.letter-item{margin-bottom:8px;break-inside:avoid}.letter-item p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
   .letter-mark{position:fixed;inset:0;display:grid;place-items:center;color:#38241d;opacity:.035;z-index:-1}
   .letter footer{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;height:24mm;padding:0 18mm;border-top:1.2mm solid #a58550;background:#38241d;color:#f8f2e8}.letter footer div{display:grid;gap:3px}
   /* Safari e iPhone não repetem cabeçalho e rodapé: ficam só no começo e no fim, com margem em todas as páginas. */

@@ -10,9 +10,10 @@ import Documents from '../components/Documents'
 
 const Anamnesis = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Anamnesis })))
 const Conceptualization = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Conceptualization })))
+const Treatment = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Treatment })))
 const PatientTests = lazy(() => import('../components/PatientTests'))
 
-const tabs = ['Dados', 'Anamnese', 'Conceituação Cognitiva', 'Contrato', 'Notas', 'Prontuário', 'Testes', 'Documentos'] as const
+const tabs = ['Dados', 'Anamnese', 'Conceituação Cognitiva', 'Contrato', 'Notas', 'Plano de tratamento', 'Prontuário', 'Testes', 'Documentos'] as const
 
 export default function PatientDetail() {
   const { id } = useParams(); const qc = useQueryClient(); const [params, setParams] = useSearchParams()
@@ -32,6 +33,7 @@ export default function PatientDetail() {
     {tab === 'Conceituação Cognitiva' && <Suspense fallback={<p>Carregando…</p>}><Conceptualization key={p.id} patientId={p.id} /></Suspense>}
     {tab === 'Contrato' && <Documents key="contract" patientId={p.id} kind="contract" />}
     {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
+    {tab === 'Plano de tratamento' && <Suspense fallback={<p>Carregando…</p>}><Treatment key={p.id} patientId={p.id} patientName={p.full_name} /></Suspense>}
     {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
     {tab === 'Testes' && <Suspense fallback={<p>Carregando…</p>}><PatientTests patientId={p.id} /></Suspense>}
     {tab === 'Documentos' && <Documents key="document" patientId={p.id} kind="document" />}
