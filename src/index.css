@@ -108,6 +108,9 @@ button.toast:hover{background:var(--card)}.toast svg{flex-shrink:0;fill:none;str
 .anam-options select{flex:1;min-width:160px}.anam-options{margin-bottom:8px}.anam-terms{margin:0 0 10px}.chip{padding:5px 11px;border-radius:16px;font-size:13px}.anam-terms>.row{gap:6px;margin-top:8px}
 .anam-term{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}.anam-term p{margin:6px 0}
 .anam-row{justify-content:space-between;margin:18px 0 8px}.anam-row h3{margin:0}.anam-steps{justify-content:space-between;margin-top:20px}
+/* Prontuário */
+.record-pick{margin-bottom:16px}.record-text h3{margin:14px 0 2px}.record-text p{margin:4px 0;overflow-wrap:anywhere}.record-draft{border-style:dashed;border-color:var(--accent)}
+.record-note{margin:10px 0 16px;padding:12px 14px;border-left:3px solid var(--accent);background:#f8f1e7}.record-note>p{max-height:220px;margin:0 0 10px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 /* Plano de tratamento */
 .plan-top{margin-bottom:12px}.plan-top>:first-child{flex:1 1 230px;margin:0;min-width:0;overflow-wrap:anywhere}.plan-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
 .plan-list button.link{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;text-align:left;color:var(--ink);overflow-wrap:anywhere}.plan-list button.link:hover{background:#f5ece0}.plan-list button[aria-current=true]{background:var(--pri-soft)}.plan-list small{display:block;color:var(--mut)}

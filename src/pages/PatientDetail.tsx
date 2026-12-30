@@ -5,7 +5,8 @@ import { supabase } from '../lib/supabase'
 import type { Patient } from '../lib/types'
 import PatientForm, { toForm, toRow } from '../components/PatientForm'
 import DeletePatient from '../components/DeletePatient'
-import SessionDocs from '../components/SessionDocs'
+import Prontuario from '../components/Prontuario'
+import SessionNotes from '../components/SessionNotes'
 import Documents from '../components/Documents'
 
 const Anamnesis = lazy(() => import('../components/RecordDoc').then(m => ({ default: m.Anamnesis })))
@@ -32,9 +33,9 @@ export default function PatientDetail() {
     {tab === 'Anamnese' && <Suspense fallback={<p>Carregando…</p>}><Anamnesis key={p.id} patientId={p.id} patientName={p.full_name} /></Suspense>}
     {tab === 'Conceituação Cognitiva' && <Suspense fallback={<p>Carregando…</p>}><Conceptualization key={p.id} patientId={p.id} /></Suspense>}
     {tab === 'Contrato' && <Documents key="contract" patientId={p.id} kind="contract" />}
-    {tab === 'Notas' && <SessionDocs patient={p} kind="note" />}
+    {tab === 'Notas' && <SessionNotes key={p.id} patientId={p.id} />}
     {tab === 'Plano de tratamento' && <Suspense fallback={<p>Carregando…</p>}><Treatment key={p.id} patientId={p.id} patientName={p.full_name} /></Suspense>}
-    {tab === 'Prontuário' && <SessionDocs patient={p} kind="prontuario" />}
+    {tab === 'Prontuário' && <Prontuario key={p.id} patient={p} />}
     {tab === 'Testes' && <Suspense fallback={<p>Carregando…</p>}><PatientTests patientId={p.id} /></Suspense>}
     {tab === 'Documentos' && <Documents key="document" patientId={p.id} kind="document" />}
   </>)
